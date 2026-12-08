@@ -25,6 +25,9 @@ export type CheckoutProduct = { id: string; name: string; priceIdr: number };
 /** One stock change: take qty units of a product. */
 export type ReserveLine = { product: CheckoutProduct; qty: number };
 
+/** Units going back on the shelf. */
+export type ReleaseLine = { productId: string; qty: number };
+
 /**
  * Owns the product table, including stock. Other modules change stock only
  * through reserveStock, passing their transaction client so the stock change
@@ -95,6 +98,22 @@ export class ProductsService {
       if (count === 0) {
         throw new InsufficientStockError(product.name);
       }
+    }
+  }
+
+  /** Puts reserved units back when an unpaid order expires or is cancelled. */
+  async releaseStock(
+    tx: Prisma.TransactionClient,
+    lines: ReleaseLine[],
+  ): Promise<void> {
+    const ordered = [...lines].sort((a, b) =>
+      a.productId.localeCompare(b.productId),
+    );
+    for (const { productId, qty } of ordered) {
+      await tx.product.update({
+        where: { id: productId },
+        data: { stock: { increment: qty } },
+      });
     }
   }
 }

@@ -29,7 +29,7 @@ Code is read by humans first. Every choice favors clarity, simplicity, concision
 
 API (NestJS):
 
-- Feature modules, one per domain: `products`, `orders`, `payments`, `admin`, plus `common` (guards, filters, pipes) and `config` (secrets). No cross-module reaching into another module's repository; modules talk through exported services.
+- Feature modules, one per domain: `products`, `orders`, `payments`, `webhooks`, `admin`, plus `common` (guards, filters, pipes) and `config` (secrets and non-secret settings). `orders` depends on `payments` (Snap at checkout); `webhooks` depends on both, which keeps the graph free of cycles. No cross-module reaching into another module's repository; modules talk through exported services.
 - Thin controllers (HTTP only), services hold business rules, Prisma access in the service or a small repository when queries grow. No logic in DTOs.
 - One state machine for order status in one file (`order-status.ts`), used by the webhook, the expiry job and admin cancel. No status strings scattered around.
 - Small, named functions; early returns; no function longer than about 40 lines; no file longer than about 250 lines.
@@ -204,7 +204,8 @@ Admin (header `x-api-key`):
    - `expire`, `cancel`, `deny`: PENDING_PAYMENT to EXPIRED or CANCELLED, release stock
    - any transition out of PAID, EXPIRED or CANCELLED is ignored and logged (no going backwards)
    - exception for money: `settlement` (or accepted `capture`) on an EXPIRED order keeps the status, sets `Order.needsReview = true` and logs a warning, so Erwin can refund or fulfil by hand
-6. Always return 200 for valid, processed or duplicate events so Midtrans stops retrying.
+6. Response codes: 400 for a malformed body and 403 for a bad signature (neither can come from Midtrans), 502 when the Midtrans status API is unreachable (so Midtrans retries), and 200 for everything else: processed, duplicate, or recorded in `RejectedWebhook` (unknown order, amount or status mismatch), so Midtrans stops retrying.
+7. Recording the `PaymentEvent` (`INSERT ... ON CONFLICT DO NOTHING`) and changing the order happen in one transaction: if the status change fails, the event rolls back too and Midtrans' retry is processed, not mistaken for a duplicate.
 
 **Expiry job:** every 5 minutes, find PENDING_PAYMENT orders past `expiresAt`, mark EXPIRED and release stock in the same transaction. It is the safety net if a webhook is lost.
 
@@ -256,7 +257,7 @@ If time runs short, cut in this order: storefront home page polish (keep catalog
 - Own Postgres database and user, connection limit set
 - **No `.env` files anywhere in this project** (rule from Erwin, OWASP secrets management). No dotenv package, no `.env.example` with real values, nothing secret in the repo, image, compose file or logs.
 - Secrets live in Podman secrets: `printf '%s' "<value>" | podman secret create kp_midtrans_server_key -` (same for `kp_database_url`, `kp_admin_api_key`), mounted into the container at `/run/secrets/<name>`. Separate secrets per environment (staging vs prod). The app always reads the same three names (`kp_database_url`, `kp_midtrans_server_key`, `kp_admin_api_key`); the environment-specific secret is mounted under the generic name, for example `--secret kp_database_url_staging,target=kp_database_url`.
-- The app reads secrets from files via a small `SecretsService` (`readFileSync('/run/secrets/<name>')`), validated at boot: missing secret means the app refuses to start. Non-secret config (`MIDTRANS_IS_PRODUCTION=false`, port) may be plain env in the Quadlet/compose file.
+- The app reads secrets from files via a small `SecretsService` (`readFileSync('/run/secrets/<name>')`), validated at boot: missing secret means the app refuses to start. Non-secret config (`MIDTRANS_IS_PRODUCTION=false`, `PORT`, `WEB_BASE_URL` for the Snap finish redirect, and optional `MIDTRANS_SNAP_BASE_URL` / `MIDTRANS_API_BASE_URL` overrides used to point tests at a stub) may be plain env in the Quadlet/compose file.
 - Local dev uses the same mechanism (Podman secrets + run in a container, or a directory outside the repo set via `SECRETS_DIR`). The Prisma CLI (`prisma.config.ts`) reads the database URL from the same secret file, so migrations never need a `DATABASE_URL` env var. Local Postgres is a throwaway `postgres:18` Podman container (prod runs PG 18). Tests use fake values only.
 - Never log secrets; Prisma connection string is built from the secret at runtime.
 - Cloudflare: **no Access** on this hostname (it must be public). Add a WAF skip rule so bot protection does not block `/payments/midtrans/notification`

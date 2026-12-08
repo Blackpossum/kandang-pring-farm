@@ -9,7 +9,10 @@ export type DomainErrorCode =
   | 'PRODUCT_UNAVAILABLE'
   | 'INSUFFICIENT_STOCK'
   | 'INVALID_PHONE'
-  | 'ORDER_NOT_FOUND';
+  | 'ORDER_NOT_FOUND'
+  | 'PAYMENT_GATEWAY_ERROR'
+  | 'MALFORMED_WEBHOOK'
+  | 'INVALID_SIGNATURE';
 
 /** Base class for errors thrown by services. Knows nothing about HTTP. */
 export abstract class DomainError extends Error {

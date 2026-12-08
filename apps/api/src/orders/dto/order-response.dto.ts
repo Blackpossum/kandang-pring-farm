@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { DeliveryMethod, OrderStatus } from '../../generated/prisma/enums.js';
 
-/** Returned right after checkout. Step 4 adds the Midtrans redirectUrl. */
-export class CheckoutResponseDto {
+/** Fields shared by the checkout and status responses. */
+export class OrderSummaryDto {
   @ApiProperty({ example: 'KP-20261208-0001' })
   code!: string;
 
@@ -17,6 +17,12 @@ export class CheckoutResponseDto {
 
   @ApiProperty({ description: 'Unpaid orders are released after this time' })
   expiresAt!: Date;
+}
+
+/** Returned right after checkout: send the customer to redirectUrl to pay. */
+export class CheckoutResponseDto extends OrderSummaryDto {
+  @ApiProperty({ description: 'Midtrans Snap payment page' })
+  redirectUrl!: string;
 }
 
 export class OrderItemResponseDto {
@@ -34,7 +40,14 @@ export class OrderItemResponseDto {
 }
 
 /** Order status for the customer. Contact details are left out on purpose. */
-export class OrderResponseDto extends CheckoutResponseDto {
+export class OrderResponseDto extends OrderSummaryDto {
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Snap payment page while the order awaits payment, else null',
+  })
+  paymentUrl!: string | null;
+
   @ApiProperty({ example: 'Bu Sri' })
   customerName!: string;
 

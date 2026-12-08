@@ -1,4 +1,4 @@
-import { orderTotal } from './orders.service.js';
+import { orderTotal } from './checkout.service.js';
 
 describe('orderTotal', () => {
   it('multiplies database prices by quantity', () => {

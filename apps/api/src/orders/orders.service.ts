@@ -1,41 +1,24 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client.js';
+import { OrderStatus } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import {
-  type CheckoutProduct,
-  ProductsService,
-  type ReserveLine,
-} from '../products/products.service.js';
-import { ProductUnavailableError } from '../products/products.errors.js';
-import type {
-  CreateOrderDto,
-  OrderItemInputDto,
-} from './dto/create-order.dto.js';
-import type {
-  CheckoutResponseDto,
-  OrderResponseDto,
-} from './dto/order-response.dto.js';
-import { nextOrderCode } from './order-code.js';
+import { ProductsService } from '../products/products.service.js';
+import type { OrderResponseDto } from './dto/order-response.dto.js';
+import { decideTransition, type StatusDecision } from './order-status.js';
 import { OrderNotFoundError } from './orders.errors.js';
 import { normalizePhone } from './phone.js';
 
-/** Unpaid orders hold stock this long (Snap stops accepting payment at 55). */
-export const ORDER_TTL_MINUTES = 60;
-
-const CHECKOUT_FIELDS = {
+const STATUS_FIELDS = {
   code: true,
   status: true,
   totalIdr: true,
   expiresAt: true,
-} satisfies Prisma.OrderSelect;
-
-const STATUS_FIELDS = {
-  ...CHECKOUT_FIELDS,
   phone: true,
   customerName: true,
   deliveryMethod: true,
   paidAt: true,
   createdAt: true,
+  payment: { select: { redirectUrl: true } },
   items: {
     select: {
       qty: true,
@@ -47,42 +30,17 @@ const STATUS_FIELDS = {
 
 type OrderWithItems = Prisma.OrderGetPayload<{ select: typeof STATUS_FIELDS }>;
 
+/** What the webhook needs to check a notification against our order. */
+export type PayableOrder = { id: string; totalIdr: number };
+
 @Injectable()
 export class OrdersService {
+  private readonly logger = new Logger(OrdersService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly products: ProductsService,
   ) {}
-
-  /**
-   * Prices the cart from the database, reserves stock and creates the order,
-   * all in one transaction: if any step fails, nothing is written and no
-   * stock is taken.
-   */
-  async checkout(input: CreateOrderDto): Promise<CheckoutResponseDto> {
-    const phone = normalizePhone(input.phone);
-    const now = new Date();
-    return this.prisma.$transaction(async (tx) => {
-      const ids = input.items.map((item) => item.productId);
-      const products = await this.products.findForCheckout(tx, ids);
-      const lines = toReserveLines(input.items, products);
-      await this.products.reserveStock(tx, lines);
-      return tx.order.create({
-        data: {
-          code: await nextOrderCode(tx, now),
-          customerName: input.customerName,
-          phone,
-          email: input.email ?? null,
-          address: input.address ?? null,
-          deliveryMethod: input.deliveryMethod,
-          totalIdr: orderTotal(lines),
-          expiresAt: new Date(now.getTime() + ORDER_TTL_MINUTES * 60_000),
-          items: { create: lines.map(toOrderItem) },
-        },
-        select: CHECKOUT_FIELDS,
-      });
-    });
-  }
 
   /** The phone must match too, so knowing a code is not enough to read an order. */
   async findByCode(code: string, rawPhone: string): Promise<OrderResponseDto> {
@@ -96,41 +54,84 @@ export class OrdersService {
     }
     return toOrderResponse(order);
   }
-}
 
-function toReserveLines(
-  items: OrderItemInputDto[],
-  products: Map<string, CheckoutProduct>,
-): ReserveLine[] {
-  return items.map(({ productId, qty }) => {
-    const product = products.get(productId);
-    if (!product) {
-      throw new ProductUnavailableError();
+  findPayable(code: string): Promise<PayableOrder | null> {
+    return this.prisma.order.findUnique({
+      where: { code },
+      select: { id: true, totalIdr: true },
+    });
+  }
+
+  /**
+   * Moves an order towards `target` if the state machine allows it. The row is
+   * locked first (SELECT ... FOR UPDATE), so a webhook, the expiry job and an
+   * admin cancel acting on the same order run one after another, and each
+   * sees the status the previous one committed.
+   */
+  async applyStatus(
+    tx: Prisma.TransactionClient,
+    orderId: string,
+    target: OrderStatus,
+  ): Promise<StatusDecision> {
+    const [locked] = await tx.$queryRaw<
+      { code: string; status: OrderStatus }[]
+    >`
+      SELECT code, status FROM "Order" WHERE id = ${orderId} FOR UPDATE`;
+    if (!locked) {
+      throw new OrderNotFoundError();
     }
-    return { product, qty };
-  });
+    const decision = decideTransition(locked.status, target);
+    await this.carryOut(tx, orderId, locked.code, decision);
+    this.logger.log(
+      `${locked.code}: ${locked.status} + ${target} -> ${describe(decision)}`,
+    );
+    return decision;
+  }
+
+  private async carryOut(
+    tx: Prisma.TransactionClient,
+    orderId: string,
+    code: string,
+    decision: StatusDecision,
+  ): Promise<void> {
+    if (decision.action === 'flagForReview') {
+      this.logger.warn(
+        `Payment received for closed order ${code}: needs review`,
+      );
+      await tx.order.update({
+        where: { id: orderId },
+        data: { needsReview: true },
+      });
+      return;
+    }
+    if (decision.action === 'ignore') {
+      return;
+    }
+    const paidAt = decision.to === OrderStatus.PAID ? new Date() : undefined;
+    await tx.order.update({
+      where: { id: orderId },
+      data: { status: decision.to, paidAt },
+    });
+    if (decision.releaseStock) {
+      const items = await tx.orderItem.findMany({
+        where: { orderId },
+        select: { productId: true, qty: true },
+      });
+      await this.products.releaseStock(tx, items);
+    }
+  }
 }
 
-/** Server-side total: the client never sends a price. */
-export function orderTotal(lines: ReserveLine[]): number {
-  return lines.reduce(
-    (sum, { product, qty }) => sum + product.priceIdr * qty,
-    0,
-  );
+function describe(decision: StatusDecision): string {
+  return decision.action === 'apply' ? decision.to : decision.action;
 }
 
-/** Snapshot the price, so later price changes never alter a placed order. */
-function toOrderItem({ product, qty }: ReserveLine) {
-  return { productId: product.id, qty, unitPriceIdr: product.priceIdr };
-}
-
-function toOrderResponse({
-  phone: _phone,
-  items,
-  ...order
-}: OrderWithItems): OrderResponseDto {
+function toOrderResponse(order: OrderWithItems): OrderResponseDto {
+  const { phone: _phone, payment, items, ...rest } = order;
+  const awaitingPayment = rest.status === OrderStatus.PENDING_PAYMENT;
   return {
-    ...order,
+    ...rest,
+    paymentUrl: awaitingPayment ? (payment?.redirectUrl ?? null) : null,
     items: items.map(({ product, qty, unitPriceIdr }) => ({
       productName: product.name,
       unit: product.unit,
