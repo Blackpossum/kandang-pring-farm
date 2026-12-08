@@ -1,0 +1,48 @@
+# Static storefront. TLS ends at Cloudflare, so Caddy only speaks plain HTTP
+# on a localhost-published port and never manages certificates.
+#
+# Global options. Caddy has no command line flags for these, so this block is
+# the only place to set them; each line removes something a static file
+# server does not need.
+{
+	# No admin API on :2019: nothing can change the config at runtime.
+	admin off
+	# Cloudflare holds the certificate; Caddy must not try to get one.
+	auto_https off
+	# Do not write the config to disk: the container filesystem is read-only.
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		# API_ORIGIN (runtime env) is the only host the page may call.
+		Content-Security-Policy "default-src 'self'; connect-src 'self' {$API_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self' data:; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Vite fingerprints everything under /assets: cache it for a year.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Everything else is index.html (any route) or a tiny public file: never
+	# cache it, or a new deploy would not reach buyers.
+	@html not path /assets/*
+	header @html Cache-Control "no-cache"
+
+	# Client-side routes (/produk, /pesanan/KP-...) all load index.html.
+	try_files {path} /index.html
+
+	# Fills the api-origin meta tag in index.html from API_ORIGIN, so one
+	# image serves staging and prod. Only HTML is processed; the bundles under
+	# /assets are served untouched.
+	templates {
+		mime text/html
+	}
+	file_server
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" aria-label="Ilustrasi motor pengantar dengan peti telur terikat di jok belakang">
+            <!-- Ground shadow & speed lines -->
+            <ellipse cx="114" cy="154" rx="76" ry="8" fill="#EFE4CE"/>
+            <rect x="26" y="132" width="18" height="4" rx="2" fill="#C8F169"/>
+            <rect x="34" y="122" width="12" height="4" rx="2" fill="#2E6B3F" opacity="0.35"/>
+
+            <!-- Rear & Front Wheels -->
+            <circle cx="68" cy="134" r="20" fill="#142019"/>
+            <circle cx="68" cy="134" r="10.5" fill="#FBF6EC"/>
+            <circle cx="68" cy="134" r="4" fill="#2E6B3F"/>
+
+            <circle cx="158" cy="134" r="20" fill="#142019"/>
+            <circle cx="158" cy="134" r="10.5" fill="#FBF6EC"/>
+            <circle cx="158" cy="134" r="4" fill="#2E6B3F"/>
+
+            <!-- Rear fender & frame -->
+            <path d="M46 124 C50 108 66 102 84 108 L108 124 H134 L144 92 L158 134" fill="none" stroke="#2E6B3F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Scooter body & step-through -->
+            <path d="M62 114 C64 102 74 96 90 96 H112 C118 96 122 104 122 114 L132 118 L142 84 C144 76 150 74 156 78 L162 116 L146 130 H96 Z" fill="#2E6B3F"/>
+            <!-- Cream side panel accent -->
+            <rect x="76" y="108" width="28" height="10" rx="5" fill="#FBF6EC"/>
+
+            <!-- Seat -->
+            <path d="M64 94 C64 88 70 86 78 86 H110 C115 86 118 90 116 95 H64 Z" fill="#142019"/>
+
+            <!-- Handlebar & Yolk Headlight -->
+            <path d="M142 74 L134 62 H125" fill="none" stroke="#142019" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="155" cy="76" r="7.5" fill="#F6B93B" stroke="#142019" stroke-width="3"/>
+            <path d="M164 74 L173 71 M164 78 L173 81" stroke="#F6B93B" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Egg Crate tied on back seat -->
+            <!-- Farm eggs peeking out on top -->
+            <ellipse cx="64" cy="57" rx="6.5" ry="8" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"/>
+            <ellipse cx="77" cy="56" rx="6.5" ry="8" fill="#F6B93B" stroke="#2E6B3F" stroke-width="2.5"/>
+            <ellipse cx="90" cy="57" rx="6.5" ry="8" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"/>
+            <!-- Crate box -->
+            <rect x="52" y="58" width="50" height="32" rx="6" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2"/>
+            <!-- Crate slats -->
+            <line x1="54" y1="70" x2="100" y2="70" stroke="#2E6B3F" stroke-width="2.4"/>
+            <line x1="54" y1="80" x2="100" y2="80" stroke="#2E6B3F" stroke-width="2.4"/>
+            <!-- Tie-down straps holding crate to rear rack -->
+            <path d="M62 58 V94 M92 58 V94" stroke="#142019" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="77" cy="74" r="5" fill="#C8F169" stroke="#2E6B3F" stroke-width="2"/>
+          </svg>

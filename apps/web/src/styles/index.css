@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/outfit/800.css';
+
+/*
+ * Design tokens, taken once from the Google Stitch export
+ * (design-source/anyaman_pagi_* Tailwind config and the status badge
+ * standard). Components use these names only, never raw hex values.
+ * Fonts are self-hosted: no request to Google Fonts.
+ */
+@theme {
+  --color-cream: #fbf6ec;
+  --color-surface: #ffffff;
+  --color-ink: #142019;
+  --color-muted: #5e6b62;
+  --color-soft-border: #e6dfd0;
+  --color-bamboo: #2e6b3f;
+  --color-bamboo-soft: #eaf3ec;
+  --color-lime: #c8f169;
+  --color-yolk: #f6b93b;
+  --color-yolk-soft: #fef5de;
+  --color-terracotta: #e2774e;
+  --color-terracotta-text: #a34724;
+  --color-terracotta-soft: #fceee8;
+  --color-status-empty: #e9e6de;
+
+  /* Status badge standard: warning, fatal and info roles. */
+  --color-warning: #d98200;
+  --color-warning-text: #784b00;
+  --color-warning-soft: #fde6b0;
+  --color-fatal: #991b1b;
+  --color-fatal-dot: #fca5a5;
+  --color-info: #2b7a9e;
+  --color-info-text: #1e4e68;
+  --color-info-soft: #eaf2f8;
+
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-wordmark: 'Outfit', sans-serif;
+
+  --text-hero-mobile: 40px;
+  --text-hero-mobile--line-height: 1.03;
+  --text-hero-mobile--letter-spacing: -0.025em;
+  --text-hero-desktop: 72px;
+  --text-hero-desktop--line-height: 1.03;
+  --text-hero-desktop--letter-spacing: -0.03em;
+  --text-section-mobile: 30px;
+  --text-section-mobile--line-height: 1.1;
+  --text-section-mobile--letter-spacing: -0.02em;
+  --text-section-desktop: 48px;
+  --text-section-desktop--line-height: 1.08;
+  --text-section-desktop--letter-spacing: -0.025em;
+
+  --radius-card: 24px;
+  --radius-photo: 28px;
+  --radius-input: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 12px 36px rgba(20, 32, 25, 0.06);
+  --shadow-chip: 0 6px 20px rgba(20, 32, 25, 0.12);
+  --shadow-bar: 0 -6px 24px rgba(20, 32, 25, 0.12);
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-lime text-ink;
+  }
+
+  /* Visible focus for keyboard users on every interactive element. */
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-bamboo;
+  }
+}
