@@ -1,8 +1,9 @@
+import { ErrorCode } from '@kandang-pring/shared';
 import { DomainError } from '../common/domain-error.js';
 
 /** Midtrans failed or was unreachable. Details go to the log, not the client. */
 export class PaymentGatewayError extends DomainError {
-  readonly code = 'PAYMENT_GATEWAY_ERROR';
+  readonly code = ErrorCode.PaymentGatewayError;
 
   constructor() {
     super('Layanan pembayaran sedang bermasalah, silakan coba lagi');
@@ -10,7 +11,7 @@ export class PaymentGatewayError extends DomainError {
 }
 
 export class MalformedWebhookError extends DomainError {
-  readonly code = 'MALFORMED_WEBHOOK';
+  readonly code = ErrorCode.MalformedWebhook;
 
   constructor() {
     super('Malformed notification');
@@ -18,7 +19,7 @@ export class MalformedWebhookError extends DomainError {
 }
 
 export class InvalidSignatureError extends DomainError {
-  readonly code = 'INVALID_SIGNATURE';
+  readonly code = ErrorCode.InvalidSignature;
 
   constructor() {
     super('Invalid signature');

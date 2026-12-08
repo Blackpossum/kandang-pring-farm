@@ -1,3 +1,4 @@
+import { WebRoute, buildPath } from '@kandang-pring/shared';
 import { Injectable, Logger } from '@nestjs/common';
 import { AppConfigService } from '../config/app-config.service.js';
 import { SecretsService } from '../config/secrets.service.js';
@@ -88,7 +89,7 @@ export class MidtransClient {
       expiry: { unit: 'minutes', duration: SNAP_EXPIRY_MINUTES },
       credit_card: { secure: true },
       callbacks: {
-        finish: `${this.config.webBaseUrl}/pesanan/${request.orderCode}`,
+        finish: `${this.config.webBaseUrl}${buildPath(WebRoute.OrderStatus, { params: { orderCode: request.orderCode } })}`,
       },
     };
   }

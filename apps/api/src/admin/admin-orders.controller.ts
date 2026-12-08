@@ -1,3 +1,4 @@
+import { ApiRoute } from '@kandang-pring/shared';
 import {
   Controller,
   Get,
@@ -29,17 +30,17 @@ import { OrdersAdminService } from '../orders/orders-admin.service.js';
 @ApiSecurity('admin')
 @ApiUnauthorizedResponse({ type: ErrorResponseDto })
 @UseGuards(ApiKeyGuard)
-@Controller('admin/orders')
+@Controller()
 export class AdminOrdersController {
   constructor(private readonly orders: OrdersAdminService) {}
 
-  @Get()
+  @Get(ApiRoute.AdminOrders)
   @ApiOkResponse({ type: AdminOrderDto, isArray: true })
   list(@Query() query: AdminOrdersQueryDto): Promise<AdminOrderDto[]> {
     return this.orders.list(query.status);
   }
 
-  @Post(':code/cancel')
+  @Post(ApiRoute.AdminOrderCancel)
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiNoContentResponse({ description: 'Cancelled, reserved stock released' })
   @ApiNotFoundResponse({ type: ErrorResponseDto })
@@ -47,7 +48,7 @@ export class AdminOrdersController {
     type: ErrorResponseDto,
     description: 'ORDER_NOT_CANCELLABLE',
   })
-  cancel(@Param('code') code: string): Promise<void> {
-    return this.orders.cancel(code);
+  cancel(@Param('orderCode') orderCode: string): Promise<void> {
+    return this.orders.cancel(orderCode);
   }
 }

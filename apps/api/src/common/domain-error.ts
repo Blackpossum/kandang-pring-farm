@@ -1,20 +1,16 @@
+import { ErrorCode } from '@kandang-pring/shared';
+
 /**
- * Every business rule violation has a stable, machine-readable code. Adding a
- * code here forces an HTTP status for it in http-exception.filter.ts (the
+ * Every business rule violation has a stable, machine-readable code from the
+ * shared ErrorCode enum, so the storefront can branch on the same values.
+ * Adding a code forces an HTTP status for it in http-exception.filter.ts (the
  * compiler checks the map is complete), so no error can reach a client
- * without a deliberate status.
+ * without a deliberate status. INTERNAL_ERROR is the filter's own fallback.
  */
-export type DomainErrorCode =
-  | 'PRODUCT_NOT_FOUND'
-  | 'PRODUCT_UNAVAILABLE'
-  | 'INSUFFICIENT_STOCK'
-  | 'INVALID_PHONE'
-  | 'ORDER_NOT_FOUND'
-  | 'PAYMENT_GATEWAY_ERROR'
-  | 'MALFORMED_WEBHOOK'
-  | 'INVALID_SIGNATURE'
-  | 'SKU_TAKEN'
-  | 'ORDER_NOT_CANCELLABLE';
+export type DomainErrorCode = Exclude<
+  ErrorCode,
+  typeof ErrorCode.InternalError
+>;
 
 /** Base class for errors thrown by services. Knows nothing about HTTP. */
 export abstract class DomainError extends Error {

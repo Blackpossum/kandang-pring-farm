@@ -1,3 +1,4 @@
+import { FieldLimit } from '@kandang-pring/shared';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, MaxLength } from 'class-validator';
 
@@ -7,6 +8,6 @@ export class OrderLookupQueryDto {
     example: '081234567890',
   })
   @IsString()
-  @MaxLength(20)
+  @MaxLength(FieldLimit.PhoneMax)
   phone!: string;
 }

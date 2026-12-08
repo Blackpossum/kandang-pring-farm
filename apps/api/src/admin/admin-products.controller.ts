@@ -1,3 +1,4 @@
+import { ApiRoute } from '@kandang-pring/shared';
 import {
   Body,
   Controller,
@@ -28,24 +29,24 @@ import { ProductsAdminService } from '../products/products-admin.service.js';
 @ApiSecurity('admin')
 @ApiUnauthorizedResponse({ type: ErrorResponseDto })
 @UseGuards(ApiKeyGuard)
-@Controller('admin/products')
+@Controller()
 export class AdminProductsController {
   constructor(private readonly products: ProductsAdminService) {}
 
-  @Post()
+  @Post(ApiRoute.AdminProducts)
   @ApiCreatedResponse({ type: AdminProductDto })
   @ApiConflictResponse({ type: ErrorResponseDto, description: 'SKU_TAKEN' })
   create(@Body() body: CreateProductDto): Promise<AdminProductDto> {
     return this.products.create(body);
   }
 
-  @Patch(':id')
+  @Patch(ApiRoute.AdminProduct)
   @ApiOkResponse({ type: AdminProductDto })
   @ApiNotFoundResponse({ type: ErrorResponseDto })
   update(
-    @Param('id') id: string,
+    @Param('productId') productId: string,
     @Body() body: UpdateProductDto,
   ): Promise<AdminProductDto> {
-    return this.products.update(id, body);
+    return this.products.update(productId, body);
   }
 }

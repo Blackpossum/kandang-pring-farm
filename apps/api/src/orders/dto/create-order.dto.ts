@@ -1,3 +1,4 @@
+import { FieldLimit } from '@kandang-pring/shared';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
@@ -26,28 +27,32 @@ export class OrderItemInputDto {
   @IsNotEmpty()
   productId!: string;
 
-  @ApiProperty({ minimum: 1, maximum: 100, example: 2 })
+  @ApiProperty({
+    minimum: FieldLimit.QtyMin,
+    maximum: FieldLimit.QtyMax,
+    example: 2,
+  })
   @IsInt()
-  @Min(1)
-  @Max(100)
+  @Min(FieldLimit.QtyMin)
+  @Max(FieldLimit.QtyMax)
   qty!: number;
 }
 
 export class CreateOrderDto {
   @ApiProperty({ example: 'Bu Sri' })
   @IsString()
-  @Length(2, 100)
+  @Length(FieldLimit.CustomerNameMin, FieldLimit.CustomerNameMax)
   customerName!: string;
 
   @ApiProperty({ example: '081234567890' })
   @IsString()
-  @MaxLength(20)
+  @MaxLength(FieldLimit.PhoneMax)
   phone!: string;
 
   @ApiPropertyOptional({ example: 'sri@example.com' })
   @IsOptional()
   @IsEmail()
-  @MaxLength(254)
+  @MaxLength(FieldLimit.EmailMax)
   email?: string;
 
   @ApiProperty({ enum: DeliveryMethod, enumName: 'DeliveryMethod' })
@@ -62,12 +67,12 @@ export class CreateOrderDto {
   )
   @IsString()
   @IsNotEmpty()
-  @MaxLength(500)
+  @MaxLength(FieldLimit.AddressMax)
   address?: string;
 
   @ApiProperty({ type: [OrderItemInputDto] })
   @ArrayMinSize(1)
-  @ArrayMaxSize(20)
+  @ArrayMaxSize(FieldLimit.ItemsMax)
   @ArrayUnique((item: OrderItemInputDto) => item.productId, {
     message: 'each product may appear only once; use qty instead',
   })
