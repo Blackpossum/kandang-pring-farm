@@ -1,0 +1,17 @@
+/**
+ * Every business rule violation has a stable, machine-readable code. Adding a
+ * code here forces an HTTP status for it in http-exception.filter.ts (the
+ * compiler checks the map is complete), so no error can reach a client
+ * without a deliberate status.
+ */
+export type DomainErrorCode = 'PRODUCT_NOT_FOUND';
+
+/** Base class for errors thrown by services. Knows nothing about HTTP. */
+export abstract class DomainError extends Error {
+  abstract readonly code: DomainErrorCode;
+
+  constructor(message: string) {
+    super(message);
+    this.name = new.target.name;
+  }
+}

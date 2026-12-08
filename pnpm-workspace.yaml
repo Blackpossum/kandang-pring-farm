@@ -9,3 +9,5 @@ allowBuilds:
   '@prisma/engines': true
   esbuild: true
   prisma: true
+  # Usage telemetry pulled in by swagger-ui-dist: denied on purpose.
+  '@scarf/scarf': false
