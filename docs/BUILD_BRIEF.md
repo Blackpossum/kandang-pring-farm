@@ -317,3 +317,5 @@ Rules:
 - Accessible basics: labels on inputs, visible focus, contrast from the Stitch palette checked.
 
 Deploy: `shop.consyclestudio.site` (prod) and `shop-staging.consyclestudio.site` (staging), same PR > develop > tag flow, no secrets in the web app (it only knows the public API URL at build time).
+
+Decided: Caddy (`apps/web/Containerfile`, `apps/web/deploy/Caddyfile`), one image per environment built with `--build-arg VITE_API_URL=...`, non-root, read-only root filesystem. Caddy sends a strict CSP whose `connect-src` is `API_ORIGIN` (runtime env, must match `VITE_API_URL`), `no-cache` on everything except the fingerprinted `/assets/*` (cached a year), and serves `index.html` for every client route. Cart prices on `/keranjang` and `/checkout` are labelled as an estimate; the server total is shown on the status page.

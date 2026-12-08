@@ -5,5 +5,5 @@
 **/coverage
 **/*.tsbuildinfo
 apps/api/src/generated
-apps/web
+apps/web/design-source
 secrets

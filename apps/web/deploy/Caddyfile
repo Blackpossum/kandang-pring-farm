@@ -1,0 +1,34 @@
+# Static storefront. TLS ends at Cloudflare, so Caddy only speaks plain HTTP
+# on a localhost-published port and never manages certificates.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		# API_ORIGIN (runtime env) is the only host the page may call.
+		Content-Security-Policy "default-src 'self'; connect-src 'self' {$API_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self' data:; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Vite fingerprints everything under /assets: cache it for a year.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Everything else is index.html (any route) or a tiny public file: never
+	# cache it, or a new deploy would not reach buyers.
+	@html not path /assets/*
+	header @html Cache-Control "no-cache"
+
+	# Client-side routes (/produk, /pesanan/KP-...) all load index.html.
+	try_files {path} /index.html
+	file_server
+}
