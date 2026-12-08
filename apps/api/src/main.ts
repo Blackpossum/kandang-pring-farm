@@ -6,8 +6,8 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   configureApp(app);
   setupSwagger(app);
-  // Close Prisma cleanly when Podman stops the container (SIGTERM).
-  app.enableShutdownHooks();
+  
+  app.enableShutdownHooks(); // Close Prisma cleanly when Podman stops the container (SIGTERM).
   await app.listen(process.env.PORT ?? 3000);
 }
 
