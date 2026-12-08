@@ -24,3 +24,11 @@ export class InsufficientStockError extends DomainError {
     super(`Stok tidak cukup untuk ${productName}`);
   }
 }
+
+export class SkuTakenError extends DomainError {
+  readonly code = 'SKU_TAKEN';
+
+  constructor(sku: string) {
+    super(`SKU ${sku} is already used by another product`);
+  }
+}

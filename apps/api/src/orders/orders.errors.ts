@@ -16,3 +16,12 @@ export class OrderNotFoundError extends DomainError {
     super('Pesanan tidak ditemukan');
   }
 }
+
+/** Only an order still awaiting payment can be cancelled. */
+export class OrderNotCancellableError extends DomainError {
+  readonly code = 'ORDER_NOT_CANCELLABLE';
+
+  constructor(status: string) {
+    super(`Order is ${status}; only PENDING_PAYMENT orders can be cancelled`);
+  }
+}
