@@ -18,7 +18,10 @@ const STATUS_BY_CODE: Record<DomainErrorCode, HttpStatus> = {
   [ErrorCode.InsufficientStock]: HttpStatus.CONFLICT,
   [ErrorCode.InvalidPhone]: HttpStatus.BAD_REQUEST,
   [ErrorCode.OrderNotFound]: HttpStatus.NOT_FOUND,
-  [ErrorCode.PaymentGatewayError]: HttpStatus.BAD_GATEWAY,
+  // 503, not 502: Cloudflare replaces an origin 502/504 with its own page,
+  // which has no CORS headers, so the shop could only say "cannot connect".
+  // A 503 passes through with our { code, message }.
+  [ErrorCode.PaymentGatewayError]: HttpStatus.SERVICE_UNAVAILABLE,
   [ErrorCode.MalformedWebhook]: HttpStatus.BAD_REQUEST,
   [ErrorCode.InvalidSignature]: HttpStatus.FORBIDDEN,
   [ErrorCode.SkuTaken]: HttpStatus.CONFLICT,

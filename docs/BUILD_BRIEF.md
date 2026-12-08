@@ -204,7 +204,7 @@ Admin (header `x-api-key`):
    - `expire`, `cancel`, `deny`: PENDING_PAYMENT to EXPIRED or CANCELLED, release stock
    - any transition out of PAID, EXPIRED or CANCELLED is ignored and logged (no going backwards)
    - exception for money: `settlement` (or accepted `capture`) on an EXPIRED order keeps the status, sets `Order.needsReview = true` and logs a warning, so Erwin can refund or fulfil by hand
-6. Response codes: 400 for a malformed body and 403 for a bad signature (neither can come from Midtrans), 502 when the Midtrans status API is unreachable (so Midtrans retries), and 200 for everything else: processed, duplicate, or recorded in `RejectedWebhook` (unknown order, amount or status mismatch), so Midtrans stops retrying.
+6. Response codes: 400 for a malformed body and 403 for a bad signature (neither can come from Midtrans), 503 when the Midtrans status API is unreachable (so Midtrans retries; not 502, which Cloudflare replaces with its own error page), and 200 for everything else: processed, duplicate, or recorded in `RejectedWebhook` (unknown order, amount or status mismatch), so Midtrans stops retrying.
 7. Recording the `PaymentEvent` (`INSERT ... ON CONFLICT DO NOTHING`) and changing the order happen in one transaction: if the status change fails, the event rolls back too and Midtrans' retry is processed, not mistaken for a duplicate.
 
 **Expiry job:** every 5 minutes, find PENDING_PAYMENT orders past `expiresAt`, mark EXPIRED and release stock in the same transaction. It is the safety net if a webhook is lost.
