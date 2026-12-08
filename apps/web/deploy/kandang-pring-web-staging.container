@@ -1,0 +1,32 @@
+# Example Podman Quadlet unit for the staging storefront. Copy to
+# ~/.config/containers/systemd/ on the host, adjust Image and the port, then:
+#   systemctl --user daemon-reload && systemctl --user start kandang-pring-web-staging
+# For prod: swap staging for prod in names and hostnames, and use the image
+# built with the prod VITE_API_URL.
+
+[Unit]
+Description=Kandang Pring storefront (staging)
+After=network-online.target
+
+[Container]
+# Placeholder: the image the platform built for this release.
+Image=localhost/kandang-pring-web:staging
+ContainerName=kandang-pring-web-staging
+
+# Used in the Content-Security-Policy connect-src. Must match VITE_API_URL.
+Environment=API_ORIGIN=https://shop-api-staging.consyclestudio.site
+
+# Placeholder port: only reachable from the host (cloudflared / reverse proxy).
+PublishPort=127.0.0.1:3201:8080
+
+ReadOnly=true
+Tmpfs=/tmp
+NoNewPrivileges=true
+DropCapability=ALL
+
+[Service]
+Restart=always
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

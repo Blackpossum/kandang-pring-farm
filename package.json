@@ -1,6 +1,9 @@
 {
   "name": "kandang-pring-farm",
   "private": true,
+  "scripts": {
+    "build:shared": "pnpm --filter @kandang-pring/shared build"
+  },
   "packageManager": "pnpm@11.23.0",
   "engines": {
     "node": ">=24"

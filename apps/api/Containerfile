@@ -14,9 +14,13 @@ WORKDIR /repo
 # Manifests first, so dependency layers are cached until they change.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/
-RUN pnpm install --frozen-lockfile --filter @kandang-pring/api
+COPY packages/shared/package.json packages/shared/
+RUN pnpm install --frozen-lockfile --filter @kandang-pring/api...
+COPY packages/shared packages/shared
 COPY apps/api apps/api
-RUN pnpm --filter @kandang-pring/api build
+# The shared contract compiles first: the API imports its dist/ at runtime.
+RUN pnpm --filter @kandang-pring/shared build \
+ && pnpm --filter @kandang-pring/api build
 # A self-contained copy with production dependencies only.
 RUN pnpm --filter @kandang-pring/api deploy --prod --legacy /out \
  && cp -r apps/api/dist /out/dist

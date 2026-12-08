@@ -1,19 +1,20 @@
+import {
+  MOBILE_PHONE_PATTERN,
+  compactPhone,
+  toInternationalPhone,
+} from '@kandang-pring/shared';
 import { InvalidPhoneError } from './orders.errors.js';
 
-const PREFIXES = ['+62', '62', '0'];
-const MOBILE_NUMBER = /^8\d{7,11}$/; // Indonesian mobile, after the prefix
-
 /**
- * One canonical form (+628...) for every way people type a number
- * (0812..., 62812..., +62 812-...), so the phone typed on the status page
- * matches the one stored at checkout.
+ * One canonical international form for every way people type a number
+ * (local, with country code, with spaces or dashes), so the phone typed on the status page
+ * matches the one stored at checkout. The pattern is shared with the
+ * storefront, so both sides accept exactly the same numbers.
  */
 export function normalizePhone(raw: string): string {
-  const compact = raw.replace(/[\s-]/g, '');
-  const prefix = PREFIXES.find((candidate) => compact.startsWith(candidate));
-  const local = prefix === undefined ? '' : compact.slice(prefix.length);
-  if (!MOBILE_NUMBER.test(local)) {
+  const compact = compactPhone(raw);
+  if (!MOBILE_PHONE_PATTERN.test(compact)) {
     throw new InvalidPhoneError();
   }
-  return `+62${local}`;
+  return toInternationalPhone(compact);
 }

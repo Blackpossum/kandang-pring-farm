@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" aria-label="Ilustrasi gelembung pesan hijau bambu dengan anak ayam menyapa">
+            <!-- Ground shadow -->
+            <ellipse cx="110" cy="154" rx="70" ry="8" fill="#EFE4CE"/>
+
+            <!-- Bamboo sprig behind bubble -->
+            <rect x="160" y="42" width="7" height="20" rx="2.5" fill="#2E6B3F"/>
+            <rect x="160" y="65" width="7" height="24" rx="2.5" fill="#2E6B3F"/>
+            <path d="M168 54 C177 51 181 44 178 40 C172 42 169 47 168 53 Z" fill="#2E6B3F"/>
+
+            <!-- Main Bamboo Green Speech Bubble -->
+            <path d="M52 56 C52 46 60 38 70 38 H148 C158 38 166 46 166 56 V108 C166 118 158 126 148 126 H92 L70 144 V126 H70 C60 126 52 118 52 108 Z" fill="#2E6B3F" stroke="#142019" stroke-width="3.2" stroke-linejoin="round"/>
+
+            <!-- Cream Chat Dots inside bubble -->
+            <circle cx="88" cy="82" r="7" fill="#FBF6EC"/>
+            <circle cx="109" cy="82" r="7" fill="#C8F169"/>
+            <circle cx="130" cy="82" r="7" fill="#FBF6EC"/>
+
+            <!-- Cheerful Yolk Chick peeking at bottom-right -->
+            <circle cx="146" cy="126" r="19" fill="#F6B93B" stroke="#142019" stroke-width="3"/>
+            <!-- Chick comb -->
+            <path d="M141 107 C142 102 146 101 148 105 C150 102 154 103 153 108" fill="#F6B93B" stroke="#142019" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Chick wing -->
+            <path d="M135 129 C139 124 146 125 148 131 C145 136 138 135 135 129 Z" fill="#FBF6EC"/>
+            <!-- Eye & beak -->
+            <circle cx="152" cy="122" r="2.3" fill="#142019"/>
+            <path d="M164 124 L173 127 L164 130.5 Z" fill="#142019"/>
+          </svg>

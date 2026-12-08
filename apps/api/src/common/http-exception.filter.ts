@@ -6,22 +6,23 @@ import {
   HttpStatus,
   Logger,
 } from '@nestjs/common';
+import { ErrorCode } from '@kandang-pring/shared';
 import type { Response } from 'express';
 import { DomainError, type DomainErrorCode } from './domain-error.js';
 import type { ErrorResponseDto } from './error-response.dto.js';
 
 /** The single place where domain errors become HTTP status codes. */
 const STATUS_BY_CODE: Record<DomainErrorCode, HttpStatus> = {
-  PRODUCT_NOT_FOUND: HttpStatus.NOT_FOUND,
-  PRODUCT_UNAVAILABLE: HttpStatus.CONFLICT,
-  INSUFFICIENT_STOCK: HttpStatus.CONFLICT,
-  INVALID_PHONE: HttpStatus.BAD_REQUEST,
-  ORDER_NOT_FOUND: HttpStatus.NOT_FOUND,
-  PAYMENT_GATEWAY_ERROR: HttpStatus.BAD_GATEWAY,
-  MALFORMED_WEBHOOK: HttpStatus.BAD_REQUEST,
-  INVALID_SIGNATURE: HttpStatus.FORBIDDEN,
-  SKU_TAKEN: HttpStatus.CONFLICT,
-  ORDER_NOT_CANCELLABLE: HttpStatus.CONFLICT,
+  [ErrorCode.ProductNotFound]: HttpStatus.NOT_FOUND,
+  [ErrorCode.ProductUnavailable]: HttpStatus.CONFLICT,
+  [ErrorCode.InsufficientStock]: HttpStatus.CONFLICT,
+  [ErrorCode.InvalidPhone]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.OrderNotFound]: HttpStatus.NOT_FOUND,
+  [ErrorCode.PaymentGatewayError]: HttpStatus.BAD_GATEWAY,
+  [ErrorCode.MalformedWebhook]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.InvalidSignature]: HttpStatus.FORBIDDEN,
+  [ErrorCode.SkuTaken]: HttpStatus.CONFLICT,
+  [ErrorCode.OrderNotCancellable]: HttpStatus.CONFLICT,
 };
 
 type ErrorReply = { status: HttpStatus; body: ErrorResponseDto };
@@ -52,7 +53,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
     return {
       status: HttpStatus.INTERNAL_SERVER_ERROR,
       body: {
-        code: 'INTERNAL_ERROR',
+        code: ErrorCode.InternalError,
         message: 'Terjadi kesalahan pada server',
       },
     };

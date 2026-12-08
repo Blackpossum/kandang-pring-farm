@@ -1,3 +1,4 @@
+import { ApiRoute } from '@kandang-pring/shared';
 import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
 import {
   ApiOkResponse,
@@ -11,11 +12,11 @@ import { PrismaService } from '../prisma/prisma.service.js';
 /** Liveness plus a database round trip, for the platform and the Telegram alert. */
 @ApiTags('health')
 @SkipThrottle()
-@Controller('health')
+@Controller()
 export class HealthController {
   constructor(private readonly prisma: PrismaService) {}
 
-  @Get()
+  @Get(ApiRoute.Health)
   @ApiOkResponse({ schema: { example: { status: 'ok', database: 'ok' } } })
   @ApiServiceUnavailableResponse({ type: ErrorResponseDto })
   async check(): Promise<{ status: 'ok'; database: 'ok' }> {

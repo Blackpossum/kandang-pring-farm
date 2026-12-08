@@ -1,3 +1,4 @@
+import { ApiRoute } from '@kandang-pring/shared';
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import {
   ApiBadGatewayResponse,
@@ -20,14 +21,14 @@ import { CheckoutService } from './checkout.service.js';
 import { OrdersService } from './orders.service.js';
 
 @ApiTags('orders')
-@Controller('orders')
+@Controller()
 export class OrdersController {
   constructor(
     private readonly checkoutService: CheckoutService,
     private readonly orders: OrdersService,
   ) {}
 
-  @Post()
+  @Post(ApiRoute.Orders)
   @Throttle({ default: { ttl: 60_000, limit: 10 } }) // checkout holds stock
   @ApiCreatedResponse({ type: CheckoutResponseDto })
   @ApiBadRequestResponse({ type: ErrorResponseDto })
@@ -43,13 +44,13 @@ export class OrdersController {
     return this.checkoutService.checkout(body);
   }
 
-  @Get(':code')
+  @Get(ApiRoute.Order)
   @ApiOkResponse({ type: OrderResponseDto })
   @ApiNotFoundResponse({ type: ErrorResponseDto })
   status(
-    @Param('code') code: string,
+    @Param('orderCode') orderCode: string,
     @Query() query: OrderLookupQueryDto,
   ): Promise<OrderResponseDto> {
-    return this.orders.findByCode(code, query.phone);
+    return this.orders.findByCode(orderCode, query.phone);
   }
 }

@@ -1,3 +1,4 @@
+import { ApiRoute } from '@kandang-pring/shared';
 import {
   Body,
   Controller,
@@ -21,7 +22,7 @@ import { MidtransWebhookService } from './midtrans-webhook.service.js';
 @ApiTags('payments')
 // Midtrans retries from a few addresses; a limit here could drop real payments.
 @SkipThrottle()
-@Controller('payments/midtrans')
+@Controller()
 export class MidtransWebhookController {
   constructor(private readonly webhook: MidtransWebhookService) {}
 
@@ -29,7 +30,7 @@ export class MidtransWebhookController {
    * Body typed as unknown on purpose: the global ValidationPipe skips it, and
    * the service checks the fields it needs (Midtrans sends many more).
    */
-  @Post('notification')
+  @Post(ApiRoute.MidtransNotification)
   @HttpCode(HttpStatus.OK)
   @ApiOkResponse({
     description: 'Processed, duplicate or recorded as rejected',

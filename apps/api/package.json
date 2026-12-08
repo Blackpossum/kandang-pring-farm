@@ -26,6 +26,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@kandang-pring/shared": "workspace:*",
     "@nestjs/common": "^12.0.1",
     "@nestjs/core": "^12.0.1",
     "@nestjs/platform-express": "^12.0.1",
