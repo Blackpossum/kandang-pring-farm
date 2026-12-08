@@ -51,6 +51,26 @@ Cloudflare tunnel (*.consyclestudio.site)
 
 These are written by hand instead of with `selfhost-app add`, because that command assumes one image per app on port 8080 with `DATABASE_URL` in the environment. This app has two images and reads its secrets from files.
 
+## Secrets
+
+Podman secrets of the `selfhost` user, mounted as files under `/run/secrets/`. Values are typed at a hidden prompt, so they never land in shell history:
+
+```bash
+read -rs K && printf '%s' "$K" | podman secret create --replace <name> - && unset K
+```
+
+| Secret | Value | From |
+|---|---|---|
+| `kp_database_url_staging` / `_prod` | Postgres URL | written by `deploy/setup-database.sh` |
+| `kp_midtrans_server_key` | Server Key, `SB-Mid-server-...` in sandbox | Midtrans dashboard > Settings > Access Keys > Generate server key |
+| `kp_midtrans_signature_key` | Signature Secret Key | same page, the eye icon next to Signature Secret Key |
+| `kp_admin_api_key` | any long random string | `head -c 32 /dev/urandom \| od -An -tx1 \| tr -d ' \n'` |
+
+- **Two Midtrans keys since 28 October 2026.** Server keys authorize our calls (Snap, status API). Payment notifications are signed with the account's Signature Secret Key, which differs from the server key once a new server key is generated. A wrong signature key shows up as `INVALID_SIGNATURE` rejections and orders that never turn paid.
+- **Server key permissions.** Each server key has its own permissions; it needs Snap and the transaction status API. A key that may not call Snap gets `403 Access denied`. Midtrans shows a server key only once, at creation: to change one, generate a new key, store it, restart the API, then revoke the old key.
+- **Rotating the Signature Secret Key** without losing Midtrans retries: store the current value as `kp_midtrans_signature_key_previous` and mount it in the unit, regenerate in the dashboard and store the new value as `kp_midtrans_signature_key`, restart; remove the previous one once no notifications signed with it arrive.
+- After changing a secret: `systemctl --user restart kandang-pring-api-staging` (the container is recreated and mounts the new value).
+
 ## 1. Deploy staging (steps 7 and 10)
 
 **One time, in this order:**
@@ -121,7 +141,8 @@ journalctl --user -u kandang-pring-api-staging -n 50 --no-pager
 ```
 
 - No notification line at all: the notification URL is wrong, or Cloudflare blocked the call (check Security > Events for the webhook path).
-- `INVALID_SIGNATURE`: the server key secret does not match the sandbox account.
+- `INVALID_SIGNATURE`: `kp_midtrans_signature_key` is not the account's current Signature Secret Key.
+- `POST /orders 502`: the API log line `Midtrans POST .../snap/v1/transactions returned <status>: <reason>` says why; `403 Access denied` means the server key may not call Snap (see Secrets).
 
 The admin endpoints show the order too (key from the `kp_admin_api_key` secret, sent as `x-api-key`; use Swagger's Authorize button so the key stays out of your shell history).
 

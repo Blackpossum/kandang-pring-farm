@@ -36,6 +36,9 @@ Environment=CLIENT_IP_HEADER=cf-connecting-ip
 # reads (/run/secrets/kp_database_url). uid 1000 is the image's node user.
 Secret=kp_database_url_staging,type=mount,target=kp_database_url,uid=1000,mode=0400
 Secret=kp_midtrans_server_key,type=mount,target=kp_midtrans_server_key,uid=1000,mode=0400
+# Verifies payment notifications (Midtrans Signature Secret Key). While
+# rotating it, also mount the old one as kp_midtrans_signature_key_previous.
+Secret=kp_midtrans_signature_key,type=mount,target=kp_midtrans_signature_key,uid=1000,mode=0400
 Secret=kp_admin_api_key,type=mount,target=kp_admin_api_key,uid=1000,mode=0400
 
 ReadOnly=true

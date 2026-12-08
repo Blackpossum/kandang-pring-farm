@@ -6,7 +6,9 @@ import {
   parseNotification,
 } from './midtrans-notification.js';
 
-const KEY = 'test-server-key';
+const KEY = 'test-signature-key';
+const PREVIOUS = 'test-previous-signature-key';
+const SERVER_KEY = 'test-server-key';
 
 function signed(
   overrides: Partial<MidtransNotification> = {},
@@ -22,22 +24,41 @@ function signed(
 }
 
 describe('hasValidSignature', () => {
+  it('rejects a signature made with the server key', () => {
+    const base = signed();
+    const withServerKey = expectedSignature(base, SERVER_KEY);
+    expect(
+      hasValidSignature({ ...base, signature_key: withServerKey }, [KEY]),
+    ).toBe(false);
+  });
+
+  it('accepts the previous key during a rotation', () => {
+    const base = signed();
+    const withPrevious = expectedSignature(base, PREVIOUS);
+    expect(
+      hasValidSignature({ ...base, signature_key: withPrevious }, [
+        KEY,
+        PREVIOUS,
+      ]),
+    ).toBe(true);
+  });
+
   it('accepts a correctly signed notification', () => {
-    expect(hasValidSignature(signed(), KEY)).toBe(true);
+    expect(hasValidSignature(signed(), [KEY])).toBe(true);
   });
 
   it('rejects a tampered amount', () => {
-    expect(hasValidSignature(signed({ gross_amount: '1.00' }), KEY)).toBe(
+    expect(hasValidSignature(signed({ gross_amount: '1.00' }), [KEY])).toBe(
       false,
     );
   });
 
   it('rejects a signature made with another key', () => {
-    expect(hasValidSignature(signed(), 'other-key')).toBe(false);
+    expect(hasValidSignature(signed(), ['other-key'])).toBe(false);
   });
 
   it('rejects a signature of the wrong length without throwing', () => {
-    expect(hasValidSignature(signed({ signature_key: 'abc' }), KEY)).toBe(
+    expect(hasValidSignature(signed({ signature_key: 'abc' }), [KEY])).toBe(
       false,
     );
   });

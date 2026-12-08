@@ -112,8 +112,9 @@ export class MidtransClient {
       throw new PaymentGatewayError();
     }
     if (!response.ok) {
+      const reason = await errorReason(response);
       this.logger.error(
-        `Midtrans ${method} ${url} returned ${response.status}`,
+        `Midtrans ${method} ${url} returned ${response.status}: ${reason}`,
       );
       throw new PaymentGatewayError();
     }
@@ -135,4 +136,30 @@ export class MidtransClient {
 
 function optionalString(value: unknown): string | undefined {
   return typeof value === 'string' ? value : undefined;
+}
+
+const MAX_REASON_LENGTH = 200;
+
+/**
+ * Midtrans' own explanation of a failed call ({ error } or { error_messages }),
+ * for the server log only. These bodies hold no secrets or buyer data; the
+ * text is still capped so a proxy's HTML page cannot flood the log.
+ */
+async function errorReason(response: Response): Promise<string> {
+  const text = await response.text().catch(() => '');
+  try {
+    const body = JSON.parse(text) as {
+      error?: unknown;
+      error_messages?: unknown;
+    };
+    const messages = Array.isArray(body.error_messages)
+      ? body.error_messages.join('; ')
+      : body.error;
+    if (typeof messages === 'string' && messages !== '') {
+      return messages.slice(0, MAX_REASON_LENGTH);
+    }
+  } catch {
+    // Not JSON: fall through to the raw text.
+  }
+  return text.slice(0, MAX_REASON_LENGTH) || 'no body';
 }

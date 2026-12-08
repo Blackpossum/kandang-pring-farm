@@ -16,5 +16,8 @@ export const FAKE_SECRETS = {
     process.env.TEST_DATABASE_URL ??
     'postgresql://kp_test:kp_test@127.0.0.1:55433/kp_api_test',
   kp_midtrans_server_key: 'e2e-fake-midtrans-server-key',
+  // Deliberately different from the server key, as on a real account since
+  // 28 October 2026, so a check against the wrong key fails the tests.
+  kp_midtrans_signature_key: 'e2e-fake-midtrans-signature-key',
   kp_admin_api_key: 'e2e-fake-admin-api-key',
 };

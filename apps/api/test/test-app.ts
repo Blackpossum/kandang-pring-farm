@@ -67,7 +67,7 @@ export function checkoutBody(productId: string, qty: number) {
   };
 }
 
-/** A notification signed the way Midtrans signs it, with the fake key. */
+/** A notification signed the way Midtrans signs it, with the fake signature key. */
 export function notification(
   orderCode: string,
   {
@@ -91,7 +91,7 @@ export function notification(
     ...fields,
     signature_key:
       signature ??
-      expectedSignature(fields, FAKE_SECRETS.kp_midtrans_server_key),
+      expectedSignature(fields, FAKE_SECRETS.kp_midtrans_signature_key),
     transaction_id: transactionId,
     transaction_status: status,
     payment_type: 'qris',

@@ -50,7 +50,7 @@ export class MidtransWebhookService {
       throw new MalformedWebhookError();
     }
     const orderCode = notification.order_id;
-    if (!hasValidSignature(notification, this.secrets.midtransServerKey)) {
+    if (!hasValidSignature(notification, this.secrets.midtransSignatureKeys)) {
       await this.reject(
         orderCode,
         WebhookRejectReason.INVALID_SIGNATURE,

@@ -21,7 +21,7 @@ No `.env` files: the API and the Prisma CLI read secrets from files in `SECRETS_
 ```bash
 mkdir -p ~/.config/kandang-pring/secrets && chmod 700 ~/.config/kandang-pring/secrets
 export SECRETS_DIR=~/.config/kandang-pring/secrets
-# write kp_database_url, kp_midtrans_server_key, kp_admin_api_key there (one value per file)
+# write kp_database_url, kp_midtrans_server_key, kp_midtrans_signature_key, kp_admin_api_key there (one value per file)
 pnpm --filter @kandang-pring/api db:migrate:dev
 pnpm --filter @kandang-pring/api db:seed
 pnpm --filter @kandang-pring/api start:dev

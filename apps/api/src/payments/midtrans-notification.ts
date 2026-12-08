@@ -34,24 +34,34 @@ export function parseNotification(body: unknown): MidtransNotification | null {
   return complete ? (record as MidtransNotification) : null;
 }
 
-/** signature_key = SHA512(order_id + status_code + gross_amount + server key) */
+/**
+ * signature_key = SHA512(order_id + status_code + gross_amount + Signature
+ * Secret Key). Before 28 October 2026 Midtrans used the server key here.
+ */
 export function expectedSignature(
   n: Pick<MidtransNotification, 'order_id' | 'status_code' | 'gross_amount'>,
-  serverKey: string,
+  signatureKey: string,
 ): string {
   return createHash('sha512')
-    .update(n.order_id + n.status_code + n.gross_amount + serverKey)
+    .update(n.order_id + n.status_code + n.gross_amount + signatureKey)
     .digest('hex');
 }
 
-/** Constant-time compare, so response timing does not leak the signature. */
+/**
+ * True when the signature matches any accepted key (more than one only while
+ * rotating). Constant-time compare, so timing does not leak the signature.
+ */
 export function hasValidSignature(
   n: MidtransNotification,
-  serverKey: string,
+  signatureKeys: readonly string[],
 ): boolean {
-  const expected = Buffer.from(expectedSignature(n, serverKey));
   const actual = Buffer.from(n.signature_key);
-  return expected.length === actual.length && timingSafeEqual(expected, actual);
+  return signatureKeys.some((key) => {
+    const expected = Buffer.from(expectedSignature(n, key));
+    return (
+      expected.length === actual.length && timingSafeEqual(expected, actual)
+    );
+  });
 }
 
 /** Midtrans sends amounts as strings like "195000.00"; ours are whole rupiah. */
