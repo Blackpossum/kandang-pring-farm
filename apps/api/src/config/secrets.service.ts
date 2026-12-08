@@ -1,5 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { loadSecrets, type Secrets } from './secret-files.js';
+import {
+  loadOptionalSecrets,
+  loadSecrets,
+  type OptionalSecrets,
+  type Secrets,
+} from './secret-files.js';
 
 /**
  * The only place the app gets secrets from. Every secret is read once, at
@@ -12,9 +17,11 @@ import { loadSecrets, type Secrets } from './secret-files.js';
 @Injectable()
 export class SecretsService {
   readonly #secrets: Secrets;
+  readonly #optional: OptionalSecrets;
 
   constructor() {
     this.#secrets = loadSecrets();
+    this.#optional = loadOptionalSecrets();
   }
 
   get databaseUrl(): string {
@@ -23,6 +30,16 @@ export class SecretsService {
 
   get midtransServerKey(): string {
     return this.#secrets.midtransServerKey;
+  }
+
+  /**
+   * Keys a notification signature may match: the current Signature Secret
+   * Key, plus the previous one while a rotation is in progress.
+   */
+  get midtransSignatureKeys(): readonly string[] {
+    const previous = this.#optional.midtransSignatureKeyPrevious;
+    const current = this.#secrets.midtransSignatureKey;
+    return previous ? [current, previous] : [current];
   }
 
   get adminApiKey(): string {

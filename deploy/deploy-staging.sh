@@ -15,6 +15,12 @@ WEB_URL="https://shop-staging.consyclestudio.site"
 
 step() { printf '\n== %s\n' "$1"; }
 
+# Secrets the API refuses to start without (the database URL is step 1).
+for secret in kp_midtrans_server_key kp_midtrans_signature_key kp_admin_api_key; do
+  podman secret exists "$secret" ||
+    { echo "missing Podman secret $secret: see 'Secrets' in docs/DEPLOY.md" >&2; exit 1; }
+done
+
 step "1/7 database in the platform postgres"
 sh deploy/setup-database.sh staging
 
