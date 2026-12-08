@@ -1,5 +1,6 @@
 import { type INestApplication, ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { API_KEY_HEADER } from './common/api-key.guard.js';
 import { HttpExceptionFilter } from './common/http-exception.filter.js';
 
 /**
@@ -25,6 +26,7 @@ export function setupSwagger(app: INestApplication): void {
       'Catalog, checkout and Midtrans sandbox payments for Kandang Pring Farm.',
     )
     .setVersion('0.1.0')
+    .addApiKey({ type: 'apiKey', in: 'header', name: API_KEY_HEADER }, 'admin')
     .build();
   SwaggerModule.setup('docs', app, () =>
     SwaggerModule.createDocument(app, config),

@@ -12,7 +12,9 @@ export type DomainErrorCode =
   | 'ORDER_NOT_FOUND'
   | 'PAYMENT_GATEWAY_ERROR'
   | 'MALFORMED_WEBHOOK'
-  | 'INVALID_SIGNATURE';
+  | 'INVALID_SIGNATURE'
+  | 'SKU_TAKEN'
+  | 'ORDER_NOT_CANCELLABLE';
 
 /** Base class for errors thrown by services. Knows nothing about HTTP. */
 export abstract class DomainError extends Error {

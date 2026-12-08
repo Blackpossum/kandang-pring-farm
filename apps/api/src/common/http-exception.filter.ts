@@ -20,6 +20,8 @@ const STATUS_BY_CODE: Record<DomainErrorCode, HttpStatus> = {
   PAYMENT_GATEWAY_ERROR: HttpStatus.BAD_GATEWAY,
   MALFORMED_WEBHOOK: HttpStatus.BAD_REQUEST,
   INVALID_SIGNATURE: HttpStatus.FORBIDDEN,
+  SKU_TAKEN: HttpStatus.CONFLICT,
+  ORDER_NOT_CANCELLABLE: HttpStatus.CONFLICT,
 };
 
 type ErrorReply = { status: HttpStatus; body: ErrorResponseDto };

@@ -179,9 +179,9 @@ Admin (header `x-api-key`):
 | Method | Path | Purpose |
 |---|---|---|
 | POST | /admin/products | create product |
-| PATCH | /admin/products/:id | update price, stock, active |
+| PATCH | /admin/products/:id | update price, stock (absolute shelf count), active |
 | GET | /admin/orders?status= | list orders |
-| POST | /admin/orders/:code/cancel | cancel a pending order, release stock |
+| POST | /admin/orders/:code/cancel | cancel a pending order, release stock (204; 409 if not PENDING_PAYMENT) |
 
 ## 5. Core rules (the interview talking points)
 
