@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import {
+  ApiBadGatewayResponse,
   ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
@@ -14,12 +15,16 @@ import {
   CheckoutResponseDto,
   OrderResponseDto,
 } from './dto/order-response.dto.js';
+import { CheckoutService } from './checkout.service.js';
 import { OrdersService } from './orders.service.js';
 
 @ApiTags('orders')
 @Controller('orders')
 export class OrdersController {
-  constructor(private readonly orders: OrdersService) {}
+  constructor(
+    private readonly checkoutService: CheckoutService,
+    private readonly orders: OrdersService,
+  ) {}
 
   @Post()
   @ApiCreatedResponse({ type: CheckoutResponseDto })
@@ -28,8 +33,12 @@ export class OrdersController {
     type: ErrorResponseDto,
     description: 'INSUFFICIENT_STOCK or PRODUCT_UNAVAILABLE',
   })
+  @ApiBadGatewayResponse({
+    type: ErrorResponseDto,
+    description: 'Midtrans failed; the order was cancelled and stock released',
+  })
   checkout(@Body() body: CreateOrderDto): Promise<CheckoutResponseDto> {
-    return this.orders.checkout(body);
+    return this.checkoutService.checkout(body);
   }
 
   @Get(':code')

@@ -17,6 +17,9 @@ const STATUS_BY_CODE: Record<DomainErrorCode, HttpStatus> = {
   INSUFFICIENT_STOCK: HttpStatus.CONFLICT,
   INVALID_PHONE: HttpStatus.BAD_REQUEST,
   ORDER_NOT_FOUND: HttpStatus.NOT_FOUND,
+  PAYMENT_GATEWAY_ERROR: HttpStatus.BAD_GATEWAY,
+  MALFORMED_WEBHOOK: HttpStatus.BAD_REQUEST,
+  INVALID_SIGNATURE: HttpStatus.FORBIDDEN,
 };
 
 type ErrorReply = { status: HttpStatus; body: ErrorResponseDto };
