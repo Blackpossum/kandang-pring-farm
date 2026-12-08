@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../lib/cx';
 
-const BASE = 'min-h-11 shrink-0 rounded-pill px-4 text-sm font-bold';
+const BASE = 'min-h-11 shrink-0 rounded-pill px-4 text-sm md:px-5';
 const STATE = {
-  selected: 'bg-lime text-ink',
-  idle: 'bg-surface text-ink shadow-card hover:bg-bamboo-soft',
+  selected: 'bg-lime font-bold text-ink',
+  idle: 'bg-surface font-semibold text-ink shadow-card hover:bg-bamboo-soft',
 } as const;
 
 type ChipProps<T extends string> = {

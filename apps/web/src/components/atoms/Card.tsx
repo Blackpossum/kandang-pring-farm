@@ -6,17 +6,30 @@ const TONE = {
   surface: 'bg-surface',
   outlined: 'bg-surface border border-soft-border',
   bamboo: 'bg-bamboo text-surface',
+  /** The one dark feature card (Untuk Peternak). */
+  ink: 'bg-ink text-surface',
   cream: 'bg-cream',
+  /** White note with the thin bamboo rule on its left edge. */
+  note: 'bg-surface border-l-4 border-l-bamboo',
 } as const;
 
 const PADDING = {
   none: '',
   sm: 'p-3',
+  /** Product card: 12px in the phone grid, 20px from md up. */
+  product: 'p-3 md:p-5',
   md: 'p-5',
+  /** Wide bento strip: more room left and right than top and bottom. */
+  strip: 'px-5 py-4 lg:px-7 lg:py-5',
   lg: 'p-6 md:p-8',
-  xl: 'p-6 md:p-12',
+  xl: 'p-5 lg:p-12',
 } as const;
 const RADIUS = { card: 'rounded-card', photo: 'rounded-photo' } as const;
+const WIDTH = {
+  auto: '',
+  /** Fixed 150px tile in a sideways swipe row (Stitch mobile hero). */
+  mini: 'w-[150px] shrink-0',
+} as const;
 const LAYOUT = {
   column: 'flex flex-col',
   /** Content spread top to bottom, footer pinned to the bottom. */
@@ -30,6 +43,7 @@ type CardProps = HTMLAttributes<HTMLElement> & {
   padding?: keyof typeof PADDING;
   radius?: keyof typeof RADIUS;
   layout?: keyof typeof LAYOUT;
+  width?: keyof typeof WIDTH;
   gap?: Gap;
   elevated?: boolean;
   children: ReactNode;
@@ -45,6 +59,7 @@ export function Card({
   padding = 'md',
   radius = 'card',
   layout = 'column',
+  width = 'auto',
   gap = 'md',
   elevated = true,
   ...rest
@@ -52,11 +67,12 @@ export function Card({
   return (
     <Element
       className={cx(
-        'relative overflow-hidden',
+        'relative isolate overflow-hidden',
         TONE[tone],
         PADDING[padding],
         RADIUS[radius],
         LAYOUT[layout],
+        WIDTH[width],
         GAP[gap],
         elevated && 'shadow-card',
       )}
@@ -72,19 +88,34 @@ function CardHeader({ children }: { children: ReactNode }) {
   );
 }
 
-/** Square art area on cream, with an optional badge in the top-left corner. */
+const MEDIA_RATIO = {
+  square: 'aspect-square',
+  /** Product photo: square in the phone grid, 4:3 from md up (Stitch). */
+  product: 'aspect-square md:aspect-[4/3]',
+} as const;
+
+/** Photo or art area on cream, with an optional badge in the top-left corner. */
 function CardMedia({
   overlay,
+  ratio = 'square',
   children,
 }: {
   overlay?: ReactNode;
+  ratio?: keyof typeof MEDIA_RATIO;
   children: ReactNode;
 }) {
   return (
-    <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-photo bg-cream">
+    <div
+      className={cx(
+        'relative flex items-center justify-center overflow-hidden rounded-photo bg-cream',
+        MEDIA_RATIO[ratio],
+      )}
+    >
       {children}
       {overlay ? (
-        <span className="absolute top-2 left-2">{overlay}</span>
+        <span className="absolute top-2 left-2 rounded-pill shadow-chip md:top-3 md:left-3">
+          {overlay}
+        </span>
       ) : null}
     </div>
   );

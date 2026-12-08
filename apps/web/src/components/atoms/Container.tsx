@@ -10,10 +10,11 @@ const WIDTH = {
 const SPACING = {
   none: '',
   page: 'py-6 md:py-10',
-  hero: 'pt-4 pb-6 md:pt-10',
+  hero: 'pt-4 pb-3 lg:pt-10 lg:pb-8',
   section: 'py-6',
   footer: 'py-10',
-  bar: 'py-2',
+  /** Header bar: 64px tall on phones, 72px from lg up. */
+  bar: 'py-2 lg:py-3',
 } as const;
 
 type ContainerProps = HTMLAttributes<HTMLElement> & {

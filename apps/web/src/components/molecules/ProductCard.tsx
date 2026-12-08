@@ -1,8 +1,9 @@
 import type { ProductDto } from '@kandang-pring/shared';
-import { PRODUCT_ART } from '../../content/product-art';
+import { productMedia } from '../../content/product-media';
 import { Card } from '../atoms/Card';
 import { Heading } from '../atoms/Heading';
-import { Illustration } from '../atoms/Illustration';
+import { Photo } from '../atoms/Photo';
+import { Text } from '../atoms/Text';
 import { AddToCartControl } from './AddToCartControl';
 import { StockBadge } from './StockBadge';
 import { UnitPrice } from './UnitPrice';
@@ -14,7 +15,7 @@ type ProductCardProps = {
   onQtyChange: (productId: string, qty: number) => void;
 };
 
-/** Stitch product card: art with stock badge, name, price per unit, add control. */
+/** Stitch product card: photo with stock badge, name, one line, price per unit, add control. */
 export function ProductCard({
   product,
   qtyInCart,
@@ -27,19 +28,30 @@ export function ProductCard({
   function handleQtyChange(qty: number) {
     onQtyChange(product.id, qty);
   }
-  const art = product.stock <= 0 ? 'outOfStock' : PRODUCT_ART[product.category];
+  const { photo, alt, blurb } = productMedia(product);
+  const soldOut = product.stock <= 0;
   return (
-    <Card as="article" padding="sm" layout="spread">
-      <Card.Media overlay={<StockBadge stock={product.stock} />}>
-        <Illustration name={art} size="fill" />
+    <Card as="article" padding="product" layout="spread" gap="md">
+      <Card.Media
+        ratio="product"
+        overlay={<StockBadge stock={product.stock} />}
+      >
+        <Photo src={photo} alt={alt} treatment={soldOut ? 'muted' : 'none'} />
       </Card.Media>
-      <Card.Body>
+      <Card.Body gap="xs">
         <Heading level={3} size="card">
           {product.name}
         </Heading>
+        <Text size="sm" tone="muted">
+          {blurb}
+        </Text>
       </Card.Body>
       <Card.Footer align="end">
-        <UnitPrice amount={product.priceIdr} unit={product.unit} />
+        <UnitPrice
+          amount={product.priceIdr}
+          unit={product.unit}
+          layout="responsive"
+        />
         <AddToCartControl
           product={product}
           qtyInCart={qtyInCart}

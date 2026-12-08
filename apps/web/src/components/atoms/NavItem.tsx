@@ -2,11 +2,10 @@ import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import { cx } from '../../lib/cx';
 
-const BASE =
-  'inline-flex min-h-11 items-center rounded-pill px-4 font-semibold';
+const BASE = 'inline-flex min-h-12 items-center px-2 font-semibold';
 const STATE = {
-  active: 'bg-cream text-bamboo',
-  idle: 'text-ink hover:bg-cream',
+  active: 'text-bamboo',
+  idle: 'text-ink hover:text-bamboo',
 } as const;
 
 function navClasses({ isActive }: { isActive: boolean }): string {

@@ -38,6 +38,14 @@ const SCROLL = {
   x: '-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]',
 } as const;
 
+const VISIBLE = {
+  always: '',
+  /** Phones and tablets only: the desktop layout shows this content elsewhere. */
+  belowLg: 'lg:hidden',
+  /** Desktop only: hidden below lg (extra header links). */
+  lgUp: 'hidden lg:flex',
+} as const;
+
 type StackProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   direction?: keyof typeof DIRECTION;
@@ -47,6 +55,7 @@ type StackProps = HTMLAttributes<HTMLElement> & {
   size?: keyof typeof SIZE;
   scroll?: keyof typeof SCROLL;
   wrap?: boolean;
+  visible?: keyof typeof VISIBLE;
   children: ReactNode;
 };
 
@@ -60,6 +69,7 @@ export function Stack({
   size = 'auto',
   scroll = 'none',
   wrap = false,
+  visible = 'always',
   ...rest
 }: StackProps) {
   return (
@@ -72,6 +82,7 @@ export function Stack({
         SIZE[size],
         SCROLL[scroll],
         wrap && 'flex-wrap',
+        VISIBLE[visible],
       )}
       {...rest}
     />

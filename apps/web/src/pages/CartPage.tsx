@@ -6,7 +6,7 @@ import { List } from '../components/atoms/List';
 import { Stack } from '../components/atoms/Stack';
 import { Text } from '../components/atoms/Text';
 import { CartItem } from '../components/molecules/CartItem';
-import { EmptyState } from '../components/molecules/EmptyState';
+import { EmptyCart } from '../components/molecules/EmptyCart';
 import { SectionHeader } from '../components/molecules/SectionHeader';
 import { CartSummary } from '../components/organisms/CartSummary';
 import { QueryState } from '../components/organisms/QueryState';
@@ -32,15 +32,7 @@ export function CartPage() {
           onRetry={retry}
         >
           {rows.length === 0 ? (
-            <EmptyState
-              illustration="emptyCart"
-              message="Keranjang masih kosong."
-              action={
-                <Link look={{ appearance: 'button' }} to={WebRoute.Catalog}>
-                  Lihat produk
-                </Link>
-              }
-            />
+            <EmptyCart />
           ) : (
             <Grid layout="withAside">
               <List gap="md" aria-label="Isi keranjang">

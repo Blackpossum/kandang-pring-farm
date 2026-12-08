@@ -10,6 +10,10 @@ const SIZE = {
   md: 'text-base',
   lead: 'text-base md:text-lg',
   lg: 'text-lg',
+  /** A step label (Cara pesan). */
+  step: 'text-lg md:text-xl',
+  /** A short bold statement in the display face (the harvest note). */
+  statement: 'font-display text-base leading-snug md:text-xl',
 } as const;
 
 const WEIGHT = {
@@ -32,6 +36,8 @@ type TextProps = HTMLAttributes<HTMLElement> & {
   numeric?: boolean;
   /** Hidden on phones, shown inline from sm up (secondary copy). */
   wideOnly?: boolean;
+  /** Phones only: the short version of a line that has a wide one. */
+  phoneOnly?: boolean;
   children: ReactNode;
 };
 
@@ -44,6 +50,7 @@ export function Text({
   align = 'start',
   numeric = false,
   wideOnly = false,
+  phoneOnly = false,
   ...rest
 }: TextProps) {
   return (
@@ -55,6 +62,7 @@ export function Text({
         ALIGN[align],
         numeric && 'tabular-nums',
         wideOnly && 'hidden sm:inline',
+        phoneOnly && 'sm:hidden',
       )}
       {...rest}
     />
