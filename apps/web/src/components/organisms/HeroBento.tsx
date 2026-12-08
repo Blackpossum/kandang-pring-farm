@@ -45,8 +45,8 @@ function stockSummary(products: ProductDto[]): string {
 }
 
 /**
- * The Stitch hero. From lg up: the 12-column bento (headline, photo, price,
- * stock, delivery, payment). Below lg: the headline with the photo fading in
+ * The Stitch hero. From xl (1280px) up: the 12-column bento (headline, photo, price,
+ * stock, delivery, payment). Below xl: the headline with the photo fading in
  * behind it, then a sideways row of four small tiles, as in Stitch mobile.
  * Price and stock always come from the API.
  */
@@ -58,27 +58,27 @@ export function HeroBento({ products }: { products: ProductDto[] }) {
     <Container as="section" spacing="hero" aria-label="Sorotan">
       <Stack gap="md">
         <Grid layout="bento">
-          <GridItem colSpan={6} rowSpan={2}>
+          <GridItem from="xl" colSpan={6} rowSpan={2}>
             <HeroHeadline
               ctaTo={WebRoute.Catalog}
               breedersTo={sectionHref(HomeSection.Breeders)}
               photo={heroPhoto}
             />
           </GridItem>
-          <GridItem colSpan={3} rowSpan={2} desktopOnly>
+          <GridItem from="xl" colSpan={3} rowSpan={2} desktopOnly>
             <Card radius="photo" padding="none">
               <Photo src={heroPhoto} alt={HERO_PHOTO_ALT} priority />
             </Card>
           </GridItem>
           {featured ? (
-            <GridItem colSpan={3} desktopOnly>
+            <GridItem from="xl" colSpan={3} desktopOnly>
               <PriceTile product={featured} to={WebRoute.Catalog} />
             </GridItem>
           ) : null}
-          <GridItem colSpan={3} desktopOnly>
+          <GridItem from="xl" colSpan={3} desktopOnly>
             <StockTodayTile products={products.slice(0, STOCK_TILE_ROWS)} />
           </GridItem>
-          <GridItem colSpan={6} desktopOnly>
+          <GridItem from="xl" colSpan={6} desktopOnly>
             <InfoTile
               icons={['scooter']}
               {...DELIVERY}
@@ -92,7 +92,7 @@ export function HeroBento({ products }: { products: ProductDto[] }) {
               }
             />
           </GridItem>
-          <GridItem colSpan={6} desktopOnly>
+          <GridItem from="xl" colSpan={6} desktopOnly>
             <InfoTile icons={['qris', 'bank', 'wallet']} {...PAYMENT} />
           </GridItem>
         </Grid>
@@ -101,7 +101,7 @@ export function HeroBento({ products }: { products: ProductDto[] }) {
           direction="row"
           gap="sm"
           scroll="x"
-          visible="belowLg"
+          visible="belowXl"
           aria-label="Info singkat"
         >
           {featured ? (

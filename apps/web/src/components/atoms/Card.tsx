@@ -27,8 +27,11 @@ const PADDING = {
 const RADIUS = { card: 'rounded-card', photo: 'rounded-photo' } as const;
 const WIDTH = {
   auto: '',
-  /** Fixed 150px tile in a sideways swipe row (Stitch mobile hero). */
-  mini: 'w-[150px] shrink-0',
+  /**
+   * Fixed 150px tile in a sideways swipe row on phones (Stitch mobile hero);
+   * from md up the tiles fit, so they share the row equally instead.
+   */
+  mini: 'w-[150px] shrink-0 md:w-auto md:flex-1',
 } as const;
 const LAYOUT = {
   column: 'flex flex-col',

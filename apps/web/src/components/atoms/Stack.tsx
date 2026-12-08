@@ -40,8 +40,8 @@ const SCROLL = {
 
 const VISIBLE = {
   always: '',
-  /** Phones and tablets only: the desktop layout shows this content elsewhere. */
-  belowLg: 'lg:hidden',
+  /** Below 1280px only: the hero mini tiles, replaced by the bento from xl. */
+  belowXl: 'xl:hidden',
   /** Desktop only: hidden below lg (extra header links). */
   lgUp: 'hidden lg:flex',
 } as const;
