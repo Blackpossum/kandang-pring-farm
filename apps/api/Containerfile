@@ -28,9 +28,15 @@ RUN pnpm --filter @kandang-pring/api deploy --prod --legacy /out \
 # ---- runtime: small, non-root ----
 FROM docker.io/library/node:24-bookworm-slim
 # openssl: required by the Prisma schema engine that runs migrations.
+# upgrade: pull Debian security fixes newer than the base image.
+# npm and corepack are removed: the container only runs node, and their
+# bundled packages (npm's tar) are a large share of the scan findings.
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends openssl ca-certificates \
- && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app
