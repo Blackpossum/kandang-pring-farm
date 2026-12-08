@@ -29,7 +29,7 @@ type Notification = { body: unknown; ip: string | undefined };
  * stored in RejectedWebhook and never touches PaymentEvent.
  *
  * Responses: 400 malformed, 403 bad signature (both cannot be Midtrans),
- * 502 when Midtrans is unreachable (so it retries), 200 for everything else,
+ * 503 when Midtrans is unreachable (so it retries), 200 for everything else,
  * including rejections and duplicates, so Midtrans stops retrying.
  */
 @Injectable()

@@ -93,7 +93,7 @@ describe('Checkout (POST /orders)', () => {
       .http()
       .post('/orders')
       .send(checkoutBody(product.id, 2))
-      .expect(502);
+      .expect(503);
 
     expect(res.body.code).toBe('PAYMENT_GATEWAY_ERROR');
     expect(await stockOf(t.prisma, product.id)).toBe(5);

@@ -142,7 +142,7 @@ journalctl --user -u kandang-pring-api-staging -n 50 --no-pager
 
 - No notification line at all: the notification URL is wrong, or Cloudflare blocked the call (check Security > Events for the webhook path).
 - `INVALID_SIGNATURE`: `kp_midtrans_signature_key` is not the account's current Signature Secret Key.
-- `POST /orders 502`: the API log line `Midtrans POST .../snap/v1/transactions returned <status>: <reason>` says why; `403 Access denied` means the server key may not call Snap (see Secrets).
+- `POST /orders 503`: the API log line `Midtrans POST .../snap/v1/transactions returned <status>: <reason>` says why; `403 Access denied` means the server key may not call Snap (see Secrets).
 
 The admin endpoints show the order too (key from the `kp_admin_api_key` secret, sent as `x-api-key`; use Swagger's Authorize button so the key stays out of your shell history).
 

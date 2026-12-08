@@ -1,7 +1,7 @@
 import { ApiRoute } from '@kandang-pring/shared';
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import {
-  ApiBadGatewayResponse,
+  ApiServiceUnavailableResponse,
   ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
@@ -36,7 +36,7 @@ export class OrdersController {
     type: ErrorResponseDto,
     description: 'INSUFFICIENT_STOCK or PRODUCT_UNAVAILABLE',
   })
-  @ApiBadGatewayResponse({
+  @ApiServiceUnavailableResponse({
     type: ErrorResponseDto,
     description: 'Midtrans failed; the order was cancelled and stock released',
   })
