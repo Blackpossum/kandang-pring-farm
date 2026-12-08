@@ -1,6 +1,5 @@
+import { StorageKey } from '../constants/storage-keys';
 import type { CartLine } from './cart-reducer';
-
-const KEY = 'kp-cart';
 
 /**
  * localStorage can throw (private mode, quota, disabled) and may hold
@@ -8,7 +7,9 @@ const KEY = 'kp-cart';
  */
 export function loadCart(): CartLine[] {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    const parsed: unknown = JSON.parse(
+      localStorage.getItem(StorageKey.Cart) ?? '[]',
+    );
     return Array.isArray(parsed) ? parsed.filter(isCartLine) : [];
   } catch {
     return [];
@@ -17,7 +18,7 @@ export function loadCart(): CartLine[] {
 
 export function saveCart(lines: CartLine[]): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(lines));
+    localStorage.setItem(StorageKey.Cart, JSON.stringify(lines));
   } catch {
     // The cart still works for this visit; it just will not survive a reload.
   }

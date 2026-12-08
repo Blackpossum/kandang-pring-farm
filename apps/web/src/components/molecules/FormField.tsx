@@ -1,4 +1,8 @@
 import type { ReactNode } from 'react';
+import { fieldMessageId } from '../../forms/field-ids';
+import { Label } from '../atoms/Label';
+import { Stack } from '../atoms/Stack';
+import { Text } from '../atoms/Text';
 
 type FormFieldProps = {
   label: string;
@@ -8,7 +12,7 @@ type FormFieldProps = {
   children: ReactNode;
 };
 
-/** Visible label, optional hint, and an error announced to screen readers. */
+/** Visible label, the control, then a hint or an error announced to screen readers. */
 export function FormField({
   label,
   htmlFor,
@@ -16,22 +20,22 @@ export function FormField({
   hint,
   children,
 }: FormFieldProps) {
+  const message = error ?? hint;
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-bold text-ink">
-        {label}
-      </label>
+    <Stack gap="xs">
+      <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {hint && !error ? <p className="text-sm text-muted">{hint}</p> : null}
-      {error ? (
-        <p
-          id={`${htmlFor}-error`}
-          role="alert"
-          className="text-sm font-semibold text-terracotta-text"
+      {message ? (
+        <Text
+          id={fieldMessageId(htmlFor)}
+          role={error ? 'alert' : undefined}
+          size="sm"
+          tone={error ? 'danger' : 'muted'}
+          weight={error ? 'semibold' : 'regular'}
         >
-          {error}
-        </p>
+          {message}
+        </Text>
       ) : null}
-    </div>
+    </Stack>
   );
 }

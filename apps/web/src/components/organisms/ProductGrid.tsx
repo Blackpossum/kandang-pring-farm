@@ -1,21 +1,22 @@
 import type { ProductDto } from '@kandang-pring/shared';
 import { useCart } from '../../cart/use-cart';
+import { Grid } from '../atoms/Grid';
 import { ProductCard } from '../molecules/ProductCard';
 
-/** Connects product cards to the cart; 2 columns on phones, 3 to 4 on desktop. */
+/** Connects product cards to the cart. */
 export function ProductGrid({ products }: { products: ProductDto[] }) {
-  const cart = useCart();
+  const { qtyOf, add, setQty } = useCart();
   return (
-    <div className="grid grid-cols-2 items-stretch gap-3.5 md:grid-cols-3 lg:grid-cols-4 md:gap-5">
+    <Grid layout="products">
       {products.map((product) => (
         <ProductCard
           key={product.id}
           product={product}
-          qtyInCart={cart.qtyOf(product.id)}
-          onAdd={() => cart.add(product.id)}
-          onQtyChange={(qty) => cart.setQty(product.id, qty)}
+          qtyInCart={qtyOf(product.id)}
+          onAdd={add}
+          onQtyChange={setQty}
         />
       ))}
-    </div>
+    </Grid>
   );
 }

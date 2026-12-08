@@ -1,69 +1,77 @@
-import type { CreateOrderRequest } from '@kandang-pring/shared';
+import { type CreateOrderRequest, WebRoute } from '@kandang-pring/shared';
 import { Navigate } from 'react-router';
 import { useCreateOrder } from '../api/orders';
-import { useProducts } from '../api/products';
+import { Card } from '../components/atoms/Card';
+import { Container } from '../components/atoms/Container';
+import { Grid } from '../components/atoms/Grid';
+import { Stack } from '../components/atoms/Stack';
+import { Text } from '../components/atoms/Text';
+import { SectionHeader } from '../components/molecules/SectionHeader';
 import { CartSummary } from '../components/organisms/CartSummary';
 import { CheckoutForm } from '../components/organisms/CheckoutForm';
 import { QueryState } from '../components/organisms/QueryState';
-import { SectionHeader } from '../components/organisms/SectionHeader';
-import { cartView } from '../cart/cart-rows';
+import { toOrderItems } from '../cart/cart-selectors';
 import { useCart } from '../cart/use-cart';
+import { useCartView } from '../cart/use-cart-view';
 import { rememberPhone } from '../lib/order-session';
 import { usePageTitle } from './use-page-title';
 
 export function CheckoutPage() {
   usePageTitle('Checkout');
-  const cart = useCart();
-  const products = useProducts();
+  const { clear } = useCart();
+  const { rows, subtotalIdr, overStock, products } = useCartView();
   const createOrder = useCreateOrder();
-  const view = cartView(cart.lines, products.data ?? []);
 
-  if (products.data && view.rows.length === 0 && !createOrder.isSuccess) {
-    return <Navigate to="/keranjang" replace />;
+  function retry() {
+    void products.refetch();
   }
 
-  const submit = (order: CreateOrderRequest) => {
+  function handleSubmit(order: CreateOrderRequest) {
     createOrder.mutate(order, {
-      onSuccess: (result) => {
-        rememberPhone(result.code, order.phone);
-        cart.clear();
-        // Full navigation to Midtrans Snap; it sends the buyer back to /pesanan/:code.
-        window.location.assign(result.redirectUrl);
+      onSuccess({ code, redirectUrl }) {
+        rememberPhone(code, order.phone);
+        clear();
+        // Full navigation to Midtrans Snap; it sends the buyer back to the status page.
+        window.location.assign(redirectUrl);
       },
     });
-  };
+  }
+
+  const emptyCart =
+    products.data !== undefined && rows.length === 0 && !createOrder.isSuccess;
+  if (emptyCart) {
+    return <Navigate to={WebRoute.Cart} replace />;
+  }
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:px-8 md:py-10">
-      <SectionHeader eyebrow="Checkout" title="Data pemesan" />
-      <QueryState
-        isPending={products.isPending}
-        error={products.error}
-        onRetry={() => void products.refetch()}
-      >
-        <div className="grid gap-6 md:grid-cols-[1fr_360px] md:items-start">
-          <div className="flex flex-col gap-4">
-            {createOrder.error ? (
-              <p
-                role="alert"
-                className="rounded-card bg-terracotta-soft p-4 font-semibold text-terracotta-text"
-              >
-                {createOrder.error.message}
-              </p>
-            ) : null}
-            <CheckoutForm
-              items={view.rows.map(({ product, qty }) => ({
-                productId: product.id,
-                qty,
-              }))}
-              submitting={createOrder.isPending || createOrder.isSuccess}
-              disabled={view.overStock}
-              onSubmit={submit}
-            />
-          </div>
-          <CartSummary rows={view.rows} subtotalIdr={view.subtotalIdr} />
-        </div>
-      </QueryState>
-    </div>
+    <Container spacing="page">
+      <Stack gap="xl">
+        <SectionHeader eyebrow="Checkout" title="Data pemesan" level={1} />
+        <QueryState
+          isPending={products.isPending}
+          error={products.error}
+          onRetry={retry}
+        >
+          <Grid layout="withAside">
+            <Stack gap="lg">
+              {createOrder.error ? (
+                <Card tone="cream" role="alert">
+                  <Text tone="danger" weight="semibold">
+                    {createOrder.error.message}
+                  </Text>
+                </Card>
+              ) : null}
+              <CheckoutForm
+                items={toOrderItems(rows)}
+                submitting={createOrder.isPending || createOrder.isSuccess}
+                disabled={overStock}
+                onSubmit={handleSubmit}
+              />
+            </Stack>
+            <CartSummary rows={rows} subtotalIdr={subtotalIdr} />
+          </Grid>
+        </QueryState>
+      </Stack>
+    </Container>
   );
 }

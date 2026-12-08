@@ -1,15 +1,9 @@
 import type { TextareaHTMLAttributes } from 'react';
-import { fieldClasses } from './Input';
+import { FIELD } from './field-styles';
 
 export function TextArea({
-  className = '',
-  ...props
-}: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return (
-    <textarea
-      className={`${fieldClasses} py-3 ${className}`}
-      rows={3}
-      {...props}
-    />
-  );
+  rows = 3,
+  ...rest
+}: Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'>) {
+  return <textarea className={`${FIELD} py-3`} rows={rows} {...rest} />;
 }

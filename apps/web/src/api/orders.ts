@@ -1,42 +1,80 @@
-import type {
-  CheckoutResponse,
-  CreateOrderRequest,
-  OrderDto,
+import {
+  ApiRoute,
+  type CheckoutResponse,
+  type CreateOrderRequest,
+  ErrorCode,
+  HttpMethod,
+  type OrderDto,
+  OrderStatus,
+  buildPath,
 } from '@kandang-pring/shared';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, apiFetch } from './http';
-import { productsKey } from './products';
+import {
+  type Query,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
+import { QueryKey } from '../constants/query-keys';
+import { RefreshInterval } from '../constants/timing';
+import { ApiError } from './api-error';
+import { apiRequest } from './http';
 
-const POLL_MS = 5_000;
+const MAX_RETRIES = 2;
 
-export function useCreateOrder() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (order: CreateOrderRequest) =>
-      apiFetch<CheckoutResponse>('/orders', {
-        method: 'POST',
-        body: JSON.stringify(order),
-      }),
-    // Stock changed (or a 409 told us it was stale): reload the catalog.
-    onSettled: () => queryClient.invalidateQueries({ queryKey: productsKey }),
+function createOrder(order: CreateOrderRequest): Promise<CheckoutResponse> {
+  return apiRequest<CheckoutResponse>({
+    path: buildPath(ApiRoute.Orders),
+    method: HttpMethod.Post,
+    body: order,
   });
 }
 
-/**
- * Order status, polled every 5 seconds while payment is pending. The page
- * trusts only this API answer, never the query string Snap redirects with.
- */
-export function useOrder(code: string, phone: string | null) {
-  return useQuery({
-    queryKey: ['order', code, phone],
-    queryFn: () =>
-      apiFetch<OrderDto>(
-        `/orders/${encodeURIComponent(code)}?phone=${encodeURIComponent(phone ?? '')}`,
-      ),
-    enabled: phone !== null,
-    refetchInterval: (query) =>
-      query.state.data?.status === 'PENDING_PAYMENT' ? POLL_MS : false,
-    retry: (failures, error) =>
-      !(error instanceof ApiError && error.status < 500) && failures < 2,
+function fetchOrder(orderCode: string, phone: string): Promise<OrderDto> {
+  return apiRequest<OrderDto>({
+    path: buildPath(ApiRoute.Order, {
+      params: { orderCode },
+      query: { phone },
+    }),
   });
+}
+
+export function useCreateOrder() {
+  const queryClient = useQueryClient();
+  function refreshCatalog() {
+    // Stock changed (or a 409 told us it was stale): reload the catalog.
+    return queryClient.invalidateQueries({ queryKey: QueryKey.Products });
+  }
+  return useMutation({ mutationFn: createOrder, onSettled: refreshCatalog });
+}
+
+/** Poll only while the buyer is still expected to pay. */
+function pollWhilePending({ state: { data } }: Query<OrderDto, ApiError>) {
+  return data?.status === OrderStatus.PendingPayment
+    ? RefreshInterval.OrderStatusMs
+    : false;
+}
+
+/** Retry network hiccups and 5xx, never a definite answer such as 404. */
+function retryTransient(failureCount: number, error: ApiError) {
+  const definite = error.status !== null && error.status < 500;
+  return !definite && failureCount < MAX_RETRIES;
+}
+
+/**
+ * Order status for the buyer's order code (KP-YYYYMMDD-NNNN) plus the phone
+ * used at checkout. The page trusts only this API answer, never the query
+ * string Snap redirects with.
+ */
+export function useOrder(orderCode: string, phone: string | null) {
+  return useQuery<OrderDto, ApiError>({
+    queryKey: QueryKey.order(orderCode, phone),
+    queryFn: () => fetchOrder(orderCode, phone ?? ''),
+    enabled: phone !== null,
+    refetchInterval: pollWhilePending,
+    retry: retryTransient,
+  });
+}
+
+export function isOrderNotFound(error: ApiError | null): boolean {
+  return error?.code === ErrorCode.OrderNotFound;
 }

@@ -8,6 +8,7 @@ export type CartApi = {
   add: (productId: string) => void;
   setQty: (productId: string, qty: number) => void;
   remove: (productId: string) => void;
+  retainOnly: (productIds: ReadonlySet<string>) => void;
   clear: () => void;
 };
 

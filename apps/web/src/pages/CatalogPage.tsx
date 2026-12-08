@@ -1,93 +1,88 @@
-import type { ProductCategory } from '@kandang-pring/shared';
+import { PRODUCT_CATEGORIES, type ProductDto } from '@kandang-pring/shared';
 import { useState } from 'react';
 import { useProducts } from '../api/products';
-import { Illustration } from '../components/atoms/Illustration';
+import { Container } from '../components/atoms/Container';
+import { Heading } from '../components/atoms/Heading';
+import { Stack } from '../components/atoms/Stack';
+import { Text } from '../components/atoms/Text';
+import { EmptyState } from '../components/molecules/EmptyState';
+import { SectionHeader } from '../components/molecules/SectionHeader';
+import {
+  ALL_CATEGORIES,
+  CategoryFilter,
+  type CategoryFilterValue,
+} from '../components/organisms/CategoryFilter';
 import { ProductGrid } from '../components/organisms/ProductGrid';
 import { QueryState } from '../components/organisms/QueryState';
-import { SectionHeader } from '../components/organisms/SectionHeader';
-import { CATEGORIES } from '../lib/catalog';
 import { usePageTitle } from './use-page-title';
 
-type Filter = ProductCategory | 'ALL';
+type CategorySection = {
+  id: string;
+  label: string;
+  blurb: string;
+  products: ProductDto[];
+};
 
-const chip = (active: boolean) =>
-  `min-h-11 shrink-0 rounded-pill px-4 text-sm font-bold ${active ? 'bg-lime text-ink' : 'bg-surface text-ink shadow-card hover:bg-bamboo-soft'}`;
+/** Categories in catalog order, each with its products; empty ones dropped. */
+function groupByCategory(
+  products: ProductDto[],
+  filter: CategoryFilterValue,
+): CategorySection[] {
+  return PRODUCT_CATEGORIES.filter(
+    ({ id }) => filter === ALL_CATEGORIES || id === filter,
+  )
+    .map((category) => ({
+      ...category,
+      products: products.filter((product) => product.category === category.id),
+    }))
+    .filter((section) => section.products.length > 0);
+}
 
 export function CatalogPage() {
   usePageTitle('Produk');
-  const products = useProducts();
-  const [filter, setFilter] = useState<Filter>('ALL');
-  const visible = CATEGORIES.filter(
-    (category) => filter === 'ALL' || category.id === filter,
-  );
+  const { data = [], isPending, error, refetch } = useProducts();
+  const [filter, setFilter] = useState<CategoryFilterValue>(ALL_CATEGORIES);
+  const sections = groupByCategory(data, filter);
+  function retry() {
+    void refetch();
+  }
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:px-8 md:py-10">
-      <SectionHeader eyebrow="Katalog" title="Produk Kandang Pring" />
-      <div
-        role="group"
-        aria-label="Saring kategori"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
-      >
-        <button
-          type="button"
-          aria-pressed={filter === 'ALL'}
-          className={chip(filter === 'ALL')}
-          onClick={() => setFilter('ALL')}
-        >
-          Semua
-        </button>
-        {CATEGORIES.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            aria-pressed={filter === category.id}
-            className={chip(filter === category.id)}
-            onClick={() => setFilter(category.id)}
-          >
-            {category.label}
-          </button>
-        ))}
-      </div>
-      <QueryState
-        isPending={products.isPending}
-        error={products.error}
-        onRetry={() => void products.refetch()}
-      >
-        {products.data?.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 py-16 text-center">
-            <Illustration name="outOfStock" className="w-40" />
-            <p className="font-semibold">
-              Belum ada produk yang dijual hari ini.
-            </p>
-          </div>
-        ) : (
-          visible.map((category) => {
-            const items = (products.data ?? []).filter(
-              (product) => product.category === category.id,
-            );
-            if (items.length === 0) return null;
-            return (
-              <section
-                key={category.id}
-                aria-labelledby={`kategori-${category.id}`}
-                className="flex flex-col gap-3"
-              >
-                <div>
-                  <h2
-                    id={`kategori-${category.id}`}
-                    className="font-display text-xl font-bold text-ink"
-                  >
-                    {category.label}
-                  </h2>
-                  <p className="text-sm text-muted">{category.blurb}</p>
-                </div>
-                <ProductGrid products={items} />
-              </section>
-            );
-          })
-        )}
-      </QueryState>
-    </div>
+    <Container spacing="page">
+      <Stack gap="xl">
+        <SectionHeader
+          eyebrow="Katalog"
+          title="Produk Kandang Pring"
+          level={1}
+        />
+        <CategoryFilter value={filter} onChange={setFilter} />
+        <QueryState isPending={isPending} error={error} onRetry={retry}>
+          {sections.length === 0 ? (
+            <EmptyState
+              illustration="outOfStock"
+              message="Belum ada produk yang dijual hari ini."
+            />
+          ) : null}
+          {sections.map(({ id, label, blurb, products }) => (
+            <Stack
+              as="section"
+              key={id}
+              gap="md"
+              aria-labelledby={`kategori-${id}`}
+            >
+              <Stack gap="none">
+                <Heading level={2} size="title" id={`kategori-${id}`}>
+                  {label}
+                </Heading>
+                <Text size="sm" tone="muted">
+                  {blurb}
+                </Text>
+              </Stack>
+              <ProductGrid products={products} />
+            </Stack>
+          ))}
+        </QueryState>
+      </Stack>
+    </Container>
   );
 }

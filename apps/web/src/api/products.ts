@@ -1,15 +1,19 @@
-import type { ProductDto } from '@kandang-pring/shared';
+import { ApiRoute, type ProductDto, buildPath } from '@kandang-pring/shared';
 import { useQuery } from '@tanstack/react-query';
-import { apiFetch } from './http';
+import { QueryKey } from '../constants/query-keys';
+import { RefreshInterval } from '../constants/timing';
+import { apiRequest } from './http';
 
-export const productsKey = ['products'] as const;
+function fetchProducts(): Promise<ProductDto[]> {
+  return apiRequest<ProductDto[]>({ path: buildPath(ApiRoute.Products) });
+}
 
-/** Active products with live prices and stock, refreshed every 30 seconds. */
+/** Active products with live prices and stock. */
 export function useProducts() {
   return useQuery({
-    queryKey: productsKey,
-    queryFn: () => apiFetch<ProductDto[]>('/products'),
-    staleTime: 30_000,
-    refetchInterval: 30_000,
+    queryKey: QueryKey.Products,
+    queryFn: fetchProducts,
+    staleTime: RefreshInterval.CatalogMs,
+    refetchInterval: RefreshInterval.CatalogMs,
   });
 }

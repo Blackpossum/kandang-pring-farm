@@ -1,13 +1,18 @@
 import type { ProductDto } from '@kandang-pring/shared';
+import { Button } from '../atoms/Button';
+import { Card } from '../atoms/Card';
+import { Heading } from '../atoms/Heading';
 import { Price } from '../atoms/Price';
+import { Text } from '../atoms/Text';
 import { QuantityStepper } from './QuantityStepper';
 import { StockBadge } from './StockBadge';
+import { UnitPrice } from './UnitPrice';
 
 type CartItemProps = {
   product: ProductDto;
   qty: number;
-  onQtyChange: (qty: number) => void;
-  onRemove: () => void;
+  onQtyChange: (productId: string, qty: number) => void;
+  onRemove: (productId: string) => void;
 };
 
 export function CartItem({
@@ -17,40 +22,45 @@ export function CartItem({
   onRemove,
 }: CartItemProps) {
   const tooMany = qty > product.stock;
+  function handleQtyChange(next: number) {
+    onQtyChange(product.id, next);
+  }
+  function handleRemove() {
+    onRemove(product.id);
+  }
   return (
-    <li className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-col items-start gap-1">
-          <h3 className="font-display text-base font-bold text-ink">
+    <Card as="li">
+      <Card.Header>
+        <Card.Body>
+          <Heading level={3} size="card">
             {product.name}
-          </h3>
-          <p className="text-sm text-muted">
-            <Price amount={product.priceIdr} size="sm" /> / {product.unit}
-          </p>
+          </Heading>
+          <UnitPrice
+            amount={product.priceIdr}
+            unit={product.unit}
+            size="sm"
+            layout="inline"
+          />
           <StockBadge stock={product.stock} />
-        </div>
-        <button
-          type="button"
-          onClick={onRemove}
-          className="min-h-11 shrink-0 px-2 text-sm font-semibold text-terracotta-text underline-offset-2 hover:underline"
-        >
+        </Card.Body>
+        <Button variant="ghost" size="sm" onClick={handleRemove}>
           Hapus
-        </button>
-      </div>
-      <div className="flex items-center justify-between gap-3">
+        </Button>
+      </Card.Header>
+      <Card.Footer>
         <QuantityStepper
           value={qty}
           max={product.stock}
-          onChange={onQtyChange}
+          onChange={handleQtyChange}
           label={product.name}
         />
         <Price amount={product.priceIdr * qty} />
-      </div>
+      </Card.Footer>
       {tooMany ? (
-        <p role="alert" className="text-sm font-semibold text-terracotta-text">
+        <Text role="alert" size="sm" tone="danger" weight="semibold">
           Stok tinggal {product.stock}. Kurangi jumlahnya sebelum checkout.
-        </p>
+        </Text>
       ) : null}
-    </li>
+    </Card>
   );
 }

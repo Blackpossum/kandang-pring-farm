@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useMemo, useReducer } from 'react';
-import { CartContext, type CartApi } from './cart-context';
+import { createCartActions, createCartApi } from './cart-api';
+import { CartContext } from './cart-context';
 import { cartReducer } from './cart-reducer';
 import { loadCart, saveCart } from './cart-storage';
 
@@ -10,19 +11,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     saveCart(lines);
   }, [lines]);
 
-  const api = useMemo<CartApi>(
-    () => ({
-      lines,
-      count: lines.reduce((sum, line) => sum + line.qty, 0),
-      qtyOf: (productId) =>
-        lines.find((line) => line.productId === productId)?.qty ?? 0,
-      add: (productId) => dispatch({ type: 'add', productId }),
-      setQty: (productId, qty) => dispatch({ type: 'setQty', productId, qty }),
-      remove: (productId) => dispatch({ type: 'remove', productId }),
-      clear: () => dispatch({ type: 'clear' }),
-    }),
-    [lines],
-  );
+  const actions = useMemo(() => createCartActions(dispatch), []);
+  const api = useMemo(() => createCartApi(lines, actions), [lines, actions]);
 
   return <CartContext.Provider value={api}>{children}</CartContext.Provider>;
 }

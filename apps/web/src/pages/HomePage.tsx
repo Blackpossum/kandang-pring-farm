@@ -1,39 +1,49 @@
+import { WebRoute } from '@kandang-pring/shared';
 import { useProducts } from '../api/products';
-import { ButtonLink } from '../components/atoms/ButtonLink';
+import { Container } from '../components/atoms/Container';
+import { Icon } from '../components/atoms/Icon';
+import { Link } from '../components/atoms/Link';
+import { Stack } from '../components/atoms/Stack';
+import { SectionHeader } from '../components/molecules/SectionHeader';
 import { HeroBento } from '../components/organisms/HeroBento';
 import { ProductGrid } from '../components/organisms/ProductGrid';
 import { QueryState } from '../components/organisms/QueryState';
-import { SectionHeader } from '../components/organisms/SectionHeader';
 import { usePageTitle } from './use-page-title';
 
-const FEATURED = 4;
+const FEATURED_COUNT = 4;
+const FEATURED_HEADING_ID = 'produk-hari-ini';
 
 export function HomePage() {
   usePageTitle();
-  const products = useProducts();
+  const { data = [], isPending, error, refetch } = useProducts();
+  function retry() {
+    void refetch();
+  }
   return (
-    <QueryState
-      isPending={products.isPending}
-      error={products.error}
-      onRetry={() => void products.refetch()}
-    >
-      <HeroBento products={products.data ?? []} />
-      <section
-        aria-labelledby="produk-hari-ini"
-        className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 md:px-8"
+    <QueryState isPending={isPending} error={error} onRetry={retry}>
+      <HeroBento products={data} />
+      <Container
+        as="section"
+        spacing="section"
+        aria-labelledby={FEATURED_HEADING_ID}
       >
-        <div className="flex items-end justify-between gap-3">
-          <SectionHeader
-            eyebrow="Produk kandang"
-            title="Produk hari ini"
-            id="produk-hari-ini"
-          />
-          <ButtonLink to="/produk" variant="ghost" size="sm">
-            Semua produk <span aria-hidden="true">→</span>
-          </ButtonLink>
-        </div>
-        <ProductGrid products={(products.data ?? []).slice(0, FEATURED)} />
-      </section>
+        <Stack gap="xl">
+          <Stack direction="row" justify="between" align="end">
+            <SectionHeader
+              eyebrow="Produk kandang"
+              title="Produk hari ini"
+              id={FEATURED_HEADING_ID}
+            />
+            <Link
+              look={{ appearance: 'button', variant: 'ghost', size: 'sm' }}
+              to={WebRoute.Catalog}
+            >
+              Semua produk <Icon name="arrowRight" size="sm" />
+            </Link>
+          </Stack>
+          <ProductGrid products={data.slice(0, FEATURED_COUNT)} />
+        </Stack>
+      </Container>
     </QueryState>
   );
 }

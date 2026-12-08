@@ -1,13 +1,8 @@
-import { stockLevel } from '../../lib/catalog';
+import { stockLevel } from '@kandang-pring/shared';
+import { STOCK_BADGE } from '../../content/stock-badge';
 import { Badge } from '../atoms/Badge';
 
 export function StockBadge({ stock }: { stock: number }) {
-  switch (stockLevel(stock)) {
-    case 'empty':
-      return <Badge tone="fatal">Habis</Badge>;
-    case 'limited':
-      return <Badge tone="danger">Terbatas · sisa {stock}</Badge>;
-    case 'available':
-      return <Badge tone="success">Tersedia</Badge>;
-  }
+  const { tone, label } = STOCK_BADGE[stockLevel(stock)];
+  return <Badge tone={tone}>{label(stock)}</Badge>;
 }
