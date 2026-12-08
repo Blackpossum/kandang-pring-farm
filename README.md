@@ -45,6 +45,10 @@ The web image is built once per environment, because Vite bakes the public API U
 podman build -f apps/web/Containerfile --build-arg VITE_API_URL=https://shop-api-staging.consyclestudio.site -t kandang-pring-web:staging .
 ```
 
+## Deploy
+
+Staging, the sandbox payment check and the prod release are a step by step guide in [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Tests
 
 Unit tests need nothing; e2e tests run the real app against a throwaway Postgres 18 (fake credentials, Midtrans replaced by a fake):
