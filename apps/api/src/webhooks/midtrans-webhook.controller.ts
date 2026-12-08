@@ -3,19 +3,24 @@ import {
   Controller,
   HttpCode,
   HttpStatus,
-  Ip,
   Post,
+  Req,
 } from '@nestjs/common';
+import type { Request } from 'express';
 import {
   ApiBadRequestResponse,
   ApiForbiddenResponse,
   ApiOkResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { SkipThrottle } from '@nestjs/throttler';
+import { clientIp } from '../common/client-ip.js';
 import { ErrorResponseDto } from '../common/error-response.dto.js';
 import { MidtransWebhookService } from './midtrans-webhook.service.js';
 
 @ApiTags('payments')
+// Midtrans retries from a few addresses; a limit here could drop real payments.
+@SkipThrottle()
 @Controller('payments/midtrans')
 export class MidtransWebhookController {
   constructor(private readonly webhook: MidtransWebhookService) {}
@@ -34,7 +39,10 @@ export class MidtransWebhookController {
     type: ErrorResponseDto,
     description: 'Invalid signature',
   })
-  async notification(@Body() body: unknown, @Ip() ip: string): Promise<void> {
-    await this.webhook.handle({ body, ip });
+  async notification(
+    @Body() body: unknown,
+    @Req() request: Request,
+  ): Promise<void> {
+    await this.webhook.handle({ body, ip: clientIp(request) });
   }
 }

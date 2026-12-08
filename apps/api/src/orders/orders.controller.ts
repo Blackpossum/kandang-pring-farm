@@ -9,6 +9,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { ErrorResponseDto } from '../common/error-response.dto.js';
+import { Throttle } from '@nestjs/throttler';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 import { OrderLookupQueryDto } from './dto/order-lookup-query.dto.js';
 import {
@@ -27,6 +28,7 @@ export class OrdersController {
   ) {}
 
   @Post()
+  @Throttle({ default: { ttl: 60_000, limit: 10 } }) // checkout holds stock
   @ApiCreatedResponse({ type: CheckoutResponseDto })
   @ApiBadRequestResponse({ type: ErrorResponseDto })
   @ApiConflictResponse({
