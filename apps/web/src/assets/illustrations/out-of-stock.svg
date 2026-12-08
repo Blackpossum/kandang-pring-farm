@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" aria-label="Ilustrasi pintu kandang bambu tertutup dengan papan tanda habis dan anak ayam di atap">
+            <!-- Ground shadow -->
+            <ellipse cx="110" cy="154" rx="74" ry="8" fill="#EFE4CE"/>
+
+            <!-- Bamboo stalks behind closed coop -->
+            <rect x="156" y="44" width="7" height="20" rx="2.5" fill="#2E6B3F"/>
+            <rect x="156" y="67" width="7" height="24" rx="2.5" fill="#2E6B3F"/>
+            <path d="M164 56 C173 53 177 46 174 42 C168 44 165 49 164 55 Z" fill="#2E6B3F"/>
+
+            <!-- Coop body with closed door -->
+            <path d="M62 84 L110 46 L158 84 V146 C158 150.5 154.5 154 150 154 H70 C65.5 154 62 150.5 62 146 Z" fill="#2E6B3F" stroke="#FBF6EC" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+            <path d="M56 86 L110 43 L164 86" stroke="#142019" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Closed Bamboo Door -->
+            <path d="M90 154 V104 C90 94 99 87 110 87 C121 87 130 94 130 104 V154 Z" fill="#D5B88E" stroke="#142019" stroke-width="3"/>
+            <line x1="110" y1="88" x2="110" y2="154" stroke="#2E6B3F" stroke-width="2.4" opacity="0.55"/>
+
+            <!-- Hanging "Habis" Signboard -->
+            <path d="M102 104 L110 96 L118 104" fill="none" stroke="#142019" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="86" y="104" width="48" height="22" rx="6" fill="#FBF6EC" stroke="#142019" stroke-width="2.6"/>
+            <text x="110" y="118.5" text-anchor="middle" fill="#142019" font-size="9.5" font-weight="800" font-family="Outfit, sans-serif">HABIS</text>
+
+            <!-- Small Yolk Chick perched on roof slope -->
+            <circle cx="136" cy="54" r="9.5" fill="#F6B93B" stroke="#142019" stroke-width="2.6"/>
+            <path d="M145 53 L151 55 L145 57.5 Z" fill="#142019"/>
+            <circle cx="139" cy="52.5" r="1.6" fill="#142019"/>
+          </svg>

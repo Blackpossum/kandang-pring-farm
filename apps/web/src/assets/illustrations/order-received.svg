@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" aria-label="Ilustrasi paket telur kardus bertali dengan stempel Kandang Pring dan tanda centang">
+            <!-- Ground shadow -->
+            <ellipse cx="110" cy="154" rx="72" ry="8" fill="#EFE4CE"/>
+
+            <!-- Bamboo sprig behind package -->
+            <rect x="52" y="42" width="7" height="22" rx="2.5" fill="#2E6B3F"/>
+            <rect x="52" y="67" width="7" height="24" rx="2.5" fill="#2E6B3F"/>
+            <path d="M51 56 C41 53 38 46 41 42 C47 44 50 49 51 55 Z" fill="#2E6B3F"/>
+            <path d="M60 49 C66 44 73 42 77 45 C74 50 67 51 60 50 Z" fill="#2E6B3F"/>
+
+            <!-- Cardboard Farm Box -->
+            <rect x="64" y="68" width="92" height="82" rx="12" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2"/>
+            <!-- Box lid flap -->
+            <rect x="60" y="62" width="100" height="20" rx="7" fill="#E6CFA8" stroke="#2E6B3F" stroke-width="3.2"/>
+            <!-- Twine ribbon -->
+            <line x1="110" y1="62" x2="110" y2="150" stroke="#2E6B3F" stroke-width="3.2"/>
+            <!-- Seal sticker on box front -->
+            <rect x="92" y="96" width="36" height="36" rx="10" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"/>
+            <path d="M100 112 L110 103 L120 112 V122 C120 123.5 118.8 124.5 117.5 124.5 H102.5 C101.2 124.5 100 123.5 100 122 Z" fill="#2E6B3F"/>
+            <circle cx="110" cy="115" r="3" fill="#F6B93B"/>
+
+            <!-- Checkmark Badge -->
+            <circle cx="154" cy="64" r="19" fill="#C8F169" stroke="#2E6B3F" stroke-width="3.2"/>
+            <path d="M145.5 64.5 L151.5 70.5 L163 58.5" fill="none" stroke="#142019" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
