@@ -1,0 +1,32 @@
+import { type INestApplication, ValidationPipe } from '@nestjs/common';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { HttpExceptionFilter } from './common/http-exception.filter.js';
+
+/**
+ * Global behavior shared by main.ts and the e2e tests, so tests run the app
+ * exactly as production does.
+ */
+export function configureApp(app: INestApplication): void {
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true, // strip properties without validation decorators
+      forbidNonWhitelisted: true, // and reject the request if any were sent
+      transform: true, // turn payloads into DTO class instances
+    }),
+  );
+  app.useGlobalFilters(new HttpExceptionFilter());
+}
+
+/** Swagger UI at /docs; admins use it instead of an admin web app. */
+export function setupSwagger(app: INestApplication): void {
+  const config = new DocumentBuilder()
+    .setTitle('Kandang Pring Farm API')
+    .setDescription(
+      'Catalog, checkout and Midtrans sandbox payments for Kandang Pring Farm.',
+    )
+    .setVersion('0.1.0')
+    .build();
+  SwaggerModule.setup('docs', app, () =>
+    SwaggerModule.createDocument(app, config),
+  );
+}
