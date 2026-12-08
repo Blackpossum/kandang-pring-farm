@@ -267,7 +267,7 @@ If time runs short, cut in this order: storefront home page polish (keep catalog
 ## 10. Before starting (Erwin)
 
 1. Done: Midtrans account registered; sandbox Server Key stored as Podman secret `kp_midtrans_server_key` (selfhost). No Client Key: the API is backend-only and uses Snap `redirect_url`, so the Client Key (frontend-only, public) is not needed.
-2. Done: Podman secrets under `selfhost`: `kp_midtrans_server_key`, `kp_database_url_staging`, `kp_database_url_prod`, `kp_admin_api_key`. Postgres databases/roles `kp_api_staging` and `kp_api_prod` exist (owner-only access). Host from the container: `host.containers.internal:5432`.
+2. Done: Podman secrets under `selfhost`: `kp_midtrans_server_key`, `kp_database_url_staging`, `kp_database_url_prod`, `kp_admin_api_key`. Postgres databases/roles `kp_api_staging` and `kp_api_prod` live in the platform `postgres` container (created by `deploy/setup-database.sh`, owner-only access), reached as `postgres:5432` over the internal `infra-staging` / `infra` networks. The system Postgres is not reachable from app networks, see `docs/DEPLOY.md`.
 3. Create the GitHub repo `Blackpossum/kandang-pring-farm` (monorepo) and push the master directory.
 4. Done: Stitch export unpacked into `apps/web/design-source/` (23 screens).
 5. Decide real seed prices, or keep placeholders for today.

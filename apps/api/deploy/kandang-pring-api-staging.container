@@ -1,45 +1,51 @@
-# Example Podman Quadlet unit for the staging API. Copy to
-# ~/.config/containers/systemd/ on the host (as the user that owns the
-# secrets), adjust Image and the published port, then:
-#   systemctl --user daemon-reload && systemctl --user start kandang-pring-api-staging
-# For prod: swap _staging for _prod in names, the secret and the hostnames.
+# Quadlet unit for the staging API on the selfhost platform. Installed by
+# deploy/deploy-staging.sh into ~/.config/containers/systemd/ of the selfhost
+# user. For prod: swap staging for prod in names, networks, secret, hostnames.
+#
+# No published port: the edge Caddy reaches this container by name on the
+# kp-staging network, and the API reaches Postgres by name on infra-staging
+# (an internal network, so the database is never exposed).
 
 [Unit]
 Description=Kandang Pring API (staging)
-After=network-online.target
+PartOf=selfhost.target
+After=postgres.service
 
 [Container]
-# Placeholder: the image the platform built and signed for this release.
 Image=localhost/kandang-pring-api:staging
 ContainerName=kandang-pring-api-staging
+Network=kp-staging.network
+Network=infra-staging.network
 
 # Non-secret settings only.
 Environment=MIDTRANS_IS_PRODUCTION=false
 Environment=WEB_BASE_URL=https://shop-staging.consyclestudio.site
 Environment=CORS_ORIGINS=https://shop-staging.consyclestudio.site
-# Safe only because the port below is bound to localhost and the public
-# hostname goes through Cloudflare, which sets this header.
+# Safe because the only way in is Cloudflare -> edge Caddy, and Cloudflare
+# sets this header on every request.
 Environment=CLIENT_IP_HEADER=cf-connecting-ip
 
-# Secrets: the environment-specific secret is mounted under the generic name
-# the app reads (/run/secrets/kp_database_url). The URL inside it uses
-# host.containers.internal:5432 to reach the host's Postgres.
+# The environment specific secret is mounted under the generic name the app
+# reads (/run/secrets/kp_database_url). uid 1000 is the image's node user.
 Secret=kp_database_url_staging,type=mount,target=kp_database_url,uid=1000,mode=0400
 Secret=kp_midtrans_server_key,type=mount,target=kp_midtrans_server_key,uid=1000,mode=0400
 Secret=kp_admin_api_key,type=mount,target=kp_admin_api_key,uid=1000,mode=0400
 
-# Placeholder port: only reachable from the host (cloudflared / reverse proxy).
-PublishPort=127.0.0.1:3101:3000
-
+ReadOnly=true
+Tmpfs=/tmp
 NoNewPrivileges=true
 DropCapability=ALL
+PidsLimit=256
 HealthCmd=node -e "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
 HealthInterval=30s
 HealthRetries=3
 
 [Service]
-Restart=always
-TimeoutStopSec=20
+Slice=selfhost-staging.slice
+MemoryMax=384M
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
 
 [Install]
-WantedBy=default.target
+WantedBy=selfhost.target
