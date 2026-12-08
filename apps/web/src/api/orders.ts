@@ -15,11 +15,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { QueryKey } from '../constants/query-keys';
+import { RetryPolicy } from '../constants/retry';
 import { RefreshInterval } from '../constants/timing';
 import { ApiError } from './api-error';
 import { apiRequest } from './http';
-
-const MAX_RETRIES = 2;
 
 function createOrder(order: CreateOrderRequest): Promise<CheckoutResponse> {
   return apiRequest<CheckoutResponse>({
@@ -55,9 +54,9 @@ function pollWhilePending({ state: { data } }: Query<OrderDto, ApiError>) {
 }
 
 /** Retry network hiccups and 5xx, never a definite answer such as 404. */
-function retryTransient(failureCount: number, error: ApiError) {
-  const definite = error.status !== null && error.status < 500;
-  return !definite && failureCount < MAX_RETRIES;
+function retryTransient(failureCount: number, { status }: ApiError) {
+  const definite = status !== null && status < RetryPolicy.ServerErrorFrom;
+  return !definite && failureCount < RetryPolicy.MaxRetries;
 }
 
 /**

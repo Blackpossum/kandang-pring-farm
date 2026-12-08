@@ -4,6 +4,8 @@ import {
   EMAIL_PATTERN,
   FieldLimit,
   type OrderItemInput,
+  PhoneFormat,
+  ValidationMessage,
   isMobilePhone,
 } from '@kandang-pring/shared';
 import { type FieldConfig, type FormErrors, FormFieldType } from './form-types';
@@ -42,7 +44,7 @@ export const CHECKOUT_FIELDS: FieldConfig<CheckoutValues>[] = [
     label: 'Nomor HP (WhatsApp)',
     hint: 'Dipakai untuk konfirmasi dan untuk melihat status pesanan.',
     autoComplete: 'tel',
-    placeholder: '081234567890',
+    placeholder: PhoneFormat.Example,
     maxLength: FieldLimit.PhoneMax,
   },
   {
@@ -98,7 +100,7 @@ export function validateCheckout(
     errors.customerName = `Isi nama, minimal ${FieldLimit.CustomerNameMin} huruf.`;
   }
   if (!isMobilePhone(values.phone)) {
-    errors.phone = 'Nomor HP tidak valid, contoh: 081234567890';
+    errors.phone = ValidationMessage.InvalidPhone;
   }
   const email = values.email.trim();
   if (email && !EMAIL_PATTERN.test(email)) {

@@ -1,4 +1,9 @@
-import { FieldLimit, isMobilePhone } from '@kandang-pring/shared';
+import {
+  FieldLimit,
+  PhoneFormat,
+  ValidationMessage,
+  isMobilePhone,
+} from '@kandang-pring/shared';
 import { type FieldConfig, type FormErrors, FormFieldType } from './form-types';
 
 export type PhoneLookupValues = { phone: string };
@@ -9,7 +14,7 @@ export const PHONE_LOOKUP_FIELDS: FieldConfig<PhoneLookupValues>[] = [
     name: 'phone',
     label: 'Nomor HP yang dipakai saat pesan',
     autoComplete: 'tel',
-    placeholder: '081234567890',
+    placeholder: PhoneFormat.Example,
     maxLength: FieldLimit.PhoneMax,
   },
 ];
@@ -17,7 +22,5 @@ export const PHONE_LOOKUP_FIELDS: FieldConfig<PhoneLookupValues>[] = [
 export function validatePhoneLookup({
   phone,
 }: PhoneLookupValues): FormErrors<PhoneLookupValues> {
-  return isMobilePhone(phone)
-    ? {}
-    : { phone: 'Nomor HP tidak valid, contoh: 081234567890' };
+  return isMobilePhone(phone) ? {} : { phone: ValidationMessage.InvalidPhone };
 }

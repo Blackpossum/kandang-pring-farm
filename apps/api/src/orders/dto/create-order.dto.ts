@@ -1,4 +1,4 @@
-import { FieldLimit } from '@kandang-pring/shared';
+import { FieldLimit, PhoneFormat } from '@kandang-pring/shared';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
@@ -44,7 +44,7 @@ export class CreateOrderDto {
   @Length(FieldLimit.CustomerNameMin, FieldLimit.CustomerNameMax)
   customerName!: string;
 
-  @ApiProperty({ example: '081234567890' })
+  @ApiProperty({ example: PhoneFormat.Example })
   @IsString()
   @MaxLength(FieldLimit.PhoneMax)
   phone!: string;

@@ -1,11 +1,11 @@
-import { ErrorCode } from '@kandang-pring/shared';
+import { ErrorCode, ValidationMessage } from '@kandang-pring/shared';
 import { DomainError } from '../common/domain-error.js';
 
 export class InvalidPhoneError extends DomainError {
   readonly code = ErrorCode.InvalidPhone;
 
   constructor() {
-    super('Nomor HP tidak valid, contoh: 081234567890');
+    super(ValidationMessage.InvalidPhone);
   }
 }
 

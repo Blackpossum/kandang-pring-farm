@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { StockLevel, stockLevel } from './stock.js';
-import { isMobilePhone } from './validation.js';
+import {
+  compactPhone,
+  isMobilePhone,
+  toInternationalPhone,
+} from './validation.js';
 
 describe('stockLevel', () => {
   it.each([
@@ -23,4 +27,13 @@ describe('isMobilePhone', () => {
   it.each(['12345', '0212345678', '08123'])('rejects %s', (phone) => {
     expect(isMobilePhone(phone)).toBe(false);
   });
+});
+
+describe('toInternationalPhone', () => {
+  it.each(['081234567890', '6281234567890', '+62 812-3456-7890'])(
+    'turns %s into +6281234567890',
+    (phone) => {
+      expect(toInternationalPhone(compactPhone(phone))).toBe('+6281234567890');
+    },
+  );
 });

@@ -1,3 +1,4 @@
+import { PhoneFormat, toInternationalPhone } from '@kandang-pring/shared';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsOptional } from 'class-validator';
 import { DeliveryMethod, OrderStatus } from '../../generated/prisma/enums.js';
@@ -26,7 +27,7 @@ export class AdminOrderDto {
   @ApiProperty()
   customerName!: string;
 
-  @ApiProperty({ example: '+6281234567890' })
+  @ApiProperty({ example: toInternationalPhone(PhoneFormat.Example) })
   phone!: string;
 
   @ApiProperty({ type: String, nullable: true })

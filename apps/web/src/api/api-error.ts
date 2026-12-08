@@ -1,8 +1,8 @@
-import { type ApiErrorBody, ClientErrorCode } from '@kandang-pring/shared';
-
-const FALLBACK_MESSAGE = 'Terjadi kesalahan, silakan coba lagi.';
-const NETWORK_MESSAGE =
-  'Tidak bisa terhubung ke server. Periksa koneksi internet.';
+import {
+  type ApiErrorBody,
+  ClientErrorCode,
+  ClientErrorMessage,
+} from '@kandang-pring/shared';
 
 /**
  * Every failed API call ends up as one ApiError, so pages handle a single
@@ -22,7 +22,8 @@ export class ApiError extends Error {
 
   /** The request never reached the server or never got an answer. */
   static network(): ApiError {
-    return new ApiError(ClientErrorCode.Network, NETWORK_MESSAGE, null);
+    const code = ClientErrorCode.Network;
+    return new ApiError(code, ClientErrorMessage[code], null);
   }
 
   /** A non-2xx answer: use the API's { code, message } body when it has one. */
@@ -30,7 +31,7 @@ export class ApiError extends Error {
     const body = await readErrorBody(response);
     return new ApiError(
       body?.code ?? ClientErrorCode.UnexpectedResponse,
-      body?.message ?? FALLBACK_MESSAGE,
+      body?.message ?? ClientErrorMessage[ClientErrorCode.UnexpectedResponse],
       response.status,
     );
   }

@@ -1,8 +1,15 @@
 # Static storefront. TLS ends at Cloudflare, so Caddy only speaks plain HTTP
 # on a localhost-published port and never manages certificates.
+#
+# Global options. Caddy has no command line flags for these, so this block is
+# the only place to set them; each line removes something a static file
+# server does not need.
 {
+	# No admin API on :2019: nothing can change the config at runtime.
 	admin off
+	# Cloudflare holds the certificate; Caddy must not try to get one.
 	auto_https off
+	# Do not write the config to disk: the container filesystem is read-only.
 	persist_config off
 }
 

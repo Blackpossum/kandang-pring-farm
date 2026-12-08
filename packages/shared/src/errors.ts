@@ -25,3 +25,10 @@ export const ClientErrorCode = {
   UnexpectedResponse: 'UNEXPECTED_RESPONSE',
 } as const;
 export type ClientErrorCode = ValueOf<typeof ClientErrorCode>;
+
+/** What the buyer reads for each client side failure. */
+export const ClientErrorMessage: Record<ClientErrorCode, string> = {
+  [ClientErrorCode.Network]:
+    'Tidak bisa terhubung ke server. Periksa koneksi internet.',
+  [ClientErrorCode.UnexpectedResponse]: 'Terjadi kesalahan, silakan coba lagi.',
+};
