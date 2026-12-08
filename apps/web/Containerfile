@@ -17,7 +17,8 @@ COPY packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile --filter @kandang-pring/web...
 COPY packages/shared packages/shared
 COPY apps/web apps/web
-RUN VITE_API_URL="$VITE_API_URL" pnpm --filter @kandang-pring/web build
+RUN pnpm --filter @kandang-pring/shared build \
+ && VITE_API_URL="$VITE_API_URL" pnpm --filter @kandang-pring/web build
 
 # ---- runtime: Caddy serving static files, non-root ----
 FROM docker.io/library/caddy:2-alpine

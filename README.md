@@ -4,11 +4,17 @@ Online shop for Kandang Pring Farm, a family Ayam KUB farm in Boyolali: carcasse
 
 - `apps/api`: NestJS + Prisma + PostgreSQL, Midtrans payments (sandbox)
 - `apps/web`: React + Vite storefront, built from the Google Stitch design
-- `packages/shared`: shared TypeScript types
+- `packages/shared`: the API contract used by both apps: enums (order status, error codes, HTTP methods), API and web routes with a typed `buildPath`, validation rules and DTO types. Compiled with `tsc`; build it before the apps (`pnpm build:shared`)
 
 Build plan and architecture: `docs/BUILD_BRIEF.md`.
 
 ## Local API development
+
+Build the shared contract once (and again after changing it, or keep `pnpm --filter @kandang-pring/shared dev` running):
+
+```bash
+pnpm build:shared
+```
 
 No `.env` files: the API and the Prisma CLI read secrets from files in `SECRETS_DIR` (default `/run/secrets`). Keep the local directory outside the repo.
 
@@ -49,9 +55,11 @@ pnpm --filter @kandang-pring/api test
 pnpm --filter @kandang-pring/api test:e2e
 ```
 
-Storefront: `pnpm --filter @kandang-pring/web test` (Vitest, pure logic: cart, validation, formatting).
+Storefront: `pnpm --filter @kandang-pring/web test` (Vitest, pure logic: cart, form rules, formatting). Shared contract: `pnpm --filter @kandang-pring/shared test` (route builder, stock levels, phone rule).
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, format check, unit and e2e tests for the API, lint, typecheck, format check, tests and a build for the web app, and builds both images on every PR.
+Storefront structure (atomic design): `components/atoms` own every Tailwind class through typed style maps (`Card` with `Card.Header/Media/Body/Footer`, `Stack`, `Text`, `Heading`, `IconButton` = `Button` + `Icon`, `Link`, ...); molecules, organisms and pages only compose atoms. Forms are data (`src/forms/*.ts`, a list of field configs plus a validator) rendered by `FormGenerator` with the `useForm` hook.
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, format check, unit and e2e tests for the API, lint, typecheck, format check, tests and a build for the web app, typecheck, tests and a build for the shared package, and builds both images on every PR.
 
 ## Known limitations
 
