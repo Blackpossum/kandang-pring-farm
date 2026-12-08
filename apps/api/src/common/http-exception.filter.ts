@@ -13,6 +13,10 @@ import type { ErrorResponseDto } from './error-response.dto.js';
 /** The single place where domain errors become HTTP status codes. */
 const STATUS_BY_CODE: Record<DomainErrorCode, HttpStatus> = {
   PRODUCT_NOT_FOUND: HttpStatus.NOT_FOUND,
+  PRODUCT_UNAVAILABLE: HttpStatus.CONFLICT,
+  INSUFFICIENT_STOCK: HttpStatus.CONFLICT,
+  INVALID_PHONE: HttpStatus.BAD_REQUEST,
+  ORDER_NOT_FOUND: HttpStatus.NOT_FOUND,
 };
 
 type ErrorReply = { status: HttpStatus; body: ErrorResponseDto };

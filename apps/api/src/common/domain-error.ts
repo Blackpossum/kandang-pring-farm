@@ -4,7 +4,12 @@
  * compiler checks the map is complete), so no error can reach a client
  * without a deliberate status.
  */
-export type DomainErrorCode = 'PRODUCT_NOT_FOUND';
+export type DomainErrorCode =
+  | 'PRODUCT_NOT_FOUND'
+  | 'PRODUCT_UNAVAILABLE'
+  | 'INSUFFICIENT_STOCK'
+  | 'INVALID_PHONE'
+  | 'ORDER_NOT_FOUND';
 
 /** Base class for errors thrown by services. Knows nothing about HTTP. */
 export abstract class DomainError extends Error {
