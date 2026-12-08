@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telur Hari Ini — Kandang Pring Android</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[884px] flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-surface border-b border-soft-border h-16">
+      <div class="max-w-md mx-auto px-4 h-full flex items-center justify-between">
+        <a href="../anyaman-pagi-android-home/AnyamanPagiAndroidHome.html" aria-label="Kembali" class="w-12 h-12 -ml-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6L9 12L15 18" stroke="#142019" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <span class="font-display font-bold text-lg text-ink">Telur hari ini</span>
+        <span class="w-12" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto w-full px-4 py-5 flex flex-col gap-4 flex-1 justify-between">
+      <!-- Pill toggle Konsumsi / Tetas + Giant Display -->
+      <section class="flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-pill bg-surface shadow-card">
+          <button type="button" class="min-h-[48px] rounded-pill bg-lime text-ink font-bold text-lg">Konsumsi</button>
+          <button type="button" class="min-h-[48px] rounded-pill text-muted font-bold text-lg">Tetas</button>
+        </div>
+
+        <div class="rounded-card bg-surface shadow-card p-5 text-center">
+          <p id="giant-num" class="font-display font-extrabold text-android-giant text-ink tabular-nums">36</p>
+          <p class="text-lg text-muted font-semibold mt-1">butir telur konsumsi</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" data-add="5" class="quick-add min-h-[52px] rounded-pill bg-surface border-[1.5px] border-bamboo font-bold text-xl text-bamboo tabular-nums shadow-card">+5</button>
+          <button type="button" data-add="10" class="quick-add min-h-[52px] rounded-pill bg-surface border-[1.5px] border-bamboo font-bold text-xl text-bamboo tabular-nums shadow-card">+10</button>
+        </div>
+      </section>
+
+      <!-- Big Round Number Pad -->
+      <section class="grid grid-cols-3 gap-3">
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">1</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">2</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">3</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">4</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">5</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">6</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">7</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">8</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">9</button>
+        <button id="key-clear" type="button" class="h-16 rounded-pill bg-terracotta-soft font-bold text-lg text-terracotta-text">Ulang</button>
+        <button type="button" class="num-key h-16 rounded-pill bg-surface shadow-card font-bold text-2xl text-ink tabular-nums">0</button>
+        <button id="key-back" type="button" class="h-16 rounded-pill bg-surface shadow-card font-bold text-lg text-ink">Hapus</button>
+      </section>
+
+      <!-- Big Bamboo Pill Save Button + Lime Circle Success State -->
+      <section class="flex flex-col gap-3">
+        <button type="button" class="w-full min-h-[56px] rounded-pill bg-bamboo text-surface font-bold text-xl shadow-card">Simpan</button>
+        <div class="rounded-pill bg-surface shadow-card p-3 flex items-center justify-center gap-3">
+          <span class="w-9 h-9 rounded-pill bg-lime text-ink font-bold text-lg flex items-center justify-center">✓</span>
+          <span class="font-bold text-lg text-ink">Tersimpan</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let current = 36;
+    const giantEl = document.getElementById('giant-num');
+    document.querySelectorAll('.num-key').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = btn.textContent.trim();
+        current = current === 0 ? Number(d) : Number(String(current) + d);
+        giantEl.textContent = current;
+      });
+    });
+    document.querySelectorAll('.quick-add').forEach((btn) => {
+      btn.addEventListener('click', () => { current += Number(btn.dataset.add); giantEl.textContent = current; });
+    });
+    document.getElementById('key-clear').addEventListener('click', () => { current = 0; giantEl.textContent = current; });
+    document.getElementById('key-back').addEventListener('click', () => {
+      const s = String(current);
+      current = s.length <= 1 ? 0 : Number(s.slice(0, -1));
+      giantEl.textContent = current;
+    });
+  </script>
+
+
+</body></html>

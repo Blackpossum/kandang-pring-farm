@@ -1,0 +1,1025 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandang Pring — Ayam &amp; Telur KUB Segar dari Boyolali</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Outfit:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .white-marker {
+      display: inline;
+      padding: 0 4px;
+      margin: 0 -4px;
+      border-radius: 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      background-image: linear-gradient(#FFFFFF, #FFFFFF);
+      background-size: 100% 14px;
+      background-position: 0 calc(100% - 2px);
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-lime selection:text-ink">
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Two-tier Full-Width Sticky Header (no rounding) -->
+    <header class="sticky top-0 z-40">
+      <!-- 1. Top utility strip (36px, ink) -->
+      <div id="utility-strip" class="h-9 bg-ink text-surface text-sm font-medium flex items-center justify-center px-6">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-lime animate-pulse" aria-hidden="true"></span>
+            <span>Stok diperbarui hari ini 07.00</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>Antar Boyolali &amp; Solo</span>
+          <span aria-hidden="true">·</span>
+          <span>Bayar tunai, transfer, QRIS</span>
+        </div>
+      </div>
+
+      <!-- 2. Main bar (72px, white, 1px bottom border) -->
+      <div id="main-navbar" class="relative bg-surface border-b border-soft-border h-[72px]">
+        <div class="max-w-7xl mx-auto px-8 h-full flex items-center justify-between gap-8">
+          <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" class="shrink-0" aria-hidden="true">
+              <rect x="16" y="7" width="5.5" height="8" rx="1.5" fill="#2E6B3F"></rect>
+              <rect x="16" y="16.5" width="5.5" height="9" rx="1.5" fill="#2E6B3F"></rect>
+              <rect x="16" y="27" width="5.5" height="10" rx="1.5" fill="#2E6B3F"></rect>
+              <rect x="23.5" y="11" width="5" height="7.5" rx="1.5" fill="#2E6B3F"></rect>
+              <rect x="23.5" y="20" width="5" height="9" rx="1.5" fill="#2E6B3F"></rect>
+              <path d="M15.5 16 C10 14 7.5 10 9 7.5 C12.5 8.5 15 11.5 15.5 15 Z" fill="#2E6B3F"></path>
+              <path d="M29 15.5 C32.5 12 36.5 10.5 39 11.5 C37 14.5 33 16 29 16 Z" fill="#2E6B3F"></path>
+              <path d="M15.5 26.5 C10.5 25 8.5 21.5 10 19.5 C13 20.5 15 23 15.5 26 Z" fill="#2E6B3F"></path>
+              <path d="M13 33 L34 16 L55 33 V52 C55 54.5 53 56.5 50.5 56.5 H17.5 C15 56.5 13 54.5 13 52 Z" fill="#2E6B3F" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"></path>
+              <path d="M27.5 56.5 V38.5 C27.5 32 31.5 28.5 37 29 C41 29.5 43.5 32.5 43 36.5 C42.5 40 39 41.5 35.5 41.5 V56.5 Z" fill="#FBF6EC"></path>
+              <path d="M30 28.5 C30 25.5 33 24.8 34.5 26.8 C36 24.3 39.5 25 39.3 28 C41 26.8 43 28 42 30.5 Z" fill="#F6B93B"></path>
+              <path d="M43 32.5 L49 34.5 L43 37 Z" fill="#F6B93B"></path>
+              <circle cx="37.5" cy="33.5" r="2" fill="#2E6B3F"></circle>
+            </svg>
+            <div class="leading-none">
+              <span class="font-bold text-xl tracking-tight text-ink block" style="font-family: &#39;Outfit&#39;, sans-serif;">Kandang Pring</span>
+              <span class="text-sm font-medium text-ink/60 block mt-0.5">Ayam KUB · Boyolali</span>
+            </div>
+          </a>
+
+          <nav class="flex items-center gap-7 text-base font-semibold text-ink">
+            <button id="mega-btn" type="button" class="inline-flex items-center gap-1.5 min-h-[48px] hover:text-bamboo">
+              <span>Produk</span>
+              <span class="text-xs" aria-hidden="true">▾</span>
+            </button>
+            <a href="#peternak" class="inline-flex items-center gap-1.5 min-h-[48px] hover:text-bamboo">
+              <span>Untuk Peternak</span>
+              <span class="text-xs" aria-hidden="true">▾</span>
+            </a>
+            <a href="#usaha" class="inline-flex items-center gap-1.5 min-h-[48px] hover:text-bamboo">
+              <span>Untuk Usaha</span>
+              <span class="text-xs" aria-hidden="true">▾</span>
+            </a>
+            <a href="#cara-pesan" class="inline-flex items-center gap-1.5 min-h-[48px] hover:text-bamboo">
+              <span>Cara Pesan</span>
+              <span class="text-xs" aria-hidden="true">▾</span>
+            </a>
+            <a href="../pagi-di-kandang/KandangPringPagiDiKandang.html" class="inline-flex items-center min-h-[48px] hover:text-bamboo">
+              <span>Tentang Kami</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <button id="cart-open-btn" type="button" aria-label="Keranjang" class="relative w-12 h-12 rounded-pill flex items-center justify-center hover:bg-cream">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 7H19L17.5 16.5H6.5L5 7Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <span class="absolute top-1.5 right-1 w-5 h-5 rounded-pill bg-lime text-ink text-xs font-bold flex items-center justify-center tabular-nums">2</span>
+            </button>
+            <a href="#produk" class="inline-flex items-center justify-center px-6 min-h-[48px] rounded-pill bg-bamboo text-surface font-bold text-base">
+              Pesan Sekarang
+            </a>
+          </div>
+        </div>
+
+        <!-- Mega-Menu Panel -->
+        <div id="mega-panel" class="hidden absolute inset-x-0 top-[72px] bg-surface rounded-b-card shadow-card border-b border-soft-border">
+          <div class="max-w-7xl mx-auto px-8 py-6 grid grid-cols-12 gap-6 items-stretch">
+            <div class="col-span-9 grid grid-cols-3 gap-4">
+              <a href="#produk" class="p-3 rounded-card hover:bg-cream flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-cream flex items-center justify-center shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M7 15C7 10.5 10.5 7 14.5 7C17 7 19 8.8 19 11.2C19 14.8 15.8 17.5 11.5 17.5C9.2 17.5 7 16.5 7 15Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                      <path d="M7.5 14.5L4.5 17.5M4.5 17.5C3.7 17.5 3.5 18.5 4.2 19C4.8 19.4 5.7 19.1 5.8 18.4" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-ink truncate">Ayam Potong Bersih</p>
+                    <p class="text-sm text-muted tabular-nums">Rp65.000 / ekor</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </a>
+              <a href="#produk" class="p-3 rounded-card hover:bg-cream flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-cream flex items-center justify-center shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 4C8.8 4 6.5 9.2 6.5 13.5C6.5 17.2 8.9 20 12 20C15.1 20 17.5 17.2 17.5 13.5C17.5 9.2 15.2 4 12 4Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-ink truncate">Telur Kampung Konsumsi</p>
+                    <p class="text-sm text-muted tabular-nums">Rp2.800 / butir</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </a>
+              <a href="#produk" class="p-3 rounded-card hover:bg-cream flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-cream flex items-center justify-center shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 4C8.8 4 6.5 9.2 6.5 13.5C6.5 17.2 8.9 20 12 20C15.1 20 17.5 17.2 17.5 13.5C17.5 9.2 15.2 4 12 4Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                      <circle cx="12" cy="13.5" r="2" fill="#2E6B3F"></circle>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-ink truncate">Telur Tetas Fertil</p>
+                    <p class="text-sm text-muted">Tanya harga</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Terbatas</span>
+              </a>
+              <a href="#produk" class="p-3 rounded-card hover:bg-cream flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-cream flex items-center justify-center shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 14C6 10.5 8.5 8 12 8C14.2 8 15.5 6.5 16 5C17.2 5.2 18.2 6 18.5 7.2L20 8L18.5 9C18.5 13.5 15.5 17 11 17H8C6.9 17 6 15.6 6 14Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                      <path d="M10 17V20M14 17V20" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-ink truncate">Ayam KUB Hidup</p>
+                    <p class="text-sm text-muted">Tanya harga</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </a>
+              <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="p-3 rounded-card hover:bg-cream flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-cream flex items-center justify-center shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="13.5" cy="8.5" r="3" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+                      <path d="M7.5 14C7.5 11.8 9.3 10.5 12 10.5C14.7 10.5 16.5 12.2 16.5 14.5C16.5 16.5 14.8 18 12 18C9.2 18 7.5 16.2 7.5 14Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></path>
+                      <path d="M16.5 8.5L18.5 9L16.5 9.8M11 18V20.5M14 18V20.5" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-ink truncate">DOC KUB</p>
+                    <p class="text-sm text-muted tabular-nums">Rp9.000 / ekor</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+              </a>
+              <a href="#produk" class="p-3 rounded-card hover:bg-cream flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-full bg-cream flex items-center justify-center shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 14C5 10.5 7.5 8.5 10.5 8.5C12.5 8.5 13.5 7 14 5.5C15 5.8 15.8 6.5 16 7.5L17.5 8L16 9C16 13 13.5 16.5 9.5 16.5H7C5.8 16.5 5 15.5 5 14Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                      <circle cx="17.5" cy="15.5" r="2.5" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+                      <path d="M8.5 16.5V19.5M11.5 16.5V19.5" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-ink truncate">Indukan KUB Paket</p>
+                    <p class="text-sm text-muted tabular-nums">Rp1.200.000 / paket</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+              </a>
+            </div>
+            <div class="col-span-3 rounded-card bg-bamboo text-surface p-5 flex flex-col justify-between gap-3">
+              <p class="font-display font-bold text-lg text-surface">Pesan hari ini, ambil besok</p>
+              <a href="#produk" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-pill bg-surface text-bamboo font-bold text-base">Lihat Stok</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="beranda" class="flex-1">
+      <!-- 1. Bento Hero -->
+      <section class="max-w-7xl mx-auto px-8 pt-10 pb-8">
+        <div class="grid grid-cols-12 grid-rows-[260px_260px_120px] gap-4">
+          <!-- Tile 1: Headline (cols 1-6, rows 1-2, bamboo) -->
+          <div class="col-span-6 row-span-2 rounded-photo bg-bamboo text-surface p-12 shadow-card relative overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+            <!-- Faint bamboo leaf line drawing in bottom right at 15% opacity -->
+            <svg class="absolute -bottom-4 -right-4 w-52 h-52 opacity-15 pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path d="M140 175V35" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M140 90C140 52 108 32 72 32C72 70 102 90 140 90Z" stroke="#FBF6EC" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path d="M140 125C140 98 116 82 90 82C90 110 112 125 140 125Z" stroke="#FBF6EC" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path d="M140 62C140 36 160 22 178 22C178 46 162 62 140 62Z" stroke="#FBF6EC" stroke-width="2.5" stroke-linejoin="round"></path>
+            </svg>
+
+            <div class="relative flex flex-col items-start gap-4">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-ink text-surface text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-lime" aria-hidden="true"></span>
+                <span>Langsung dari kandang di Boyolali</span>
+              </span>
+
+              <h1 class="font-display font-extrabold text-[64px] leading-none tracking-tight text-surface">
+                Ayam &amp; telur KUB, <span class="text-lime">segar dari kandang</span>.
+              </h1>
+
+              <p class="text-lg font-medium text-surface/85">
+                Harga jelas, stok jujur, bisa diambil atau diantar.
+              </p>
+            </div>
+
+            <div class="relative flex items-center gap-5">
+              <a href="#produk" class="group inline-flex items-center gap-2 min-h-[48px] px-6 rounded-pill bg-surface text-bamboo font-bold text-base shadow-card">
+                <span>Lihat Produk</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+              <a href="#peternak" class="group inline-flex items-center gap-1.5 min-h-[48px] text-surface font-bold text-base hover:underline underline-offset-4">
+                <span>Untuk Peternak</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tile 2: Photo (cols 7-9, rows 1-2, full-bleed) -->
+          <div class="col-span-3 row-span-2 rounded-photo overflow-hidden shadow-card relative bg-surface transition-transform duration-200 hover:-translate-y-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKLpTNBk9hXI3VQ60h4VZBn862yQGSq7FiMHg1--tLv7F2ln7QXIP05WBSIQm9ENqWNyHKtNGh2Dg5odF8GOodS7oTKbHMPNwNzZWptk_Oi_dznD2xlCn0utfGYGfm-Y8ZOEvd0sFPyujaePeOdoU8BnULFfeDOa-MkxGmBv29-2nSJcZVchlqA_f6GhGkSJsBRuEuAEv_NFqmr9e0GaWZPUYVXGp-bW81FGbHnVqcV3Kc_udC0LkpQWeK" alt="Ayam kampung KUB di kandang bambu Boyolali" class="w-full h-full object-cover">
+            <div class="absolute bottom-4 left-4 right-4 flex justify-center">
+              
+            </div>
+          </div>
+
+          <!-- Tile 3: Price (cols 10-12, row 1, white, opens product without + button) -->
+          <a href="#produk" class="col-span-3 row-span-1 rounded-photo bg-surface p-5 shadow-card flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 group">
+            <div class="flex items-start justify-between gap-2">
+              <span class="w-11 h-11 rounded-full bg-cream flex items-center justify-center shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 6.5C8 4.8 9.8 4 12 4C14.2 4 16 4.8 16 6.5C16 7.5 17.5 8.5 18 10.5C18.5 12.8 17.2 16 14.5 17H9.5C6.8 16 5.5 12.8 6 10.5C6.5 8.5 8 7.5 8 6.5Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                  <path d="M9.5 17L8 19.5M14.5 17L16 19.5M6.5 11.5C5 11.5 4.5 13 5.5 14M17.5 11.5C19 11.5 19.5 13 18.5 14" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-muted group-hover:text-bamboo transition-colors">Ayam potong bersih →</p>
+              <p class="font-display font-extrabold text-3xl text-ink tabular-nums leading-tight mt-0.5">
+                Rp65.000 <span class="text-sm font-semibold text-muted">/ ekor</span>
+              </p>
+            </div>
+          </a>
+
+          <!-- Tile 4: Stock (cols 10-12, row 2, white card to keep only 1 dark section on page) -->
+          <div class="col-span-3 row-span-1 rounded-photo bg-surface text-ink p-5 shadow-card border border-soft-border relative overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-ink">
+                <span class="w-2.5 h-2.5 rounded-full bg-bamboo animate-pulse" aria-hidden="true"></span>
+                <span>Stok hari ini</span>
+              </span>
+              <span class="text-sm text-muted">07.00</span>
+            </div>
+
+            <div class="relative z-10 flex flex-col gap-2">
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium text-ink">Telur konsumsi</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-pill bg-lime text-ink font-bold text-xs leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium text-ink">DOC KUB</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-pill bg-yolk-soft text-ink font-bold text-xs leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium text-ink">Indukan</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-pill bg-yolk-soft text-ink font-bold text-xs leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tile 5: Delivery (cols 1-6, row 3, white with bamboo icon) -->
+          <div class="col-span-6 row-span-1 rounded-photo bg-surface text-ink px-7 py-5 shadow-card flex items-center justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="w-12 h-12 rounded-full bg-cream flex items-center justify-center shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="6.5" cy="16.5" r="2.5" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+                  <circle cx="17.5" cy="16.5" r="2.5" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+                  <path d="M9 16.5H13.5L15.5 11H12L10.5 13.5H7.5M14 9H16.5L18 13.5" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-xl text-ink leading-tight">Antar Boyolali &amp; Solo</p>
+                <p class="text-sm font-medium text-muted">atau ambil langsung di kandang</p>
+              </div>
+            </div>
+            <a href="#lokasi" class="group inline-flex items-center gap-1.5 font-bold text-sm text-bamboo shrink-0">
+              <span>Cek area</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+
+          <!-- Tile 6: Payment (cols 7-12, row 3, white) -->
+          <div class="col-span-6 row-span-1 rounded-photo bg-surface text-ink px-7 py-5 shadow-card flex items-center justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="flex items-center gap-2 shrink-0">
+                <!-- Cash -->
+                <span class="w-11 h-11 rounded-full bg-cream flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="6" width="18" height="12" rx="2" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                    <circle cx="12" cy="12" r="2.5" stroke="#2E6B3F" stroke-width="2"></circle>
+                  </svg>
+                </span>
+                <!-- Transfer (bank building) -->
+                <span class="w-11 h-11 rounded-full bg-cream flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 9L12 4L21 9H3Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                    <path d="M6 12V18M12 12V18M18 12V18M3 19H21" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <!-- QRIS -->
+                <span class="w-11 h-11 rounded-full bg-cream flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="6" height="6" rx="1" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                    <rect x="14" y="4" width="6" height="6" rx="1" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                    <rect x="4" y="14" width="6" height="6" rx="1" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                    <path d="M14 14H17V17H20V20H14V14Z" fill="#2E6B3F"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-xl text-ink leading-tight">Tunai · Transfer · QRIS</p>
+                <p class="text-sm font-medium text-muted">Rp0 biaya QRIS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Category Chips + Live Stock -->
+      <section class="max-w-7xl mx-auto px-8 pb-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="px-5 min-h-[44px] rounded-pill bg-lime text-ink font-bold text-sm">Semua</button>
+          <button type="button" class="px-5 min-h-[44px] rounded-pill bg-surface text-ink font-semibold text-sm shadow-card">Ayam</button>
+          <button type="button" class="px-5 min-h-[44px] rounded-pill bg-surface text-ink font-semibold text-sm shadow-card">Telur</button>
+          <button type="button" class="px-5 min-h-[44px] rounded-pill bg-surface text-ink font-semibold text-sm shadow-card">Bibit</button>
+        </div>
+      </section>
+
+      <!-- 3. Produk Hari Ini (3 columns desktop, borderless cards) -->
+      <section id="produk" class="max-w-7xl mx-auto px-8 py-10 flex flex-col gap-7">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bamboo block">Produk Kandang</span>
+            <h2 class="font-display font-bold text-section-desktop text-ink mt-1">Produk hari ini</h2>
+          </div>
+          <span class="text-sm font-medium text-muted">Harga per 6 Des 2026</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 items-stretch">
+          <!-- 1. Ayam Potong Bersih (Direct add -> stepper) -->
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-3">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp_gTPx3cRT5j8fgMlBa_Y7uCP7kYATrZbriuy8I_w7k6_V1rKwUqQHfF4Cm6EiTz1oFSg0CDbZy6NiICTxCXGRXGQ55pEDkJq_zFEW27sq2j7a2HlQWn4C4bdo2yFnIAgB6BsEpSg9SZTFVRpP4I8YrlzMkMNir0SWB7-m-KtknMgHQQO6S9qBDY3xX5HQpGmdcsO_AUaAluhj_uIPNE6OWIsG8of1erOjxO8mstNDEqyBAPvCA" alt="Ayam Potong Bersih" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Ayam Potong Bersih</h3>
+              <p class="text-sm text-muted">Karkas segar siap olah</p>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <p class="font-bold text-lg text-ink tabular-nums">Rp65.000 / ekor</p>
+              <div class="cart-action" data-name="Ayam Potong Bersih" data-price="65000">
+                <button type="button" aria-label="Tambah Ayam Potong" class="add-btn w-11 h-11 rounded-pill bg-bamboo text-surface font-bold text-xl flex items-center justify-center">+</button>
+                <div class="stepper hidden inline-flex items-center gap-2 bg-cream p-1 rounded-pill">
+                  <button type="button" aria-label="Kurangi" class="step-minus w-9 h-9 rounded-pill bg-surface text-ink font-bold text-lg flex items-center justify-center shadow-card">−</button>
+                  <span class="step-qty w-6 text-center font-bold text-base tabular-nums text-ink">1</span>
+                  <button type="button" aria-label="Tambah" class="step-plus w-9 h-9 rounded-pill bg-bamboo text-surface font-bold text-lg flex items-center justify-center shadow-card">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Telur Kampung Konsumsi (Direct add -> stepper) -->
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-3">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUeu5jpmwETWQt-k97rfnZ4U15IiFZ7Q01BlQZs16TS3sMUsrZXr2dHIJAhSvwX5L9_7ZIh_fQRier2QYVzfFtkUI-JJofJ5nVDGGf9GzgK_Vv_0Bto1AifNraGhNso2s_lIE3Z30YhqYPYbgTHehMebD-5ueNUv9hXwF2HyD3yNOsYHUOTSakXaV0JqohoHjoy00Q5Q193LBG7rJsksdtcXPEm7OWcAgdIXukfRh4-uNHZy2WY2yTfxBZ6JR-VgT-" alt="Telur Kampung Konsumsi" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Telur Kampung Konsumsi</h3>
+              <p class="text-sm text-muted tabular-nums">10 butir Rp28.000</p>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <p class="font-bold text-lg text-ink tabular-nums">Rp2.800 / butir</p>
+              <div class="cart-action" data-name="Telur Kampung" data-price="2800">
+                <button type="button" aria-label="Tambah Telur Kampung" class="add-btn w-11 h-11 rounded-pill bg-bamboo text-surface font-bold text-xl flex items-center justify-center">+</button>
+                <div class="stepper hidden inline-flex items-center gap-2 bg-cream p-1 rounded-pill">
+                  <button type="button" aria-label="Kurangi" class="step-minus w-9 h-9 rounded-pill bg-surface text-ink font-bold text-lg flex items-center justify-center shadow-card">−</button>
+                  <span class="step-qty w-6 text-center font-bold text-base tabular-nums text-ink">1</span>
+                  <button type="button" aria-label="Tambah" class="step-plus w-9 h-9 rounded-pill bg-bamboo text-surface font-bold text-lg flex items-center justify-center shadow-card">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Telur Tetas Fertil (Tanya harga pill with WhatsApp icon) -->
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-3">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsamIXhAJww3HbcOSEYw5Dycp6CVu4K_T9i8QiBEIGPKbIh8EfWc6_7XqL43Z-cf73scN57CfWKavvdgjFG-OooGaeGnVuTJH7gD8fIHSEzRaDMeDoDr7ggnYtIAoN5ZVOUa6MnxHKAkI5jV7Yl_huWzjNfdQ9XD6ZmnEodTtMVFkMFyRGgG1_k5Up2rMO4QurOkFOZU17yUjybK7Thesrc5_lHUZCeXgungO7t3i5M_EHGT0xj0Qqocyr6uD-" alt="Telur Tetas Fertil" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Terbatas</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Telur Tetas Fertil</h3>
+              <p class="text-sm text-muted">Telur fertil siap tetas</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <a href="https://wa.me/6281234567890" class="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm hover:bg-cream transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+                  <path d="M12 3C7 3 3 7 3 12C3 13.8 3.5 15.4 4.4 16.8L3.2 21L7.5 19.8C8.8 20.6 10.4 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                <span>Tanya harga</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Ayam KUB Hidup (Live animal + no price -> Pre-order 13px line + Pilih tanggal + Tanya harga) -->
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-2">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream mb-1">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv0054L7V0bL6yP8T1Uwgo_31-maj1bgT4vz-ynSyqLCL8-VLebTVmQXoRveMDFDudgMog-PRUd1fY2GuUaCuMynhyuE6YuIEzEq33_6pW7aw7sLh6i1G7BSrj7sBvKncwl6M-eOrW5n99xZES3DMEb9hAFZ7mB7vgct7fvJuQVd74My3ZFZssUh6xxIGVdaGI_42Ns-89GDK2-N-llHRLnAuYXU5jYmoc9bX6VQ--TAsHsg" alt="Ayam KUB Hidup" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Ayam KUB Hidup</h3>
+              <p class="text-sm text-muted">Bobot hidup 0,8–1 kg</p>
+              <p class="text-[13px] text-muted leading-snug">Pre-order: siap 1 sampai 2 minggu</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="inline-flex items-center justify-center px-4 min-h-[44px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm hover:bg-cream transition-colors">
+                Pilih tanggal
+              </a>
+              <a href="https://wa.me/6281234567890" class="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm hover:bg-cream transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+                  <path d="M12 3C7 3 3 7 3 12C3 13.8 3.5 15.4 4.4 16.8L3.2 21L7.5 19.8C8.8 20.6 10.4 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                <span>Tanya harga</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. DOC KUB (Pre-order -> Pilih tanggal, no +) -->
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="flex flex-col gap-2">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream mb-1">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8WsD_axpAOlU0QyI0MMn9dfaeHzvE78goMcM-UhthHIlRjPbkvfEr6XOhLbQu2rk8l4CFN7faFlgkMLK63u-MJqe269XQe8Y35krzFozA-BOzi76xOUNqsOdpisV2gTmyXpnLdxe2yiuXc1Zey_D9TeQwDA6srco3dEvPDi08GeWU-06qwBBifmS0tR6oNpwmrbiWa0EIZGBl2snMyuEg-Dh4RHq6s1uwvDyUveJ2mDDOJmrXAUqYe3U9O47E" alt="DOC KUB sudah divaksin" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">DOC KUB</h3>
+              <p class="text-sm text-muted">Sudah divaksin, umur 1 hari</p>
+              <p class="text-[13px] text-muted leading-snug">Pre-order: siap 1 sampai 2 minggu</p>
+            </a>
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <p class="font-bold text-lg text-ink tabular-nums">Rp9.000 / ekor</p>
+              <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="inline-flex items-center justify-center px-4 min-h-[44px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm hover:bg-cream transition-colors shrink-0">
+                Pilih tanggal
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Indukan KUB Paket (Pre-order -> Pilih tanggal, no +) -->
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-2">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream mb-1">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv5xhUMf3xuUEZYw5LA1PpsDLNPgFl55QGT6uyDIs8NMhceDAJvUBMhPCwn-6c8BsDBb48m5RBg8UUMMGE_0wXA6kIVwbeXva_Ecen4qWw9DA0Eg0gJhQE7V9bSOuLcHegEUx24VSM4P9gkE7RpC5-5xuODTJ92w-nRKsiD86qHH1eFuUgrWVtyLBuAteNpC6p5rOx0exTIcl3qTIMlhERiEbqFZfCnZlKBaIIAvRFVmzhiZxNoaUcqg67xDMDYbw" alt="Indukan KUB Paket" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Indukan KUB Paket</h3>
+              <p class="text-sm text-muted">5 betina + 1 jantan (satuan: tanya harga)</p>
+              <p class="text-[13px] text-muted leading-snug">Pre-order: siap 1 sampai 2 minggu</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <p class="font-bold text-lg text-ink tabular-nums">Rp1.200.000 / paket</p>
+              <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="inline-flex items-center justify-center px-4 min-h-[44px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm hover:bg-cream transition-colors shrink-0">
+                Pilih tanggal
+              </a>
+            </div>
+          </article>
+
+          <!-- White Info Card with thin bamboo left border -->
+          <aside class="col-span-3 rounded-card bg-surface text-ink border-l-4 border-l-bamboo p-6 shadow-card flex items-center justify-between gap-6">
+            <div class="flex items-center gap-5 min-w-0">
+              <div class="w-20 h-16 rounded-photo bg-cream flex items-center justify-center p-1.5 shrink-0">
+                <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Dipanen pagi hari">
+                  <ellipse cx="110" cy="154" rx="74" ry="8" fill="#EFE4CE"></ellipse>
+                  <circle cx="110" cy="66" r="24" fill="#F6B93B"></circle>
+                  <path d="M110 28 V36 M74 44 L80 49 M146 44 L140 49 M64 68 H72 M148 68 H156" stroke="#F6B93B" stroke-width="3.5" stroke-linecap="round"></path>
+                  <path d="M52 94 C42 86 41 75 47 70 C54 75 56 85 52 94 Z" fill="#2E6B3F"></path>
+                  <path d="M168 94 C178 86 179 75 173 70 C166 75 164 85 168 94 Z" fill="#2E6B3F"></path>
+                  <ellipse cx="84" cy="108" rx="14" ry="18" transform="rotate(-10 84 108)" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.2"></ellipse>
+                  <ellipse cx="136" cy="108" rx="14" ry="18" transform="rotate(10 136 108)" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.2"></ellipse>
+                  <ellipse cx="110" cy="102" rx="15" ry="20" fill="#FFFDF8" stroke="#2E6B3F" stroke-width="3.2"></ellipse>
+                  <path d="M58 116 H162 L152 146 C150 151 142 154 110 154 C78 154 70 151 68 146 Z" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <p class="font-display font-bold text-xl text-ink">
+                Dipanen pagi hari. Bobot hidup dan bobot potong berbeda; setiap pesanan kami cek dulu sesuai stok kandang.
+              </p>
+            </div>
+            
+          </aside>
+        </div>
+
+        <!-- WhatsApp Alternative under products grid -->
+        <div class="flex justify-start pt-1">
+          <a href="https://wa.me/6281234567890" class="inline-flex items-center justify-center gap-2.5 px-6 min-h-[48px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm hover:bg-cream transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+              <path d="M12 3C7 3 3 7 3 12C3 13.8 3.5 15.4 4.4 16.8L3.2 21L7.5 19.8C8.8 20.6 10.4 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+            </svg>
+            <span>Lebih suka chat? Pesan lewat WhatsApp 08xx-xxxx-xxxx</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Trust: Kenalan dengan peternaknya (warm cream card, merged Tentang Kami story) -->
+      <section id="tentang-kami" class="max-w-7xl mx-auto px-8 py-8">
+        <div class="rounded-card bg-cream border border-soft-border shadow-card p-10 grid grid-cols-12 gap-10 items-center">
+          <div class="col-span-5">
+            <div class="rounded-photo bg-surface border-2 border-dashed border-bamboo/35 aspect-[4/3] flex flex-col items-center justify-center text-center p-6 gap-3">
+              <span class="w-14 h-14 rounded-full bg-cream flex items-center justify-center text-bamboo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="6" width="18" height="14" rx="2.5" stroke="#2E6B3F" stroke-width="2"></rect>
+                  <circle cx="12" cy="13" r="3.5" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+                  <path d="M8.5 6L10 4H14L15.5 6" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <p class="text-base font-bold text-ink">Foto asli Bapak di kandang (ganti dengan foto asli)</p>
+            </div>
+          </div>
+
+          <div class="col-span-7 flex flex-col gap-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-bamboo">Tentang Kami · Cerita Kandang</span>
+            <h2 class="font-display font-bold text-section-desktop text-ink">Kenalan dengan peternaknya</h2>
+            <div>
+              <p class="font-display font-bold text-2xl text-ink">Pak [Nama]</p>
+              <p class="text-sm font-semibold text-bamboo">Peternak &amp; pemilik Kandang Pring</p>
+            </div>
+            <blockquote class="text-lg text-ink italic leading-relaxed border-l-2 border-bamboo pl-4 my-1">
+              “[Kutipan asli dari Bapak, 1 sampai 2 kalimat]”
+            </blockquote>
+            <p class="text-base text-muted leading-relaxed">
+              Kandang Pring tumbuh dari kandang ayam kampung KUB milik keluarga di Boyolali. Setiap pagi kami menyiapkan pakan, memeriksa air minum, dan menjaga kapasitas di bawah 100 ekor per minggu agar stok selalu sesuai panen nyata.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-soft-border">
+              <p class="text-sm font-semibold text-ink">Dikelola keluarga di Boyolali sejak [tahun]</p>
+              <a href="../pagi-di-kandang/KandangPringPagiDiKandang.html" class="group inline-flex items-center gap-1.5 text-sm font-bold text-bamboo hover:text-ink transition-colors">
+                <span>Baca cerita kandang</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Cara Pesan (Horizontal 3-step row + Ambil di kandang & Diantar motor spot illustrations) -->
+      <section id="cara-pesan" class="max-w-7xl mx-auto px-8 py-12 flex flex-col gap-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo block">Alur Pemesanan</span>
+          <h2 class="font-display font-bold text-section-desktop text-ink mt-1">Cara pesan</h2>
+        </div>
+
+        <ol class="grid grid-cols-3 gap-8">
+          <li class="flex items-center gap-4">
+            <span class="w-14 h-14 rounded-pill bg-bamboo text-surface font-display font-extrabold text-2xl flex items-center justify-center shrink-0">1</span>
+            <p class="font-bold text-xl text-ink">Pilih produk</p>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="w-14 h-14 rounded-pill bg-bamboo text-surface font-display font-extrabold text-2xl flex items-center justify-center shrink-0">2</span>
+            <p class="font-bold text-xl text-ink">Isi alamat &amp; cara bayar</p>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="w-14 h-14 rounded-pill bg-bamboo text-surface font-display font-extrabold text-2xl flex items-center justify-center shrink-0">3</span>
+            <p class="font-bold text-xl text-ink">Kami konfirmasi lewat WhatsApp</p>
+          </li>
+        </ol>
+
+        <div class="grid grid-cols-2 gap-6 pt-2">
+          <div class="rounded-card bg-surface shadow-card p-6 flex items-center gap-6">
+            <div class="w-36 h-28 rounded-photo bg-cream flex items-center justify-center p-2 shrink-0">
+              <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Ambil di kandang">
+                <ellipse cx="110" cy="154" rx="76" ry="8" fill="#EFE4CE"></ellipse>
+                <rect x="46" y="34" width="8" height="18" rx="2.5" fill="#2E6B3F"></rect>
+                <rect x="46" y="55" width="8" height="20" rx="2.5" fill="#2E6B3F"></rect>
+                <rect x="46" y="78" width="8" height="24" rx="2.5" fill="#2E6B3F"></rect>
+                <rect x="58" y="46" width="7" height="16" rx="2.5" fill="#2E6B3F"></rect>
+                <rect x="58" y="65" width="7" height="20" rx="2.5" fill="#2E6B3F"></rect>
+                <path d="M45 53 C36 50 32 43 35 39 C41 41 44 46 45 52 Z" fill="#2E6B3F"></path>
+                <path d="M66 53 C72 47 79 45 83 47 C80 52 73 54 66 54 Z" fill="#2E6B3F"></path>
+                <path d="M45 76 C37 74 34 68 37 64 C42 66 44 70 45 75 Z" fill="#2E6B3F"></path>
+                <path d="M56 84 L106 44 L156 84 V146 C156 150.5 152.5 154 148 154 H64 C59.5 154 56 150.5 56 146 Z" fill="#2E6B3F" stroke="#FBF6EC" stroke-width="5" stroke-linejoin="round" paint-order="stroke"></path>
+                <path d="M50 86 L106 41 L162 86" stroke="#142019" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="106" cy="68" r="6" fill="#C8F169"></circle>
+                <path d="M88 154 V108 C88 97 96 90 106 90 C116 90 124 97 124 108 V154 Z" fill="#142019"></path>
+                <path d="M120 132 C113 122 115 113 121 112 C123 118 124 125 124 130 Z" fill="#FBF6EC"></path>
+                <path d="M133 144 V153 M141 144 V153" stroke="#F6B93B" stroke-width="3.2" stroke-linecap="round"></path>
+                <path d="M120 134 C120 123 128 117 137 117 C146 117 152 124 152 134 C152 142 145 147 136 147 C127 147 120 142 120 134 Z" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.5"></path>
+                <circle cx="144" cy="113" r="11" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.5"></circle>
+                <path d="M138 102 C138 98 141.5 97 143 99.5 C144.5 96.5 148.5 97 148.5 100.5 C150.5 99 152.5 101 151.5 104 Z" fill="#F6B93B"></path>
+                <path d="M154 111 L162 113.5 L154 116.5 Z" fill="#F6B93B"></path>
+                <circle cx="147.5" cy="111.5" r="2.2" fill="#142019"></circle>
+              </svg>
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-pill bg-lime text-ink text-xs font-bold">Gratis</span>
+              <h3 class="font-display font-bold text-xl text-ink mt-2">Ambil di kandang</h3>
+              <p class="text-sm text-muted mt-1">Datang langsung ke kandang Boyolali sesuai jadwal panen yang disepakati.</p>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-surface shadow-card p-6 flex items-center gap-6">
+            <div class="w-36 h-28 rounded-photo bg-cream flex items-center justify-center p-2 shrink-0">
+              <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Diantar motor">
+                <ellipse cx="114" cy="154" rx="76" ry="8" fill="#EFE4CE"></ellipse>
+                <rect x="26" y="132" width="18" height="4" rx="2" fill="#C8F169"></rect>
+                <circle cx="68" cy="134" r="20" fill="#142019"></circle>
+                <circle cx="68" cy="134" r="10.5" fill="#FBF6EC"></circle>
+                <circle cx="68" cy="134" r="4" fill="#2E6B3F"></circle>
+                <circle cx="158" cy="134" r="20" fill="#142019"></circle>
+                <circle cx="158" cy="134" r="10.5" fill="#FBF6EC"></circle>
+                <circle cx="158" cy="134" r="4" fill="#2E6B3F"></circle>
+                <path d="M62 114 C64 102 74 96 90 96 H112 C118 96 122 104 122 114 L132 118 L142 84 C144 76 150 74 156 78 L162 116 L146 130 H96 Z" fill="#2E6B3F"></path>
+                <rect x="76" y="108" width="28" height="10" rx="5" fill="#FBF6EC"></rect>
+                <path d="M64 94 C64 88 70 86 78 86 H110 C115 86 118 90 116 95 H64 Z" fill="#142019"></path>
+                <path d="M142 74 L134 62 H125" fill="none" stroke="#142019" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="155" cy="76" r="7.5" fill="#F6B93B" stroke="#142019" stroke-width="3"></circle>
+                <ellipse cx="64" cy="57" rx="6.5" ry="8" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"></ellipse>
+                <ellipse cx="77" cy="56" rx="6.5" ry="8" fill="#F6B93B" stroke="#2E6B3F" stroke-width="2.5"></ellipse>
+                <ellipse cx="90" cy="57" rx="6.5" ry="8" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"></ellipse>
+                <rect x="52" y="58" width="50" height="32" rx="6" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2"></rect>
+                <path d="M62 58 V94 M92 58 V94" stroke="#142019" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="77" cy="74" r="5" fill="#C8F169" stroke="#2E6B3F" stroke-width="2"></circle>
+              </svg>
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-pill bg-lime text-ink text-xs font-bold">Kurir Pagi</span>
+              <h3 class="font-display font-bold text-xl text-ink mt-2">Diantar motor</h3>
+              <p class="text-sm text-muted mt-1">Kurir kandang mengantar langsung ke rumah atau warung area Boyolali &amp; Solo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Bento: Untuk Peternak (Dark Ink) + Untuk Usaha (White) -->
+      <section class="max-w-7xl mx-auto px-8 py-8 grid grid-cols-12 gap-6 items-stretch">
+        <article id="peternak" class="col-span-7 rounded-card bg-ink text-surface p-8 shadow-card relative overflow-hidden grid grid-cols-12 gap-6 items-center">
+          <!-- Brand Pattern at 6% opacity -->
+          <svg class="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" aria-hidden="true">
+            <defs>
+              <pattern id="pat-desktop-peternak" width="44" height="44" patternUnits="userSpaceOnUse">
+                <g transform="translate(8, 8) scale(0.44)">
+                  <rect x="16" y="7" width="5.5" height="8" rx="1.5" fill="#FBF6EC"></rect>
+                  <rect x="16" y="16.5" width="5.5" height="9" rx="1.5" fill="#FBF6EC"></rect>
+                  <rect x="23.5" y="11" width="5" height="7.5" rx="1.5" fill="#FBF6EC"></rect>
+                  <path d="M15.5 16 C10 14 7.5 10 9 7.5 C12.5 8.5 15 11.5 15.5 15 Z" fill="#FBF6EC"></path>
+                  <path d="M29 15.5 C32.5 12 36.5 10.5 39 11.5 C37 14.5 33 16 29 16 Z" fill="#FBF6EC"></path>
+                  <path d="M13 33 L34 16 L55 33 V52 C55 54.5 53 56.5 50.5 56.5 H17.5 C15 56.5 13 54.5 13 52 Z" fill="#FBF6EC"></path>
+                  <path d="M27.5 56.5 V38.5 C27.5 32 31.5 28.5 37 29 C41 29.5 43.5 32.5 43 36.5 C42.5 40 39 41.5 35.5 41.5 V56.5 Z" fill="#142019"></path>
+                </g>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#pat-desktop-peternak)"></rect>
+          </svg>
+
+          <div class="relative z-10 col-span-7 flex flex-col items-start gap-4">
+            <span class="px-3.5 py-1 rounded-pill bg-lime text-ink text-xs font-bold">Untuk Peternak</span>
+            <h2 class="font-display font-bold text-2xl text-surface">DOC &amp; indukan siap ternak</h2>
+            <p class="text-base text-surface/80 leading-relaxed">
+              DOC sudah divaksin dan indukan usia produktif langsung dari kandang kami.
+            </p>
+            <ul class="flex flex-col gap-2 text-sm font-medium text-surface">
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime"></span><span>Anak ayam sehat &amp; aktif</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime"></span><span>Sudah divaksin</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime"></span><span>Dikemas kotak berventilasi</span></li>
+            </ul>
+            <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-pill bg-surface text-bamboo font-bold text-base mt-1">
+              Lihat DOC &amp; Indukan
+            </a>
+          </div>
+          <div class="relative z-10 col-span-5 rounded-photo overflow-hidden aspect-[3/4]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHbBusJRFZBI0k_EJeNz5ac1KSqnQGexMlojzqhebAfj6BndJ-2eVyLd17bLFqOAtFxFo0-nnsYm4fJCtxNjUKiKYrvGHw6ZoSyGebmhdOL0-Dq6vq6W0OuFogwZx0ug6gTTooJDOktrt-Z1Fp5Y5_7-MYucJGhyO_EEsxdM1pwnFstWEsOn_ZjfzrPQV3u7hRHKXDtbFMZQ1iBJF9bs37SzURDUkzliWg3YJKlnRnH2-5gr7fovR2T2VfIDR3kcFANw" alt="DOC KUB sudah divaksin" class="w-full h-full object-cover">
+          </div>
+        </article>
+
+        <article id="usaha" class="col-span-5 rounded-card bg-surface p-8 shadow-card flex flex-col justify-between gap-5">
+          <div class="flex flex-col items-start gap-4">
+            <div class="w-full flex items-start justify-between gap-3">
+              <span class="px-3.5 py-1 rounded-pill bg-cream text-bamboo border border-bamboo/25 text-xs font-bold">Usaha &amp; Penjual Jamu</span>
+              <div class="w-24 h-20 rounded-photo bg-cream flex items-center justify-center p-1.5 shrink-0">
+                <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Pasokan warung dan resto">
+                  <ellipse cx="110" cy="154" rx="76" ry="8" fill="#EFE4CE"></ellipse>
+                  <rect x="104" y="64" width="76" height="44" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3"></rect>
+                  <rect x="98" y="108" width="88" height="42" rx="8" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2"></rect>
+                  <rect x="94" y="103" width="96" height="8" rx="4" fill="#E6CFA8" stroke="#2E6B3F" stroke-width="2.8"></rect>
+                  <path d="M123 84 H161 V96 C161 100.5 157.5 103 153 103 H131 C126.5 103 123 100.5 123 96 Z" fill="#2E6B3F" stroke="#142019" stroke-width="2.6"></path>
+                  <path d="M121 84 C121 79 130 77 142 77 C154 77 163 79 163 84 Z" fill="#FBF6EC" stroke="#142019" stroke-width="2.6"></path>
+                  <circle cx="142" cy="75" r="3" fill="#F6B93B" stroke="#142019" stroke-width="2"></circle>
+                  <path d="M92 65 L102 44 H182 L192 65 Z" fill="#2E6B3F" stroke="#142019" stroke-width="3" stroke-linejoin="round"></path>
+                  <rect x="115" y="46" width="12" height="17" rx="2" fill="#C8F169"></rect>
+                  <rect x="142" y="46" width="12" height="17" rx="2" fill="#F6B93B"></rect>
+                  <rect x="169" y="46" width="10" height="17" rx="2" fill="#C8F169"></rect>
+                  <ellipse cx="52" cy="96" rx="6" ry="8" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"></ellipse>
+                  <ellipse cx="64" cy="95" rx="6" ry="8" fill="#F6B93B" stroke="#2E6B3F" stroke-width="2.5"></ellipse>
+                  <ellipse cx="76" cy="96" rx="6" ry="8" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="2.5"></ellipse>
+                  <rect x="38" y="100" width="52" height="23" rx="6" fill="#E6CFA8" stroke="#2E6B3F" stroke-width="3.2"></rect>
+                  <rect x="38" y="125" width="52" height="25" rx="6" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2"></rect>
+                </svg>
+              </div>
+            </div>
+            <h2 class="font-display font-bold text-3xl text-ink">Langganan mingguan</h2>
+            <p class="text-base text-muted leading-relaxed">
+              Pasokan telur kampung dan ayam potong rutin tiap minggu untuk penjual jamu, warung makan, dan katering.
+            </p>
+          </div>
+          <a href="https://wa.me/6281234567890" class="inline-flex items-center justify-center self-start min-h-[48px] px-6 rounded-pill bg-bamboo text-surface font-bold text-base">
+            Ajukan kebutuhan rutin
+          </a>
+        </article>
+      </section>
+
+      <!-- 7. Location -->
+      <section id="lokasi" class="max-w-7xl mx-auto px-8 py-8">
+        <div class="rounded-card bg-surface shadow-card p-8 flex items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bamboo block">Lokasi Kandang</span>
+            <h2 class="font-display font-bold text-2xl text-ink mt-1">Boyolali, Jawa Tengah</h2>
+            <p class="text-base text-muted mt-1">Kunjungan &amp; pengambilan dengan janji dulu</p>
+          </div>
+          <a href="https://maps.google.com/?q=Boyolali,Jawa+Tengah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-base shrink-0 hover:bg-cream transition-colors">
+            Buka di Google Maps
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. Final Bamboo Green Banner -->
+      <section class="max-w-7xl mx-auto px-8 py-6">
+        <div class="relative overflow-hidden rounded-card bg-bamboo text-surface p-12 flex items-center justify-between gap-8 shadow-card">
+          <!-- Brand Pattern at 6% opacity -->
+          <svg class="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" aria-hidden="true">
+            <defs>
+              <pattern id="pat-desktop-banner" width="44" height="44" patternUnits="userSpaceOnUse">
+                <g transform="translate(8, 8) scale(0.44)">
+                  <rect x="16" y="7" width="5.5" height="8" rx="1.5" fill="#FBF6EC"></rect>
+                  <rect x="16" y="16.5" width="5.5" height="9" rx="1.5" fill="#FBF6EC"></rect>
+                  <rect x="23.5" y="11" width="5" height="7.5" rx="1.5" fill="#FBF6EC"></rect>
+                  <path d="M15.5 16 C10 14 7.5 10 9 7.5 C12.5 8.5 15 11.5 15.5 15 Z" fill="#FBF6EC"></path>
+                  <path d="M29 15.5 C32.5 12 36.5 10.5 39 11.5 C37 14.5 33 16 29 16 Z" fill="#FBF6EC"></path>
+                  <path d="M13 33 L34 16 L55 33 V52 C55 54.5 53 56.5 50.5 56.5 H17.5 C15 56.5 13 54.5 13 52 Z" fill="#FBF6EC"></path>
+                  <path d="M27.5 56.5 V38.5 C27.5 32 31.5 28.5 37 29 C41 29.5 43.5 32.5 43 36.5 C42.5 40 39 41.5 35.5 41.5 V56.5 Z" fill="#2E6B3F"></path>
+                </g>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#pat-desktop-banner)"></rect>
+          </svg>
+
+          <h2 class="relative z-10 font-display font-bold text-section-desktop text-surface">Siap pesan untuk minggu ini?</h2>
+          <div class="relative z-10 flex items-center gap-3 shrink-0">
+            <a href="#produk" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-pill bg-surface text-bamboo font-bold text-base">
+              Belanja Sekarang
+            </a>
+            <a href="https://wa.me/6281234567890" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-pill border-[1.5px] border-surface/75 text-surface font-bold text-base">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7 3 3 7 3 12C3 13.8 3.5 15.4 4.4 16.8L3.2 21L7.5 19.8C8.8 20.6 10.4 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3Z" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+              <span>Chat WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. Footer (cream) -->
+    <footer class="max-w-7xl mx-auto w-full px-8 py-10 flex items-center justify-between gap-6 border-t border-soft-border">
+      <div class="flex items-center gap-3">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" class="shrink-0" aria-hidden="true">
+          <rect x="16" y="7" width="5.5" height="8" rx="1.5" fill="#2E6B3F"></rect>
+          <rect x="16" y="16.5" width="5.5" height="9" rx="1.5" fill="#2E6B3F"></rect>
+          <rect x="16" y="27" width="5.5" height="10" rx="1.5" fill="#2E6B3F"></rect>
+          <rect x="23.5" y="11" width="5" height="7.5" rx="1.5" fill="#2E6B3F"></rect>
+          <rect x="23.5" y="20" width="5" height="9" rx="1.5" fill="#2E6B3F"></rect>
+          <path d="M15.5 16 C10 14 7.5 10 9 7.5 C12.5 8.5 15 11.5 15.5 15 Z" fill="#2E6B3F"></path>
+          <path d="M29 15.5 C32.5 12 36.5 10.5 39 11.5 C37 14.5 33 16 29 16 Z" fill="#2E6B3F"></path>
+          <path d="M15.5 26.5 C10.5 25 8.5 21.5 10 19.5 C13 20.5 15 23 15.5 26 Z" fill="#2E6B3F"></path>
+          <path d="M13 33 L34 16 L55 33 V52 C55 54.5 53 56.5 50.5 56.5 H17.5 C15 56.5 13 54.5 13 52 Z" fill="#2E6B3F" stroke="#FBF6EC" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"></path>
+          <path d="M27.5 56.5 V38.5 C27.5 32 31.5 28.5 37 29 C41 29.5 43.5 32.5 43 36.5 C42.5 40 39 41.5 35.5 41.5 V56.5 Z" fill="#FBF6EC"></path>
+          <path d="M30 28.5 C30 25.5 33 24.8 34.5 26.8 C36 24.3 39.5 25 39.3 28 C41 26.8 43 28 42 30.5 Z" fill="#F6B93B"></path>
+          <path d="M43 32.5 L49 34.5 L43 37 Z" fill="#F6B93B"></path>
+          <circle cx="37.5" cy="33.5" r="2" fill="#2E6B3F"></circle>
+        </svg>
+        <div>
+          <p class="font-bold text-xl leading-none text-ink" style="font-family: &#39;Outfit&#39;, sans-serif;">Kandang Pring</p>
+          <p class="text-sm text-muted mt-1">Peternakan kecil Ayam Kampung KUB di Boyolali, Jawa Tengah.</p>
+        </div>
+      </div>
+      <p class="text-base font-bold text-ink tabular-nums">WhatsApp: 0812-3456-7890</p>
+      <p class="text-sm text-muted">© 2026 Kandang Pring Farm</p>
+    </footer>
+  </div>
+
+  <!-- Empty Cart Drawer ("Keranjang kosong") -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+    <div id="cart-overlay" class="absolute inset-0 bg-ink/60"></div>
+    <aside class="relative ml-auto w-[400px] max-w-full h-full bg-surface p-7 flex flex-col justify-between shadow-card">
+      <div class="flex items-center justify-between border-b border-soft-border pb-4">
+        <h2 class="font-display font-bold text-xl text-ink">Keranjang</h2>
+        <button id="cart-close-btn" type="button" aria-label="Tutup keranjang" class="w-10 h-10 rounded-pill bg-cream flex items-center justify-center text-ink font-bold">✕</button>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-5 my-auto py-8">
+        <div class="w-56 h-44 rounded-2xl bg-cream flex items-center justify-center p-4">
+          <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Keranjang kosong">
+            <ellipse cx="110" cy="154" rx="76" ry="8" fill="#EFE4CE"></ellipse>
+            <path d="M55 117 C45 106 43 94 49 91 C52 96 54 101 56 105 C55 96 57 89 62 88 C64 95 64 105 63 114 Z" fill="#2E6B3F"></path>
+            <path d="M69 144 V152 M79 144 V152" stroke="#F6B93B" stroke-width="3.2" stroke-linecap="round"></path>
+            <path d="M53 125 C52 108 62 98 76 99 C88 100 96 111 96 125 C96 138 87 146 74 146 C61 146 54 138 53 125 Z" fill="#2E6B3F"></path>
+            <circle cx="84" cy="93" r="12.5" fill="#2E6B3F"></circle>
+            <path d="M60 123 C64 116 76 116 81 124 C77 132 65 132 60 123 Z" fill="#FBF6EC"></path>
+            <path d="M75 82 C74 75 79 73 81 78 C83 72 88 72 89 78 C91 74 96 76 94 83 Z" fill="#E25D44"></path>
+            <path d="M95.5 91 L103 93.5 L95.5 96.5 Z" fill="#F6B93B"></path>
+            <circle cx="88.5" cy="91.5" r="2.2" fill="#FBF6EC"></circle>
+            <ellipse cx="146" cy="106" rx="30" ry="9" fill="#B28F5E" stroke="#2E6B3F" stroke-width="3.2"></ellipse>
+            <path d="M116 106 L124 146 C125 150 134 153 146 153 C158 153 167 150 168 146 L176 106 C176 111 162.5 115 146 115 C129.5 115 116 111 116 106 Z" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2" stroke-linejoin="round"></path>
+            <path d="M122 122 Q146 129 170 122" fill="none" stroke="#2E6B3F" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M124 135 Q146 142 168 135" fill="none" stroke="#2E6B3F" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M132 115 L135 151 M146 116 V152 M160 115 L157 151" stroke="#2E6B3F" stroke-width="2.2" stroke-linecap="round" opacity="0.65"></path>
+            <path d="M154 84 C157 76 164 72 169 74 C167 80 161 84 154 84 Z" fill="#2E6B3F" opacity="0.85"></path>
+            <circle cx="142" cy="80" r="3.5" fill="#C8F169"></circle>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-xl text-ink">Keranjangmu masih kosong</p>
+          <p class="text-sm text-muted mt-1">Pilih ayam atau telur segar dari kandang untuk mulai memesan.</p>
+        </div>
+        <a href="#produk" id="cart-shop-btn" class="inline-flex items-center justify-center w-full min-h-[48px] px-6 rounded-pill bg-bamboo text-surface font-bold text-base">
+          Lihat Produk
+        </a>
+      </div>
+
+      <p class="text-sm text-center text-muted border-t border-soft-border pt-4">Stok diperbarui setiap pagi jam 07.00</p>
+    </aside>
+  </div>
+
+  <!-- 3-second Added to Cart Toast -->
+  <div id="cart-toast" class="hidden fixed bottom-24 right-6 z-50">
+    <div class="rounded-pill bg-ink text-surface px-5 py-3 shadow-card flex items-center gap-3">
+      <span id="cart-toast-text" class="text-sm font-semibold">Telur Kampung ditambahkan</span>
+      <a href="../anyaman-pagi-order-form/AnyamanPagiOrderForm.html" class="text-sm font-bold text-lime shrink-0">Lihat keranjang →</a>
+    </div>
+  </div>
+
+  <!-- Floating Cart Area + WhatsApp Alternative -->
+  <div class="fixed bottom-5 right-6 z-40 flex items-center gap-3">
+    <a href="https://wa.me/6281234567890" class="inline-flex items-center gap-2 px-5 min-h-[52px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm shadow-chip hover:bg-cream transition-colors whitespace-nowrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true">
+        <path d="M12 3C7 3 3 7 3 12C3 13.8 3.5 15.4 4.4 16.8L3.2 21L7.5 19.8C8.8 20.6 10.4 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+      </svg>
+      <span>Lebih suka chat? Pesan lewat WhatsApp 08xx-xxxx-xxxx</span>
+    </a>
+    <a id="floating-cart-pill" href="../anyaman-pagi-order-form/AnyamanPagiOrderForm.html" class="inline-flex items-center gap-3 px-5 min-h-[52px] rounded-pill bg-bamboo text-surface shadow-chip whitespace-nowrap transition-transform">
+      <span id="floating-cart-badge" class="w-6 h-6 rounded-pill bg-lime text-ink text-xs font-bold flex items-center justify-center tabular-nums">2</span>
+      <span id="floating-cart-label" class="text-base font-bold tabular-nums">2 produk · Rp93.000 · Lanjut</span>
+    </a>
+  </div>
+
+  <script>
+    const megaBtn = document.getElementById('mega-btn');
+    const megaPanel = document.getElementById('mega-panel');
+    megaBtn.addEventListener('click', () => megaPanel.classList.toggle('hidden'));
+    const utility = document.getElementById('utility-strip');
+    const nav = document.getElementById('main-navbar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 24;
+      utility.classList.toggle('hidden', scrolled);
+      nav.classList.toggle('shadow-card', scrolled);
+    });
+    const cartDrawer = document.getElementById('cart-drawer');
+    document.getElementById('cart-open-btn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+    document.getElementById('cart-close-btn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+    document.getElementById('cart-overlay').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+    document.getElementById('cart-shop-btn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+
+    let baseCount = 2;
+    let baseTotal = 93000;
+    let toastTimer = null;
+    const toast = document.getElementById('cart-toast');
+    const toastText = document.getElementById('cart-toast-text');
+    const cartPill = document.getElementById('floating-cart-pill');
+    const cartBadge = document.getElementById('floating-cart-badge');
+    const cartLabel = document.getElementById('floating-cart-label');
+
+    const updateCartUI = (deltaCount, deltaPrice, addedName) => {
+      baseCount = Math.max(0, baseCount + deltaCount);
+      baseTotal = Math.max(0, baseTotal + deltaPrice);
+      cartBadge.textContent = baseCount;
+      cartLabel.textContent = baseCount + ' produk · Rp' + baseTotal.toLocaleString('id-ID') + ' · Lanjut';
+      cartPill.classList.remove('animate-bounce');
+      void cartPill.offsetWidth;
+      cartPill.classList.add('animate-bounce');
+      setTimeout(() => cartPill.classList.remove('animate-bounce'), 700);
+      if (addedName) {
+        toastText.textContent = addedName + ' ditambahkan · ';
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+    };
+
+    document.querySelectorAll('.cart-action').forEach((wrap) => {
+      const addBtn = wrap.querySelector('.add-btn');
+      const stepper = wrap.querySelector('.stepper');
+      const minusBtn = wrap.querySelector('.step-minus');
+      const plusBtn = wrap.querySelector('.step-plus');
+      const qtyEl = wrap.querySelector('.step-qty');
+      const name = wrap.dataset.name;
+      const price = Number(wrap.dataset.price || 0);
+      let count = 0;
+
+      addBtn.addEventListener('click', () => {
+        count = 1;
+        qtyEl.textContent = count;
+        addBtn.classList.add('hidden');
+        stepper.classList.remove('hidden');
+        updateCartUI(1, price, name);
+      });
+
+      plusBtn.addEventListener('click', () => {
+        count++;
+        qtyEl.textContent = count;
+        updateCartUI(1, price, name);
+      });
+
+      minusBtn.addEventListener('click', () => {
+        if (count <= 1) {
+          count = 0;
+          stepper.classList.add('hidden');
+          addBtn.classList.remove('hidden');
+          updateCartUI(-1, -price, null);
+        } else {
+          count--;
+          qtyEl.textContent = count;
+          updateCartUI(-1, -price, null);
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

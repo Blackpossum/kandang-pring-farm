@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandang Pring Farm — Status Color &amp; Badge Standard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bamboo: '#2E6B3F',
+            'bamboo-soft': '#EAF3EC',
+            yolk: '#F6B93B',
+            'yolk-soft': '#FEF5DE',
+            cream: '#FBF6EC',
+            ink: '#142019',
+            muted: '#5E6B62',
+            lime: '#C8F169',
+            terracotta: '#E2774E',
+            'terracotta-text': '#A34724',
+            'terracotta-soft': '#FCEEE8',
+            'soft-border': '#E6DFD0',
+            'status-empty': '#E9E6DE'
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: #FBF6EC;
+      color: #142019;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased p-8">
+  <div class="max-w-[1216px] mx-auto flex flex-col gap-7">
+
+    <!-- Board Header -->
+    <header class="flex items-end justify-between gap-6 border-b border-ink/10 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime text-ink text-xs font-bold tracking-wide mb-3">
+          <span class="w-2 h-2 rounded-full bg-bamboo"></span>
+          <span>UI STANDARD · KANDANG PRING FARM</span>
+        </div>
+        <h1 class="font-display font-extrabold text-4xl tracking-tight text-ink">Status Color &amp; Badge Standard</h1>
+        <p class="text-sm text-ink/70 mt-1">Standar 7 peran semantik (<strong>primary</strong>, <strong>success</strong>, <strong>warning</strong>, <strong>danger</strong>, <strong>fatal</strong>, <strong>pending</strong>, <strong>info</strong>) untuk status pesanan &amp; stok.</p>
+      </div>
+
+      <!-- 7 Semantic Palette Strip -->
+      <div class="flex items-center gap-1.5 bg-white px-3.5 py-2.5 rounded-2xl border border-ink/10 shrink-0">
+        <span class="w-4 h-4 rounded-full bg-bamboo-soft border border-bamboo/50" title="primary"></span>
+        <span class="w-4 h-4 rounded-full bg-lime border border-bamboo/30" title="success"></span>
+        <span class="w-4 h-4 rounded-full bg-yolk-soft border border-yolk" title="pending"></span>
+        <span class="w-4 h-4 rounded-full bg-yolk/40 border border-[#D98200]" title="warning"></span>
+        <span class="w-4 h-4 rounded-full bg-terracotta-soft border border-terracotta" title="danger"></span>
+        <span class="w-4 h-4 rounded-full bg-[#991B1B]" title="fatal"></span>
+        <span class="w-4 h-4 rounded-full bg-[#EAF2F8] border border-[#2B7A9E]/50" title="info"></span>
+        <span class="text-xs font-semibold text-ink/70 ml-1.5">7 Semantic Roles</span>
+      </div>
+    </header>
+
+    <!-- Section 1: 7 Semantic Status Roles -->
+    <section class="bg-white rounded-[28px] p-7 border border-ink/10 flex flex-col gap-5">
+      <div class="flex items-end justify-between border-b border-ink/10 pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-bamboo">01 · Semantic Status Matrix</span>
+          <h2 class="font-display font-bold text-2xl text-ink mt-0.5">7 Standar Status &amp; Warna</h2>
+        </div>
+        <span class="text-xs font-semibold text-ink/55">Berlaku di Admin Desktop, Admin Mobile, &amp; Status Pelanggan</span>
+      </div>
+
+      <!-- Top Row: 4 Roles -->
+      <div class="grid grid-cols-4 gap-4">
+        <!-- 1. primary -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-bamboo">primary</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#EAF3EC</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bamboo-soft text-bamboo border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>
+                Aktif
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bamboo-soft text-bamboo border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>
+                Diproses
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Status Utama / Berjalan</p>
+            <p class="mt-0.5">Fill <code class="text-[11px]">#EAF3EC</code>, teks &amp; dot <code class="text-[11px]">#2E6B3F</code>.</p>
+          </div>
+        </article>
+
+        <!-- 2. success -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ink">success</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#C8F169</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>
+                Tersedia
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>
+                Dibayar
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Selesai / Lunas / Siap</p>
+            <p class="mt-0.5">Fill <code class="text-[11px]">#C8F169</code>, teks <code class="text-[11px]">#142019</code>, dot <code class="text-[11px]">#2E6B3F</code>.</p>
+          </div>
+        </article>
+
+        <!-- 3. pending -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ink">pending</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#FEF5DE</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>
+                Baru
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>
+                Pre-order
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Menunggu / Antrean</p>
+            <p class="mt-0.5">Fill <code class="text-[11px]">#FEF5DE</code>, border &amp; dot <code class="text-[11px]">#F6B93B</code>.</p>
+          </div>
+        </article>
+
+        <!-- 4. warning -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#8A5A00]">warning</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#FDE6B0</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FDE6B0] text-[#784B00] border border-[#D98200]/45 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D98200] shrink-0"></span>
+                Cek Bayar
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FDE6B0] text-[#784B00] border border-[#D98200]/45 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D98200] shrink-0"></span>
+                Perlu Cek
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Butuh Verifikasi</p>
+            <p class="mt-0.5">Fill <code class="text-[11px]">#FDE6B0</code>, teks <code class="text-[11px]">#784B00</code>, dot <code class="text-[11px]">#D98200</code>.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Row: 3 Roles -->
+      <div class="grid grid-cols-3 gap-4">
+        <!-- 5. danger -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-terracotta-text">danger</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#FCEEE8</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
+                Terbatas
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
+                Terlambat
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Risiko / Stok Menipis</p>
+            <p class="mt-0.5">Fill <code class="text-[11px]">#FCEEE8</code>, teks <code class="text-[11px]">#A34724</code>, dot <code class="text-[11px]">#E2774E</code>.</p>
+          </div>
+        </article>
+
+        <!-- 6. fatal -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#991B1B]">fatal</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#991B1B</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#991B1B] text-white border border-[#7F1D1D] text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FCA5A5] shrink-0"></span>
+                Dibatalkan
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#991B1B] text-white border border-[#7F1D1D] text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FCA5A5] shrink-0"></span>
+                Habis
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Batal / Gagal / Kosong</p>
+            <p class="mt-0.5">Fill solid <code class="text-[11px]">#991B1B</code>, teks <code class="text-[11px]">#FFFFFF</code>, dot <code class="text-[11px]">#FCA5A5</code>.</p>
+          </div>
+        </article>
+
+        <!-- 7. info -->
+        <article class="rounded-2xl bg-cream/60 border border-soft-border p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1E4E68]">info</span>
+              <span class="text-[11px] font-bold text-muted tabular-nums">#EAF2F8</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF2F8] text-[#1E4E68] border border-[#2B7A9E]/30 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2B7A9E] shrink-0"></span>
+                Diantar motor
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF2F8] text-[#1E4E68] border border-[#2B7A9E]/30 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2B7A9E] shrink-0"></span>
+                Ambil kandang
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-soft-border text-xs text-ink/75 leading-relaxed">
+            <p class="font-bold text-ink">Informasi / Logistik</p>
+            <p class="mt-0.5">Fill <code class="text-[11px]">#EAF2F8</code>, teks <code class="text-[11px]">#1E4E68</code>, dot <code class="text-[11px]">#2B7A9E</code>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Anatomy & Usage Rules + In-Context Previews -->
+    <section class="grid grid-cols-12 gap-6">
+      <!-- Anatomy & Rules -->
+      <div class="col-span-5 bg-white rounded-[28px] p-7 border border-ink/10 flex flex-col justify-between gap-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-bamboo">02 · Anatomy &amp; Specs</span>
+          <h2 class="font-display font-bold text-xl text-ink mt-0.5">Struktur Pill Standar</h2>
+        </div>
+
+        <div class="rounded-2xl bg-cream p-6 flex flex-col items-center justify-center gap-4 border border-soft-border">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FDE6B0] text-[#784B00] border border-[#D98200]/45 text-sm font-bold leading-none whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-[#D98200] shrink-0"></span>
+            Cek Bayar
+          </span>
+          <div class="grid grid-cols-3 gap-2 w-full text-center text-[11px] text-muted pt-2 border-t border-soft-border">
+            <div><strong class="block text-ink">6px Dot</strong>Indikator status</div>
+            <div><strong class="block text-ink">10px × 4px</strong>Padding pill</div>
+            <div><strong class="block text-ink">12px Bold</strong>Plus Jakarta Sans</div>
+          </div>
+        </div>
+
+        <ul class="flex flex-col gap-2 text-xs text-ink/80 leading-relaxed">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-bamboo mt-1.5 shrink-0"></span>
+            <span><strong>Pisahkan dari tombol aksi:</strong> Status memakai fill lembut, kecuali <strong>fatal</strong> (<code class="text-[11px]">#991B1B</code>) untuk kondisi kritis seperti pembatalan atau stok habis total.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-bamboo mt-1.5 shrink-0"></span>
+            <span><strong>Satu baris:</strong> Selalu gunakan <code class="text-[11px]">whitespace-nowrap</code> dan <code class="text-[11px]">leading-none</code> agar badge tidak terpotong di layar 390px.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- In-Context Application -->
+      <div class="col-span-7 bg-white rounded-[28px] p-7 border border-ink/10 flex flex-col gap-5">
+        <div class="flex items-end justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-bamboo">03 · In-Context Application</span>
+            <h2 class="font-display font-bold text-xl text-ink mt-0.5">Contoh Penerapan di Layar</h2>
+          </div>
+          <span class="text-xs font-semibold text-muted">Header Pesanan &amp; Baris Stok</span>
+        </div>
+
+        <!-- Order Header Preview -->
+        <div class="rounded-2xl bg-cream/70 border border-soft-border p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-bamboo-soft text-bamboo border border-bamboo/25 text-xs font-extrabold tabular-nums">KP-0142</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FDE6B0] text-[#784B00] border border-[#D98200]/45 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D98200] shrink-0"></span>
+                Cek Bayar
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF2F8] text-[#1E4E68] border border-[#2B7A9E]/30 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2B7A9E] shrink-0"></span>
+                Diantar motor
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-ink/75 border border-soft-border text-xs font-semibold tabular-nums">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-bamboo shrink-0">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Masuk 12 menit lalu
+            </span>
+          </div>
+          <p class="font-display font-bold text-lg text-ink">Ibu Siti Aminah · <span class="font-sans text-sm font-medium text-muted">DOC KUB (10), Telur Kampung (10)</span></p>
+        </div>
+
+        <!-- Stock Rows Preview -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-cream/70 border border-soft-border p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-ink truncate">Ayam Potong</p>
+              <p class="text-[11px] text-muted tabular-nums">Stok: 18</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+          </div>
+
+          <div class="rounded-2xl bg-cream/70 border border-soft-border p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-ink truncate">Telur Tetas</p>
+              <p class="text-[11px] text-terracotta-text tabular-nums">Stok: 12</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Terbatas</span>
+          </div>
+
+          <div class="rounded-2xl bg-cream/70 border border-soft-border p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-ink truncate">Batch DOC #04</p>
+              <p class="text-[11px] text-[#991B1B] font-semibold tabular-nums">Stok: 0</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#991B1B] text-white border border-[#7F1D1D] text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#FCA5A5] shrink-0"></span>Habis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Pesanan KP-0142 — Kandang Pring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[884px] flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-40 bg-surface border-b border-soft-border h-16">
+      <div class="max-w-md mx-auto px-4 h-full flex items-center justify-between">
+        <a href="../anyaman-pagi-home-mobile/AnyamanPagiHomeMobile.html" aria-label="Beranda" class="w-12 h-12 -ml-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6L9 12L15 18" stroke="#142019" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <span class="font-display font-bold text-lg text-ink">Status Pesanan</span>
+        <span class="px-3 py-1 rounded-pill bg-lime text-ink text-xs font-bold tabular-nums">KP-0142</span>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto w-full px-4 py-5 flex flex-col gap-5">
+      <section class="rounded-card bg-surface shadow-card p-5 flex items-center justify-between">
+        <div>
+          <p class="text-sm text-muted">Jadwal antar (motor)</p>
+          <p class="font-display font-bold text-xl text-ink tabular-nums">Senin, 7 Des 2026</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>
+          Dibayar
+        </span>
+      </section>
+
+      <!-- Vertical Timeline: lime for done, bamboo for current -->
+      <section class="rounded-card bg-surface shadow-card p-5 flex flex-col gap-4">
+        <h1 class="font-display font-bold text-xl text-ink">Perkembangan pesanan</h1>
+        <ol class="flex flex-col gap-4">
+          <li class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-pill bg-lime text-ink font-bold text-sm flex items-center justify-center shrink-0">✓</span>
+            <div>
+              <p class="font-bold text-base text-ink">Menunggu konfirmasi</p>
+              <p class="text-sm text-muted tabular-nums">6 Des · 08:15</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-pill bg-lime text-ink font-bold text-sm flex items-center justify-center shrink-0">✓</span>
+            <div>
+              <p class="font-bold text-base text-ink">Dikonfirmasi</p>
+              <p class="text-sm text-muted tabular-nums">6 Des · 08:27</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3.5 p-3 -mx-3 rounded-card bg-bamboo-soft">
+            <span class="w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-bold text-base text-bamboo">Dibayar</p>
+              <p class="text-sm text-ink/80">Pembayaran diterima, pesanan disiapkan</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-pill bg-status-empty text-ink font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <p class="font-semibold text-base text-muted">Siap diambil / Sedang diantar</p>
+          </li>
+          <li class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-pill bg-status-empty text-ink font-bold text-sm flex items-center justify-center shrink-0">5</span>
+            <p class="font-semibold text-base text-muted">Selesai</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Items List -->
+      <section class="rounded-card bg-surface shadow-card p-5 flex flex-col gap-2">
+        <h2 class="font-display font-bold text-lg text-ink">Barang dipesan</h2>
+        <div class="flex justify-between text-base">
+          <span>DOC KUB × 10</span>
+          <span class="font-bold tabular-nums">Rp90.000</span>
+        </div>
+        <div class="flex justify-between text-base">
+          <span>Telur Kampung × 10</span>
+          <span class="font-bold tabular-nums">Rp28.000</span>
+        </div>
+      </section>
+
+      <!-- Dibatalkan Variant in Terracotta Card with Stok hari ini habis illustration -->
+      <section class="rounded-card bg-terracotta-soft border-2 border-terracotta p-5 flex items-center gap-4">
+        <div class="w-20 h-20 rounded-photo bg-cream flex items-center justify-center p-1.5 shrink-0">
+          <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Stok hari ini habis">
+            <ellipse cx="110" cy="154" rx="74" ry="8" fill="#EFE4CE"></ellipse>
+            <rect x="156" y="44" width="7" height="20" rx="2.5" fill="#2E6B3F"></rect>
+            <rect x="156" y="67" width="7" height="24" rx="2.5" fill="#2E6B3F"></rect>
+            <path d="M164 56 C173 53 177 46 174 42 C168 44 165 49 164 55 Z" fill="#2E6B3F"></path>
+            <path d="M62 84 L110 46 L158 84 V146 C158 150.5 154.5 154 150 154 H70 C65.5 154 62 150.5 62 146 Z" fill="#2E6B3F" stroke="#FBF6EC" stroke-width="5" stroke-linejoin="round" paint-order="stroke"></path>
+            <path d="M56 86 L110 43 L164 86" stroke="#142019" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M90 154 V104 C90 94 99 87 110 87 C121 87 130 94 130 104 V154 Z" fill="#D5B88E" stroke="#142019" stroke-width="3"></path>
+            <rect x="86" y="104" width="48" height="22" rx="6" fill="#FBF6EC" stroke="#142019" stroke-width="2.6"></rect>
+            <text x="110" y="118.5" text-anchor="middle" fill="#142019" font-size="9.5" font-weight="800" font-family="Outfit, sans-serif">HABIS</text>
+            <circle cx="136" cy="54" r="9.5" fill="#F6B93B" stroke="#142019" stroke-width="2.6"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-bold text-base text-ink">Stok hari ini habis</h2>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-[#991B1B] text-white border border-[#7F1D1D] text-xs font-bold leading-none whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#FCA5A5] shrink-0"></span>Dibatalkan</span>
+          </div>
+          <p class="text-sm font-medium text-ink leading-relaxed">
+            Stok DOC batch minggu ini sudah habis terpesan.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tanya kandang WhatsApp Help Card -->
+      <section class="rounded-card bg-surface shadow-card p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-16 h-14 rounded-photo bg-cream flex items-center justify-center p-1 shrink-0">
+            <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="Tanya kandang">
+              <ellipse cx="110" cy="154" rx="70" ry="8" fill="#EFE4CE"></ellipse>
+              <path d="M52 56 C52 46 60 38 70 38 H148 C158 38 166 46 166 56 V108 C166 118 158 126 148 126 H92 L70 144 V126 H70 C60 126 52 118 52 108 Z" fill="#2E6B3F" stroke="#142019" stroke-width="3.2" stroke-linejoin="round"></path>
+              <circle cx="88" cy="82" r="7" fill="#FBF6EC"></circle>
+              <circle cx="109" cy="82" r="7" fill="#C8F169"></circle>
+              <circle cx="130" cy="82" r="7" fill="#FBF6EC"></circle>
+              <circle cx="146" cy="126" r="19" fill="#F6B93B" stroke="#142019" stroke-width="3"></circle>
+              <circle cx="152" cy="122" r="2.3" fill="#142019"></circle>
+              <path d="M164 124 L173 127 L164 130.5 Z" fill="#142019"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="font-display font-bold text-base text-ink">Tanya kandang</p>
+            <p class="text-sm text-muted">Cek jadwal panen atau ubah pesanan</p>
+          </div>
+        </div>
+        <a href="https://wa.me/6281234567890" class="px-4 min-h-[40px] rounded-pill bg-bamboo text-surface font-bold text-sm inline-flex items-center shrink-0">WhatsApp</a>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

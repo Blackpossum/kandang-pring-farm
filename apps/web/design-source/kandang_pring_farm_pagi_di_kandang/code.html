@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandang Pring Farm — Ayam Kampung KUB Segar dari Boyolali</title>
+  <meta name="description" content="Kandang Pring Farm di Boyolali memelihara Ayam Kampung KUB secara langsung untuk usaha kuliner, reseller, dan rumah tangga.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .lime-marker {
+      display: inline;
+      padding: 0 4px;
+      margin: 0 -4px;
+      border-radius: 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      background-image: linear-gradient(#C8F169, #C8F169);
+      background-size: 100% 14px;
+      background-position: 0 calc(100% - 2px);
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-lime selection:text-ink pb-20 md:pb-0">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Anyaman Pagi Two-Tier Sticky Header -->
+    <header class="sticky top-0 z-40">
+      <div class="h-9 bg-ink text-surface text-sm font-medium flex items-center justify-center px-6">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-lime animate-pulse" aria-hidden="true"></span>
+            <span>Stok diperbarui hari ini 07.00</span>
+          </span>
+          <span class="hidden sm:inline" aria-hidden="true">·</span>
+          <span class="hidden sm:inline">Antar Boyolali &amp; Solo</span>
+          <span class="hidden md:inline" aria-hidden="true">·</span>
+          <span class="hidden md:inline">Bayar tunai, transfer, QRIS</span>
+        </div>
+      </div>
+
+      <div class="bg-surface border-b border-soft-border h-[72px]">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 h-full flex items-center justify-between gap-6">
+          <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="flex items-center gap-2.5 shrink-0">
+            <span class="w-9 h-9 rounded-pill bg-bamboo-soft flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 25V12" stroke="#2E6B3F" stroke-width="2.2" stroke-linecap="round"></path>
+                <path d="M14 14C14 8.5 18.5 5 23 5C23 10.5 19 14 14 14Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="font-display font-bold text-xl tracking-tight text-ink">Kandang Pring Farm</span>
+          </a>
+
+          <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-7 text-base font-semibold text-ink">
+            <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="hover:text-bamboo transition-colors">Beranda</a>
+            <a href="#tentang" class="text-bamboo transition-colors">Tentang Kami</a>
+            <a href="#peternakan" class="hover:text-bamboo transition-colors">Cerita Kandang</a>
+            <a href="#bisnis" class="hover:text-bamboo transition-colors">Kemitraan</a>
+            <a href="#lokasi" class="hover:text-bamboo transition-colors">Lokasi</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a href="../anyaman-pagi-order-form/AnyamanPagiOrderForm.html" aria-label="Keranjang" class="relative w-11 h-11 rounded-pill flex items-center justify-center hover:bg-cream">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 7H19L17.5 16.5H6.5L5 7Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <span class="absolute top-1 right-1 w-5 h-5 rounded-pill bg-lime text-ink text-xs font-bold flex items-center justify-center tabular-nums">2</span>
+            </a>
+            <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="inline-flex items-center justify-center px-5 min-h-[44px] rounded-pill bg-bamboo text-surface font-bold text-base hover:bg-bamboo/90 transition-colors">
+              Belanja Sekarang
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Split Layout: Tentang Anyaman Pagi -->
+      <section id="tentang" class="relative max-w-7xl mx-auto px-5 md:px-10 pt-10 md:pt-14 pb-16 md:pb-20">
+        <div class="absolute -top-10 -left-24 w-72 h-72 rounded-full bg-lime/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute top-24 right-0 w-80 h-80 rounded-full bg-yolk/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-6">
+            
+
+            <h1 class="font-display font-extrabold text-hero-mobile md:text-hero-desktop tracking-tight text-ink">
+              Peternakan keluarga yang <span class="lime-marker">Product</span> &amp; stoknya <span class="lime-marker">langsung dari kandang</span>.</h1>
+
+            <p class="text-base md:text-lg text-muted leading-relaxed max-w-xl"><b>Kandang Pring Farm,</b> lahir dari kandang ayam kampung KUB skala keluarga di Boyolali. Kami merawat sendiri setiap kelompok ayam, menjaga pakan dan kebersihan harian, lalu menjual langsung ke rumah tangga, peternak, dan usaha kuliner lokal.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
+              <a href="#peternakan" class="group inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-pill bg-bamboo text-surface font-semibold text-base hover:bg-bamboo/90 transition-colors">
+                <span>Kenali Kandang Kami</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+              <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="group inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-pill border-[1.5px] border-bamboo bg-surface text-bamboo font-semibold text-base hover:bg-cream transition-colors">
+                <span>Lihat 6 Produk</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-soft-border w-full text-sm font-medium text-ink">
+              <div class="inline-flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 14C6 10.5 8.5 8 12 8C14.2 8 15.5 6.5 16 5C17.2 5.2 18.2 6 18.5 7.2L20 8L18.5 9C18.5 13.5 15.5 17 11 17H8C6.9 17 6 15.6 6 14Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                  <path d="M10 17V20M14 17V20" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <span>Dikelola keluarga sendiri</span>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="6" width="16" height="13" rx="2" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                  <path d="M4 10H20" stroke="#2E6B3F" stroke-width="2"></path>
+                </svg>
+                <span class="tabular-nums">Kapasitas jujur &lt; 100 ekor/minggu</span>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6H20V16H9L5 19V16H4V6Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                <span>Komunikasi langsung via WhatsApp</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-photo overflow-hidden shadow-card bg-surface aspect-[4/5] max-h-[600px] w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKLpTNBk9hXI3VQ60h4VZBn862yQGSq7FiMHg1--tLv7F2ln7QXIP05WBSIQm9ENqWNyHKtNGh2Dg5odF8GOodS7oTKbHMPNwNzZWptk_Oi_dznD2xlCn0utfGYGfm-Y8ZOEvd0sFPyujaePeOdoU8BnULFfeDOa-MkxGmBv29-2nSJcZVchlqA_f6GhGkSJsBRuEuAEv_NFqmr9e0GaWZPUYVXGp-bW81FGbHnVqcV3Kc_udC0LkpQWeK" alt="Ayam kampung KUB di dalam kandang bambu pada pagi hari di Boyolali" class="w-full h-full object-cover">
+              <div class="absolute top-5 left-5 bg-surface px-4 py-2 rounded-pill shadow-chip text-xs font-semibold text-ink inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-bamboo" aria-hidden="true"></span>
+                
+              </div>
+              <div class="absolute bottom-5 right-5 bg-surface px-4 py-2 rounded-pill shadow-chip text-xs font-semibold text-ink inline-flex items-center gap-2">
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. About Values & Audience Section -->
+      <section class="max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-sm font-bold uppercase tracking-wider text-bamboo block mb-2">Siapa Kami &amp; Nilai Kami</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-5xl tracking-tight text-ink">Dipelihara sendiri, dijual apa adanya</h2>
+          </div>
+          <p class="text-base text-muted max-w-md">
+            Kami percaya pembeli berhak tahu dari mana ayam dan telur berasal, siapa yang merawatnya, dan berapa stok yang benar-benar tersedia hari ini.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: White surface (keeping single dark section on page) -->
+          <article class="group rounded-card bg-surface border border-soft-border text-ink p-6 md:p-8 shadow-card flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-5">
+              <div class="rounded-photo overflow-hidden aspect-[16/10] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI-D4f5gtQfjS83GhuomSmdibpnMoE2NqQlf2ZAeJfNa4xhpUHz3ETANb9-Mc9IB4s7ki5PDnmooVnzfKuEguOHUSd89UifS3NuS2ZU1iol5jJB1Z4RXJIHKExXCNsoOg7e0n-RviWgkv4aVSayHUtKwN7WrwnteJ-agY1gX_QsraHoK0WLg7ZtztwvbB992ylkTsDkF25w0PKX12qCEShIZ06A71uI7-HaCJzOPXpmJ4ZArHfH1Q" alt="Meja persiapan dapur warung atau katering dengan potongan ayam kampung" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex self-start px-3 py-1 rounded-pill bg-cream text-bamboo border border-bamboo/25 text-xs font-bold">Prinsip Kandang</span>
+                <h3 class="font-display font-bold text-2xl md:text-3xl text-ink">Kapasitas Jujur &amp; Terjadwal</h3>
+                <p class="text-base text-muted leading-relaxed text-balance">
+                  Kami sengaja menjaga skala di bawah 100 ekor per minggu agar kondisi setiap kelompok ayam terpantau, sehat, dan pasokannya jelas bagi warung, katering, maupun reseller.
+                </p>
+              </div>
+            </div>
+            <div>
+              <a href="#bisnis" class="group/btn inline-flex items-center gap-2 px-6 py-3 rounded-pill bg-bamboo text-surface font-semibold text-base hover:bg-bamboo/90 transition-colors">
+                <span>Pelajari Kerja Sama</span>
+                <span aria-hidden="true" class="transition-transform group-hover/btn:translate-x-1">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Surface -->
+          <article class="group rounded-card bg-surface border border-soft-border p-6 md:p-8 shadow-card flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-5">
+              <div class="rounded-photo overflow-hidden aspect-[16/10] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_8LbfDnhgbI9ijF01SHt0W4oImdaxYinHbl_jl6-tCvsLDDrGpqXZ2bZTJnv64zCX45Qx521FntGkQEWtmEWkkSxwTVr9Dle7eELCalDs6aN752B8_DR3cIVQJcmDyVSy-iaKLZlW-IadiHMDJOQlCKPjeZ2y8ctNRhB7XJEVp4e1LyUddAGzY68Ar3nj8MDmHJJkPVSork1pZASFSVUYI0txo540WX-cluW5AKwzFgpl1mU56Iya" alt="Masakan rumahan ayam kampung di atas meja kayu" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex self-start px-3 py-1 rounded-pill bg-cream text-bamboo border border-bamboo/25 text-xs font-bold">Untuk Keluarga &amp; Peternak</span>
+                <h3 class="font-display font-bold text-2xl md:text-3xl text-ink">Dari Dapur hingga Kandang Baru</h3>
+                <p class="text-base text-muted leading-relaxed">
+                  Selain ayam potong dan telur kampung untuk masakan keluarga, Anyaman Pagi juga berbagi bibit DOC KUB, telur tetas fertil, dan indukan siap ternak bagi peternak lokal.
+                </p>
+              </div>
+            </div>
+            <div>
+              <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="group/btn inline-flex items-center gap-2 px-6 py-3 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-semibold text-base hover:bg-cream transition-colors">
+                <span>Lihat Katalog</span>
+                <span aria-hidden="true" class="transition-transform group-hover/btn:translate-x-1">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Products Bento Grid -->
+      <section id="produk" class="relative max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div class="absolute top-12 right-12 w-72 h-72 rounded-full bg-lime/25 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-sm font-bold uppercase tracking-wider text-bamboo block mb-2">Produk Kandang</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-5xl tracking-tight text-ink">Ayam hidup &amp; karkas KUB</h2>
+          </div>
+          <p class="text-base text-muted max-w-md">
+            Spesifikasi ringkas agar Anda bisa memilih bentuk produk yang paling pas sebelum memesan.
+          </p>
+        </div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Large Card 1: Ayam KUB Hidup -->
+          <article class="rounded-card bg-surface shadow-card p-6 flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-5">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv0054L7V0bL6yP8T1Uwgo_31-maj1bgT4vz-ynSyqLCL8-VLebTVmQXoRveMDFDudgMog-PRUd1fY2GuUaCuMynhyuE6YuIEzEq33_6pW7aw7sLh6i1G7BSrj7sBvKncwl6M-eOrW5n99xZES3DMEb9hAFZ7mB7vgct7fvJuQVd74My3ZFZssUh6xxIGVdaGI_42Ns-89GDK2-N-llHRLnAuYXU5jYmoc9bX6VQ--TAsHsg" alt="Ayam kampung KUB hidup di dalam kandang" class="w-full h-full object-cover">
+                <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-pill bg-cream text-bamboo border border-bamboo/25 text-xs font-bold shadow-chip">
+                  Stok sesuai panen
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink">Ayam KUB Hidup</h3>
+              <dl class="divide-y divide-soft-border text-sm">
+                <div class="py-2.5 flex justify-between gap-4">
+                  <dt class="text-muted">Bentuk</dt>
+                  <dd class="font-semibold text-ink text-right">Ayam hidup</dd>
+                </div>
+                <div class="py-2.5 flex justify-between gap-4">
+                  <dt class="text-muted">Bobot hidup siap potong</dt>
+                  <dd class="font-semibold text-ink tabular-nums text-right">0,8 sampai 1 kg</dd>
+                </div>
+                <div class="py-2.5 flex justify-between gap-4">
+                  <dt class="text-muted">Ketersediaan</dt>
+                  <dd class="font-semibold text-ink text-right">Mengikuti siklus produksi</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20ingin%20menanyakan%20ketersediaan%20Ayam%20KUB%20Hidup%20(bobot%200%2C8-1%20kg)." data-wa-type="live" class="wa-link group/link inline-flex items-center gap-2 text-bamboo font-bold text-sm hover:text-ink transition-colors" target="_blank" rel="noopener noreferrer">
+                <span>Tanya ketersediaan</span>
+                <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-1">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Large Card 2: Karkas Ayam KUB -->
+          <article class="rounded-card bg-surface shadow-card p-6 flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-1">
+            <div class="flex flex-col gap-5">
+              <div class="relative rounded-photo overflow-hidden aspect-[4/3] bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp_gTPx3cRT5j8fgMlBa_Y7uCP7kYATrZbriuy8I_w7k6_V1rKwUqQHfF4Cm6EiTz1oFSg0CDbZy6NiICTxCXGRXGQ55pEDkJq_zFEW27sq2j7a2HlQWn4C4bdo2yFnIAgB6BsEpSg9SZTFVRpP4I8YrlzMkMNir0SWB7-m-KtknMgHQQO6S9qBDY3xX5HQpGmdcsO_AUaAluhj_uIPNE6OWIsG8of1erOjxO8mstNDEqyBAPvCA" alt="Karkas utuh ayam kampung KUB di atas nampan stainless" class="w-full h-full object-cover">
+                <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/40 text-xs font-bold shadow-chip">
+                  Konfirmasi dulu
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink">Karkas Ayam KUB</h3>
+              <dl class="divide-y divide-soft-border text-sm">
+                <div class="py-2.5 flex justify-between gap-4">
+                  <dt class="text-muted">Bentuk</dt>
+                  <dd class="font-semibold text-ink text-right">Karkas</dd>
+                </div>
+                <div class="py-2.5 flex justify-between gap-4">
+                  <dt class="text-muted">Pemotongan</dt>
+                  <dd class="font-semibold text-ink text-right">Melalui mitra RPH eksternal</dd>
+                </div>
+                <div class="py-2.5 flex justify-between gap-4">
+                  <dt class="text-muted">Spesifikasi</dt>
+                  <dd class="font-semibold text-ink text-right">Dikonfirmasi saat pemesanan</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20ingin%20mengonfirmasi%20spesifikasi%20dan%20ketersediaan%20Karkas%20Ayam%20KUB." data-wa-type="carcass" class="wa-link group/link inline-flex items-center gap-2 text-bamboo font-bold text-sm hover:text-ink transition-colors" target="_blank" rel="noopener noreferrer">
+                <span>Konfirmasi spesifikasi</span>
+                <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-1">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Lime Info Card -->
+          <aside class="rounded-card bg-lime text-ink p-6 shadow-card flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-pill bg-ink text-lime inline-flex items-center justify-center font-display font-bold text-lg">i</span>
+              <h3 class="font-display font-bold text-lg leading-snug">Catatan Bobot &amp; Stok</h3>
+              <p class="text-sm leading-relaxed text-ink/85">
+                Bobot hidup dan bobot karkas itu berbeda. Setiap pesanan kami konfirmasi lebih dulu sesuai stok panen yang sedang berjalan di kandang.
+              </p>
+            </div>
+            <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="inline-flex items-center gap-2 text-sm font-bold text-ink hover:text-bamboo">
+              <span>Lihat 6 Produk &amp; Harga</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 5. Farm Story -->
+      <section id="peternakan" class="max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5">
+            <figure class="flex flex-col gap-3">
+              <div class="rounded-photo overflow-hidden shadow-card bg-surface aspect-[3/4]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgN_P1T30-TPE9_IK9aeZds0ZbDU2xpku9dzpDBM3sLRT8vk4Qi0UYHvwNFXNvX-5t5r6FniK9p_NdcRgQiOIh3W4LVo4VLnBjkzbVVjgNyNXA2j-prp6Ifmf2cZSlQkd8kgOncD_kMYaEvEoFhyP-J89RHwGOB8u1yTFsgJl4P-muX4qa2AVv9muO8qGlmI3BsNn1ITUqz4w43CDjYac2Xy0jw6ZqzMd2IeWgGFrQ8g4dKhqn3jhuz8" alt="Tangan peternak menuang pakan ke tempat pakan di kandang bambu" class="w-full h-full object-cover">
+              </div>
+              <figcaption class="text-sm text-muted pl-2">
+                Pemberian pakan harian di kandang bambu Anyaman Pagi, Boyolali.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-7">
+            <div class="flex items-start gap-4">
+              <!-- Vertical bamboo-stalk motif -->
+              <div class="hidden sm:flex flex-col items-center gap-1 pt-2 shrink-0" aria-hidden="true">
+                <span class="w-1 h-12 rounded-full bg-bamboo"></span>
+                <span class="w-2.5 h-1 rounded-full bg-bamboo/60"></span>
+                <span class="w-1 h-16 rounded-full bg-bamboo"></span>
+              </div>
+              <div class="flex flex-col gap-4">
+                <span class="text-sm font-bold uppercase tracking-wider text-bamboo">Cerita Kandang</span>
+                <h2 class="font-display font-bold text-3xl md:text-5xl tracking-tight text-ink">
+                  Peternakan kecil, dikelola dengan teliti.
+                </h2>
+                <p class="text-base md:text-lg text-muted leading-relaxed">
+                  Kami adalah peternakan mandiri skala kecil di Boyolali. Setiap hari kami memeriksa pakan dan minum, menjaga alas kandang tetap bersih, serta memantau perkembangan bobot ayam secara berkala sebelum siap dipanen.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-card bg-surface p-6 shadow-card border border-soft-border">
+                <div class="font-display font-extrabold text-3xl md:text-4xl text-bamboo tabular-nums">KUB</div>
+                <div class="text-sm text-muted mt-1">Jenis ternak</div>
+              </div>
+              <div class="rounded-card bg-surface p-6 shadow-card border border-soft-border">
+                <div class="font-display font-extrabold text-3xl md:text-4xl text-bamboo tabular-nums">&lt; 100</div>
+                <div class="text-sm text-muted mt-1">Ekor per minggu</div>
+              </div>
+              <div class="rounded-card bg-surface p-6 shadow-card border border-soft-border">
+                <div class="font-display font-extrabold text-3xl md:text-4xl text-bamboo">Boyolali</div>
+                <div class="text-sm text-muted mt-1">Lokasi kandang</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Process 5-step Stepper -->
+      <section class="max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div class="text-left md:text-center max-w-2xl md:mx-auto mb-12">
+          <span class="text-sm font-bold uppercase tracking-wider text-bamboo block mb-2">Alur Kerja Nyata</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-ink">Dari kandang ke meja Anda</h2>
+        </div>
+
+        <div class="relative">
+          <!-- Dashed bamboo-green horizontal line on desktop -->
+          <div class="hidden md:block absolute top-6 left-[10%] right-[10%] border-t-2 border-dashed border-bamboo/40 z-0" aria-hidden="true"></div>
+
+          <ol class="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-4">
+            <li class="flex md:flex-col items-start md:items-center md:text-center gap-4">
+              <span class="w-12 h-12 rounded-pill bg-bamboo text-surface font-display font-bold text-lg tabular-nums inline-flex items-center justify-center shrink-0 shadow-chip">1</span>
+              <p class="text-base font-semibold text-ink pt-2 md:pt-0">Pemeliharaan di kandang</p>
+            </li>
+            <li class="flex md:flex-col items-start md:items-center md:text-center gap-4">
+              <span class="w-12 h-12 rounded-pill bg-bamboo text-surface font-display font-bold text-lg tabular-nums inline-flex items-center justify-center shrink-0 shadow-chip">2</span>
+              <p class="text-base font-semibold text-ink pt-2 md:pt-0">Seleksi ayam sehat</p>
+            </li>
+            <li class="flex md:flex-col items-start md:items-center md:text-center gap-4">
+              <span class="w-12 h-12 rounded-pill bg-bamboo text-surface font-display font-bold text-lg tabular-nums inline-flex items-center justify-center shrink-0 shadow-chip">3</span>
+              <p class="text-base font-semibold text-ink pt-2 md:pt-0">Pemotongan di mitra RPH (khusus karkas)</p>
+            </li>
+            <li class="flex md:flex-col items-start md:items-center md:text-center gap-4">
+              <span class="w-12 h-12 rounded-pill bg-bamboo text-surface font-display font-bold text-lg tabular-nums inline-flex items-center justify-center shrink-0 shadow-chip">4</span>
+              <p class="text-base font-semibold text-ink pt-2 md:pt-0">Pengecekan akhir</p>
+            </li>
+            <li class="flex md:flex-col items-start md:items-center md:text-center gap-4">
+              <span class="w-12 h-12 rounded-pill bg-bamboo text-surface font-display font-bold text-lg tabular-nums inline-flex items-center justify-center shrink-0 shadow-chip">5</span>
+              <p class="text-base font-semibold text-ink pt-2 md:pt-0">Serah terima sesuai kesepakatan</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 7. B2B Section on Dark Ink -->
+      <section id="bisnis" class="max-w-7xl mx-auto px-5 md:px-10 py-10">
+        <div class="relative overflow-hidden rounded-card bg-ink text-surface p-8 md:p-14 shadow-card">
+          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-lime/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 flex flex-col items-start gap-6">
+              <span class="inline-flex px-3.5 py-1 rounded-pill bg-lime text-ink text-xs font-bold">
+                Pasokan Bisnis
+              </span>
+              <h2 class="font-display font-bold text-3xl md:text-5xl tracking-tight leading-tight text-surface">
+                Butuh pemasok ayam kampung lokal yang jujur soal kapasitas?
+              </h2>
+              <p class="text-base md:text-lg text-surface/80 leading-relaxed max-w-lg">
+                Kami terbuka sejak awal bahwa kapasitas kandang saat ini masih di bawah 100 ekor per minggu. Cocok untuk dapur restoran, katering, atau reseller yang mencari pasokan terjadwal.
+              </p>
+              <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20dari%20usaha%20kuliner%2Freseller%20ingin%20menanyakan%20pasokan%20Ayam%20KUB%20dan%20jadwal%20panen%20untuk%20kebutuhan%20bisnis." data-wa-type="business" class="wa-link group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-pill bg-surface text-bamboo font-semibold text-base hover:bg-cream transition-colors" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6H20V16H9L5 19V16H4V6Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                <span>Diskusikan Kebutuhan Bisnis</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+
+            <div class="lg:col-span-6 rounded-card bg-surface/10 backdrop-blur-md border border-surface/15 p-6 md:p-8 flex flex-col gap-6">
+              <h3 class="font-display font-bold text-xl text-surface">Ringkasan Pasokan</h3>
+              <dl class="divide-y divide-surface/15 text-sm">
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-surface/70">Produk</dt>
+                  <dd class="font-semibold text-surface text-right">Ayam KUB Hidup &amp; Karkas</dd>
+                </div>
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-surface/70">Bobot hidup</dt>
+                  <dd class="font-semibold text-surface tabular-nums text-right">0,8 – 1 kg / ekor</dd>
+                </div>
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-surface/70">Kapasitas</dt>
+                  <dd class="font-semibold text-lime tabular-nums text-right">&lt; 100 ekor / minggu</dd>
+                </div>
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-surface/70">Ketersediaan</dt>
+                  <dd class="font-semibold text-surface text-right">Mengikuti jadwal panen</dd>
+                </div>
+              </dl>
+
+              <div class="pt-2 flex flex-col gap-3">
+                <span class="text-sm font-bold uppercase tracking-wider text-surface/70">Alur Pemesanan</span>
+                <div class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                  <span class="px-3.5 py-1.5 rounded-pill bg-surface/15 text-surface">Konsultasi</span>
+                  <span class="text-lime font-bold" aria-hidden="true">→</span>
+                  <span class="px-3.5 py-1.5 rounded-pill bg-surface/15 text-surface">Cek stok</span>
+                  <span class="text-lime font-bold" aria-hidden="true">→</span>
+                  <span class="px-3.5 py-1.5 rounded-pill bg-lime text-ink">Konfirmasi jadwal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Location Card with Stylized Minimal Map -->
+      <section id="lokasi" class="max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div class="rounded-card bg-surface border border-soft-border shadow-card p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 rounded-photo bg-cream border border-soft-border p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[240px]">
+            <!-- Stylized minimal Central Java map SVG with Boyolali pin -->
+            <svg viewBox="0 0 320 160" class="w-full max-w-xs h-auto text-bamboo" aria-label="Peta ilustrasi Jawa Tengah dengan penanda Boyolali">
+              <path d="M24 96 C48 74, 88 64, 132 58 C176 52, 224 44, 286 68 C298 76, 294 102, 272 114 C232 126, 178 130, 126 124 C78 120, 38 114, 24 96 Z" fill="#EFE8D8" stroke="#2E6B3F" stroke-width="2"></path>
+              <circle cx="172" cy="88" r="18" fill="#C8F169" opacity="0.65"></circle>
+              <circle cx="172" cy="88" r="7" fill="#2E6B3F"></circle>
+              <text x="172" y="122" text-anchor="middle" fill="#142019" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Boyolali, Jawa Tengah</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <span class="text-sm font-bold uppercase tracking-wider text-bamboo">Lokasi &amp; Kunjungan</span>
+            <h2 class="font-display font-bold text-3xl md:text-4xl tracking-tight text-ink">
+              Boyolali, Solo Raya, dan sekitarnya
+            </h2>
+            <p class="text-base text-muted leading-relaxed">
+              Kunjungan ke kandang maupun pengambilan pesanan dilakukan berdasarkan janji temu terlebih dahulu agar kebersihan dan ketenangan kandang tetap terjaga.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://maps.google.com/?q=Boyolali,+Jawa+Tengah" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-6 py-3 rounded-pill bg-bamboo text-surface font-semibold text-base hover:bg-bamboo/90 transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21C12 21 18 15.5 18 10.5C18 7.2 15.3 4.5 12 4.5C8.7 4.5 6 7.2 6 10.5C6 15.5 12 21 12 21Z" fill="#C8F169" stroke="#FFFFFF" stroke-width="2"></path>
+                  <circle cx="12" cy="10.5" r="2" fill="#142019"></circle>
+                </svg>
+                <span>Buka Google Maps</span>
+              </a>
+              <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20ingin%20menjadwalkan%20kunjungan%20atau%20pengambilan%20pesanan%20ke%20kandang%20di%20Boyolali." data-wa-type="visit" class="wa-link group inline-flex items-center gap-2 px-6 py-3 rounded-pill border-[1.5px] border-bamboo bg-surface text-bamboo font-semibold text-base hover:bg-cream transition-colors" target="_blank" rel="noopener noreferrer">
+                <span>Jadwalkan Kunjungan</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Final CTA Bamboo-Green Banner -->
+      <section id="kontak" class="max-w-7xl mx-auto px-5 md:px-10 pb-16 md:pb-24">
+        <div class="relative overflow-hidden rounded-card bg-bamboo text-surface p-8 md:p-16 shadow-card text-center flex flex-col items-center gap-6">
+          <!-- Subtle bamboo leaf decorative pattern -->
+          <svg class="absolute -right-8 -bottom-8 w-56 h-56 text-surface/10 pointer-events-none" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+            <path d="M60 10v100M60 35c20-16 36-10 42 5-16 12-32 12-42-5ZM60 65c-20-16-36-10-42 5 16 12 32 12 42-5Z" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"></path>
+          </svg>
+
+          <h2 class="relative z-10 font-display font-bold text-3xl md:text-5xl tracking-tight max-w-2xl">
+            Ngobrol langsung dengan tim Anyaman Pagi.
+          </h2>
+          <p class="relative z-10 text-base md:text-lg text-surface/85 max-w-xl">
+            Pilih jalur pesan WhatsApp yang sesuai agar kami bisa langsung mengecek stok panen minggu ini untuk Anda.
+          </p>
+
+          <div class="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto pt-2">
+            <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20dari%20usaha%20kuliner%2Freseller%20ingin%20menanyakan%20pasokan%20Ayam%20KUB%20dan%20jadwal%20panen%20untuk%20kebutuhan%20bisnis." data-wa-type="business" class="wa-link group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill bg-surface text-bamboo font-bold text-base hover:bg-cream transition-colors" target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp Pembelian Bisnis</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20ingin%20menanyakan%20stok%20Ayam%20KUB%20untuk%20pembelian%20rumah%20tangga." data-wa-type="personal" class="wa-link group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill border-[1.5px] border-surface/75 text-surface font-semibold text-base hover:bg-surface hover:text-bamboo transition-colors" target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp Pembelian Personal</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Simple Footer on Cream -->
+    <footer class="bg-cream border-t border-soft-border py-10">
+      <div class="max-w-7xl mx-auto px-5 md:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="font-display font-bold text-lg text-ink">Anyaman Pagi</span>
+          <p class="text-sm text-muted mt-1">Peternakan keluarga Ayam Kampung KUB di Boyolali, Jawa Tengah.</p>
+        </div>
+        <nav aria-label="Navigasi footer" class="flex flex-wrap items-center gap-6 text-sm text-muted">
+          <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="hover:text-ink">Beranda</a>
+          <a href="#tentang" class="hover:text-ink">Tentang Kami</a>
+          <a href="#peternakan" class="hover:text-ink">Cerita Kandang</a>
+          <a href="#bisnis" class="hover:text-ink">Kemitraan</a>
+          <a href="#lokasi" class="hover:text-ink">Lokasi</a>
+        </nav>
+        <p class="text-sm text-muted">© 2026 Anyaman Pagi</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Sticky Bottom WhatsApp Button -->
+  <div class="md:hidden fixed bottom-4 inset-x-4 z-50">
+    <a href="https://wa.me/6281234567890?text=Halo%20Anyaman%20Pagi%2C%20saya%20ingin%20menanyakan%20stok%20Ayam%20KUB%20untuk%20pembelian%20rumah%20tangga." data-wa-type="personal" class="wa-link w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-pill bg-bamboo text-surface font-semibold text-sm shadow-chip" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 6H20V16H9L5 19V16H4V6Z" fill="#FEF0C7" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path>
+      </svg>
+      <span>Chat WhatsApp Anyaman Pagi</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const FARM_CONTACT = {
+        whatsappNumber: '6281234567890',
+        messages: {
+          business: 'Halo Anyaman Pagi, saya dari usaha kuliner/reseller ingin menanyakan pasokan Ayam KUB dan jadwal panen untuk kebutuhan bisnis.',
+          personal: 'Halo Anyaman Pagi, saya ingin menanyakan stok Ayam KUB untuk pembelian rumah tangga.',
+          live: 'Halo Anyaman Pagi, saya ingin menanyakan ketersediaan Ayam KUB Hidup (bobot 0,8-1 kg).',
+          carcass: 'Halo Anyaman Pagi, saya ingin mengonfirmasi spesifikasi dan ketersediaan Karkas Ayam KUB.',
+          visit: 'Halo Anyaman Pagi, saya ingin menjadwalkan kunjungan atau pengambilan pesanan ke kandang di Boyolali.'
+        }
+      };
+
+      document.querySelectorAll('[data-wa-type]').forEach(function (link) {
+        const text = FARM_CONTACT.messages[link.getAttribute('data-wa-type')] || FARM_CONTACT.messages.personal;
+        link.href = 'https://wa.me/' + FARM_CONTACT.whatsappNumber + '?text=' + encodeURIComponent(text);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(function (item) {
+          item.addEventListener('click', function () {
+            mobileDrawer.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

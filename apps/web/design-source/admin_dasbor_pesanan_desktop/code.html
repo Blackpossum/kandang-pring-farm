@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Kandang Pring Farm</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Outfit:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed Left Sidebar 260px, Ink background, collapsible to 72px -->
+    <aside id="sidebar" class="w-[260px] bg-ink text-surface p-5 flex flex-col justify-between shrink-0 transition-all">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <span class="w-9 h-9 rounded-xl bg-bamboo flex items-center justify-center shrink-0">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="16" y="7" width="5.5" height="8" rx="1.5" fill="#FBF6EC"></rect>
+                <rect x="16" y="16.5" width="5.5" height="9" rx="1.5" fill="#FBF6EC"></rect>
+                <rect x="16" y="27" width="5.5" height="10" rx="1.5" fill="#FBF6EC"></rect>
+                <rect x="23.5" y="11" width="5" height="7.5" rx="1.5" fill="#FBF6EC"></rect>
+                <rect x="23.5" y="20" width="5" height="9" rx="1.5" fill="#FBF6EC"></rect>
+                <path d="M15.5 16 C10 14 7.5 10 9 7.5 C12.5 8.5 15 11.5 15.5 15 Z" fill="#FBF6EC"></path>
+                <path d="M29 15.5 C32.5 12 36.5 10.5 39 11.5 C37 14.5 33 16 29 16 Z" fill="#FBF6EC"></path>
+                <path d="M15.5 26.5 C10.5 25 8.5 21.5 10 19.5 C13 20.5 15 23 15.5 26 Z" fill="#FBF6EC"></path>
+                <path d="M13 33 L34 16 L55 33 V52 C55 54.5 53 56.5 50.5 56.5 H17.5 C15 56.5 13 54.5 13 52 Z" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"></path>
+                <path d="M27.5 56.5 V38.5 C27.5 32 31.5 28.5 37 29 C41 29.5 43.5 32.5 43 36.5 C42.5 40 39 41.5 35.5 41.5 V56.5 Z" fill="#2E6B3F"></path>
+                <path d="M30 28.5 C30 25.5 33 24.8 34.5 26.8 C36 24.3 39.5 25 39.3 28 C41 26.8 43 28 42 30.5 Z" fill="#F6B93B"></path>
+                <path d="M43 32.5 L49 34.5 L43 37 Z" fill="#F6B93B"></path>
+                <circle cx="37.5" cy="33.5" r="2" fill="#F6B93B"></circle>
+              </svg>
+            </span>
+            <div class="sidebar-label leading-tight whitespace-nowrap">
+              <p class="font-bold text-base text-surface" style="font-family: &#39;Outfit&#39;, sans-serif;">Kandang Pring</p>
+              <p class="text-sm font-medium text-surface/65">Admin Kandang</p>
+            </div>
+          </div>
+          <button id="collapse-btn" type="button" aria-label="Ciutkan sidebar" class="w-9 h-9 rounded-pill bg-surface/10 text-surface font-bold text-sm shrink-0">⇄</button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5 text-sm font-semibold">
+          <button id="nav-orders" type="button" class="h-12 px-3 rounded-pill bg-bamboo text-surface font-bold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-cream flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 7H19L17.5 16.5H6.5L5 7Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                  <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="sidebar-label truncate">Pesanan</span>
+            </span>
+            <span class="sidebar-label px-2 py-0.5 rounded-pill bg-lime text-ink text-xs font-bold tabular-nums shrink-0">3</span>
+          </button>
+          <button id="nav-products" type="button" class="h-12 px-3 rounded-pill text-surface hover:bg-surface/10 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-cream flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 4C8.8 4 6.5 9.2 6.5 13.5C6.5 17.2 8.9 20 12 20C15.1 20 17.5 17.2 17.5 13.5C17.5 9.2 15.2 4 12 4Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="sidebar-label truncate">Produk &amp; Stok</span>
+          </button>
+          <a href="#" class="h-12 px-3 rounded-pill text-surface/80 hover:bg-surface/10 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-cream flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="4" width="14" height="16" rx="2.5" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                <path d="M9 9H15M9 13H15M9 17H12" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="sidebar-label truncate">Catatan Harian</span>
+          </a>
+          <a href="#" class="h-12 px-3 rounded-pill text-surface/80 hover:bg-surface/10 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-cream flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 14C6 10.5 8.5 8 12 8C14.2 8 15.5 6.5 16 5C17.2 5.2 18.2 6 18.5 7.2L20 8L18.5 9C18.5 13.5 15.5 17 11 17H8C6.9 17 6 15.6 6 14Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M10 17V20M14 17V20" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="sidebar-label truncate">Kelompok Ayam</span>
+          </a>
+          <a href="#" class="h-12 px-3 rounded-pill text-surface/80 hover:bg-surface/10 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-cream flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="13" width="4" height="7" rx="1" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                <rect x="10" y="9" width="4" height="11" rx="1" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+                <rect x="16" y="5" width="4" height="15" rx="1" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+              </svg>
+            </span>
+            <span class="sidebar-label truncate">Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-surface/15 flex items-center justify-between">
+        <span class="sidebar-label font-bold text-sm">Pak Budi</span>
+        <a href="../anyaman-pagi-home-desktop/AnyamanPagiHomeDesktop.html" class="text-sm font-bold text-lime">Keluar</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 flex flex-col gap-6 min-w-0">
+      <!-- 3 Summary Cards -->
+      <section class="grid grid-cols-3 gap-5">
+        <div class="rounded-card bg-surface shadow-card p-6">
+          <p class="text-sm text-muted font-semibold">Pesanan minggu ini</p>
+          <p class="font-display font-extrabold text-3xl text-ink tabular-nums mt-1">14</p>
+        </div>
+        <div class="rounded-card bg-surface shadow-card p-6">
+          <p class="text-sm text-muted font-semibold">Pendapatan minggu ini</p>
+          <p class="font-display font-extrabold text-3xl text-ink tabular-nums mt-1">Rp1.840.000</p>
+        </div>
+        <div class="rounded-card bg-surface shadow-card p-6">
+          <p class="text-sm text-muted font-semibold">Stok menipis</p>
+          <p class="font-display font-extrabold text-3xl text-terracotta-text tabular-nums mt-1">2 produk</p>
+        </div>
+      </section>
+
+      <!-- Pesanan View -->
+      <section id="view-orders" class="grid grid-cols-12 gap-6 items-start">
+        <div class="col-span-5 flex flex-col gap-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="px-4 h-10 rounded-pill bg-lime text-ink border border-bamboo/30 font-bold text-sm tabular-nums">Baru (3)</button>
+            <button type="button" class="px-4 h-10 rounded-pill bg-surface text-ink font-semibold text-sm shadow-card tabular-nums">Dikonfirmasi (2)</button>
+            <button type="button" class="px-4 h-10 rounded-pill bg-surface text-ink font-semibold text-sm shadow-card tabular-nums">Perlu Cek Bayar (2)</button>
+            <button type="button" class="px-4 h-10 rounded-pill bg-surface text-ink font-semibold text-sm shadow-card tabular-nums">Siap (1)</button>
+            <button type="button" class="px-4 h-10 rounded-pill bg-surface text-ink font-semibold text-sm shadow-card tabular-nums">Selesai (6)</button>
+          </div>
+
+          <article class="rounded-card bg-surface shadow-card p-5 border-2 border-bamboo flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-bamboo tabular-nums">KP-0142 · 12 menit lalu</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-[#FDE6B0] text-[#784B00] border border-[#D98200]/45 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D98200] shrink-0"></span>
+                Cek Bayar
+              </span>
+            </div>
+            <p class="font-display font-bold text-lg text-ink">Ibu Siti Aminah</p>
+            <p class="text-sm text-muted">DOC KUB (10), Telur Kampung (10)</p>
+            <div class="flex justify-between pt-2 text-sm font-bold">
+              <span>Diantar motor</span>
+              <span class="tabular-nums">Rp118.000</span>
+            </div>
+          </article>
+
+          <article class="rounded-card bg-surface shadow-card p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-bamboo tabular-nums">KP-0141 · 45 menit lalu</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-cream text-bamboo border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>
+                Baru
+              </span>
+            </div>
+            <p class="font-display font-bold text-lg text-ink">Bu Sri (Warung Jamu)</p>
+            <p class="text-sm text-muted">Telur Kampung (30 butir)</p>
+            <div class="flex justify-between pt-2 text-sm font-bold">
+              <span>Ambil di kandang</span>
+              <span class="tabular-nums">Rp84.000</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-span-7 rounded-card bg-surface shadow-card p-6 flex flex-col gap-5">
+          <div class="flex flex-col gap-4 border-b border-soft-border pb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-pill bg-bamboo-soft text-bamboo border border-bamboo/25 text-xs font-extrabold tracking-wide tabular-nums">KP-0142</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-[#FDE6B0] text-[#784B00] border border-[#D98200]/45 text-xs font-bold leading-none whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#D98200] shrink-0"></span>
+                  Cek Bayar
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-[#EAF2F8] text-[#1E4E68] border border-[#2B7A9E]/30 text-xs font-bold leading-none whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#2B7A9E] shrink-0"></span>
+                  Diantar motor
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-cream/75 text-ink/75 text-xs font-semibold tabular-nums">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-bamboo shrink-0">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+                  <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Masuk 12 menit lalu
+              </span>
+            </div>
+
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-bamboo/10 border border-bamboo/20 text-bamboo font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                  SA
+                </div>
+                <div class="min-w-0">
+                  <h2 class="font-display font-extrabold text-2xl text-ink leading-tight">Ibu Siti Aminah</h2>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-sm text-muted">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-ink/80 tabular-nums">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-bamboo shrink-0">
+                        <path d="M5 4H9L11 9L8.5 10.5C9.6 12.8 11.2 14.4 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C10.8 21 3 13.2 3 6C3 4.9 3.9 4 5 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                      </svg>
+                      0812-3456-7890
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-bamboo shrink-0">
+                        <path d="M12 21C12 21 18 15.4 18 10.5C18 7.2 15.3 4.5 12 4.5C8.7 4.5 6 7.2 6 10.5C6 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                        <circle cx="12" cy="10.5" r="2" fill="currentColor"></circle>
+                      </svg>
+                      Jl. Merapi No. 14, Boyolali
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <a href="https://wa.me/6281234567890" class="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-pill bg-bamboo text-surface font-bold text-base shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 19L5.5 14.5C4.5 12.8 4.2 10.7 4.9 8.7C5.9 5.9 8.6 4 11.7 4C15.9 4 19.3 7.3 19.3 11.4C19.3 15.5 15.9 18.8 11.7 18.8C10.3 18.8 8.9 18.4 7.7 17.7L4 19Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                <span>Chat WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-terracotta-soft border-l-4 border-l-terracotta p-4">
+            <p class="text-sm font-bold text-ink">Cek dulu saldo rekening atau QRIS sebelum konfirmasi</p>
+            <p class="text-sm text-ink/80 mt-0.5 tabular-nums">bukti-qris-kp0142.jpg · Rp118.000</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="px-5 min-h-[48px] rounded-pill bg-bamboo text-surface font-bold text-base">Konfirmasi Pesanan</button>
+            <button type="button" class="px-5 min-h-[48px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm">Tandai Sudah Dibayar</button>
+            <button type="button" class="px-5 min-h-[48px] rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm">Tandai Siap / Diantar</button>
+            <button type="button" class="px-5 min-h-[48px] rounded-pill bg-terracotta-soft border border-terracotta/40 text-terracotta-text font-bold text-sm ml-auto">Batalkan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Produk & Stok Quick Panel -->
+      <section id="view-products-quick" class="rounded-card bg-surface shadow-card p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4 border-b border-soft-border pb-4">
+          <div>
+            <h2 class="font-display font-bold text-xl text-ink">Produk &amp; Stok</h2>
+            <p class="text-sm text-muted mt-0.5">Cek cepat harga dan stok harian</p>
+          </div>
+          <a href="../anyaman-pagi-admin-produk-mobile/AnyamanPagiAdminProdukMobile.html" class="px-4 h-10 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-sm inline-flex items-center">Lihat Semua</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-card bg-cream/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">Ayam Potong Bersih</p>
+              <p class="text-sm text-muted tabular-nums">Rp65.000 / ekor</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" aria-label="Kurangi stok Ayam Potong Bersih" class="stock-dec w-8 h-8 rounded-pill bg-surface text-ink font-bold text-base shadow-card flex items-center justify-center">−</button>
+                <span class="stock-val w-8 text-center font-bold text-sm text-ink tabular-nums">18</span>
+                <button type="button" aria-label="Tambah stok Ayam Potong Bersih" class="stock-inc w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-base flex items-center justify-center">+</button>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-cream/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">Telur Kampung Konsumsi</p>
+              <p class="text-sm text-muted tabular-nums">Rp2.800 / butir</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" aria-label="Kurangi stok Telur Kampung Konsumsi" class="stock-dec w-8 h-8 rounded-pill bg-surface text-ink font-bold text-base shadow-card flex items-center justify-center">−</button>
+                <span class="stock-val w-8 text-center font-bold text-sm text-ink tabular-nums">140</span>
+                <button type="button" aria-label="Tambah stok Telur Kampung Konsumsi" class="stock-inc w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-base flex items-center justify-center">+</button>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-cream/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">Telur Tetas Fertil</p>
+              <p class="text-sm text-muted">Tanya harga</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" aria-label="Kurangi stok Telur Tetas Fertil" class="stock-dec w-8 h-8 rounded-pill bg-surface text-ink font-bold text-base shadow-card flex items-center justify-center">−</button>
+                <span class="stock-val w-8 text-center font-bold text-sm text-terracotta-text tabular-nums">12</span>
+                <button type="button" aria-label="Tambah stok Telur Tetas Fertil" class="stock-inc w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-base flex items-center justify-center">+</button>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Terbatas</span>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-cream/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">Ayam KUB Hidup</p>
+              <p class="text-sm text-muted">Tanya harga</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" aria-label="Kurangi stok Ayam KUB Hidup" class="stock-dec w-8 h-8 rounded-pill bg-surface text-ink font-bold text-base shadow-card flex items-center justify-center">−</button>
+                <span class="stock-val w-8 text-center font-bold text-sm text-ink tabular-nums">24</span>
+                <button type="button" aria-label="Tambah stok Ayam KUB Hidup" class="stock-inc w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-base flex items-center justify-center">+</button>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-cream/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">DOC KUB</p>
+              <p class="text-sm text-muted tabular-nums">Rp9.000 / ekor</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" aria-label="Kurangi stok DOC KUB" class="stock-dec w-8 h-8 rounded-pill bg-surface text-ink font-bold text-base shadow-card flex items-center justify-center">−</button>
+                <span class="stock-val w-8 text-center font-bold text-sm text-ink tabular-nums">120</span>
+                <button type="button" aria-label="Tambah stok DOC KUB" class="stock-inc w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-base flex items-center justify-center">+</button>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+            </div>
+          </div>
+
+          <div class="rounded-card bg-cream/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">Indukan KUB Paket</p>
+              <p class="text-sm text-muted tabular-nums">Rp1.200.000 / paket</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" aria-label="Kurangi stok Indukan KUB Paket" class="stock-dec w-8 h-8 rounded-pill bg-surface text-ink font-bold text-base shadow-card flex items-center justify-center">−</button>
+                <span class="stock-val w-8 text-center font-bold text-sm text-ink tabular-nums">4</span>
+                <button type="button" aria-label="Tambah stok Indukan KUB Paket" class="stock-inc w-8 h-8 rounded-pill bg-bamboo text-surface font-bold text-base flex items-center justify-center">+</button>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('collapse-btn').addEventListener('click', () => {
+      sidebar.classList.toggle('w-[260px]');
+      sidebar.classList.toggle('w-[72px]');
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden'));
+    });
+    document.querySelectorAll('.stock-dec').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.parentElement.querySelector('.stock-val');
+        val.textContent = Math.max(0, Number(val.textContent) - 1);
+      });
+    });
+    document.querySelectorAll('.stock-inc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.parentElement.querySelector('.stock-val');
+        val.textContent = Number(val.textContent) + 1;
+      });
+    });
+  </script>
+
+
+</body></html>

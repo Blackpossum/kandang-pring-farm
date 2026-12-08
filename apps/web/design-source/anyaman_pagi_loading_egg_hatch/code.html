@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memuat Kandang Pring...</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Outfit:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+
+    /* 4.2s looping egg-hatch animation */
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg); }
+      8% { transform: rotate(-6deg); }
+      16% { transform: rotate(6deg); }
+      24% { transform: rotate(-5deg); }
+      32% { transform: rotate(4deg); }
+      38%, 90% { transform: rotate(0deg); }
+    }
+
+    @keyframes crackDraw {
+      0%, 26% { stroke-dashoffset: 90; opacity: 0; }
+      34% { opacity: 1; }
+      44%, 88% { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 90; opacity: 0; }
+    }
+
+    @keyframes shellTopPop {
+      0%, 40% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      52% { transform: translate(-18px, -34px) rotate(-26deg); opacity: 1; }
+      78% { transform: translate(-22px, -38px) rotate(-30deg); opacity: 1; }
+      88%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    }
+
+    @keyframes chickRise {
+      0%, 42% { transform: translateY(34px) scale(0.75); opacity: 0; }
+      55% { transform: translateY(-6px) scale(1.06); opacity: 1; }
+      62%, 82% { transform: translateY(0px) scale(1); opacity: 1; }
+      90%, 100% { transform: translateY(34px) scale(0.75); opacity: 0; }
+    }
+
+    @keyframes wingFlap {
+      0%, 54%, 100% { transform: rotate(0deg); }
+      60% { transform: rotate(-22deg); }
+      66% { transform: rotate(10deg); }
+      72% { transform: rotate(-18deg); }
+      78% { transform: rotate(0deg); }
+    }
+
+    @keyframes sparklePop {
+      0%, 44% { transform: scale(0); opacity: 0; }
+      54% { transform: scale(1.15); opacity: 1; }
+      68% { transform: scale(0.95); opacity: 0.9; }
+      80%, 100% { transform: scale(0); opacity: 0; }
+    }
+
+    @keyframes progressSweep {
+      0% { width: 12%; }
+      48% { width: 64%; }
+      80% { width: 96%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .anim-egg {
+      transform-origin: 120px 152px;
+      animation: eggWobble 4.2s ease-in-out infinite;
+    }
+    .anim-crack {
+      stroke-dasharray: 90;
+      animation: crackDraw 4.2s ease-in-out infinite;
+    }
+    .anim-shell-top {
+      transform-origin: 84px 104px;
+      animation: shellTopPop 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .anim-chick {
+      transform-origin: 120px 116px;
+      animation: chickRise 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .anim-wing {
+      transform-origin: 96px 104px;
+      animation: wingFlap 4.2s ease-in-out infinite;
+    }
+    .anim-sparkle {
+      transform-origin: center;
+      animation: sparklePop 4.2s ease-out infinite;
+    }
+    .anim-progress {
+      animation: progressSweep 4.2s ease-in-out infinite;
+    }
+    .anim-dot-1 { animation: dotPulse 1.4s ease-in-out infinite 0s; }
+    .anim-dot-2 { animation: dotPulse 1.4s ease-in-out infinite 0.2s; }
+    .anim-dot-3 { animation: dotPulse 1.4s ease-in-out infinite 0.4s; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased min-h-[884px] relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Dimmed mobile storefront underneath -->
+  <div id="underlay-page" class="max-w-md mx-auto px-4 py-5 flex flex-col gap-4 opacity-60 pointer-events-none select-none">
+    <!-- Mobile Navbar Skeleton -->
+    <div class="h-14 rounded-card bg-surface shadow-card px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-bamboo/25"></div>
+        <div class="w-28 h-3.5 rounded-pill bg-ink/15"></div>
+      </div>
+      <div class="w-9 h-9 rounded-pill bg-bamboo/20"></div>
+    </div>
+
+    <!-- Mobile Hero Skeleton -->
+    <div class="h-48 rounded-photo bg-bamboo/85 p-5 flex flex-col justify-end">
+      <div class="w-28 h-5 rounded-pill bg-surface/25 mb-2"></div>
+      <div class="w-3/4 h-5 rounded-pill bg-surface/30"></div>
+      <div class="w-1/2 h-3.5 rounded-pill bg-surface/20 mt-2"></div>
+    </div>
+
+    <!-- Mobile Product Grid Skeleton -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="h-44 rounded-card bg-surface shadow-card p-3.5 flex flex-col justify-between">
+        <div class="h-24 rounded-xl bg-cream"></div>
+        <div class="w-4/5 h-3.5 rounded-pill bg-ink/12"></div>
+        <div class="w-1/2 h-3.5 rounded-pill bg-bamboo/25"></div>
+      </div>
+      <div class="h-44 rounded-card bg-surface shadow-card p-3.5 flex flex-col justify-between">
+        <div class="h-24 rounded-xl bg-cream"></div>
+        <div class="w-4/5 h-3.5 rounded-pill bg-ink/12"></div>
+        <div class="w-1/2 h-3.5 rounded-pill bg-bamboo/25"></div>
+      </div>
+    </div>
+
+    <div class="h-36 rounded-card bg-surface shadow-card p-4 flex flex-col justify-between">
+      <div class="w-1/3 h-4 rounded-pill bg-bamboo/25"></div>
+      <div class="w-full h-3 rounded-pill bg-ink/10"></div>
+      <div class="w-4/5 h-3 rounded-pill bg-ink/10"></div>
+      <div class="w-2/3 h-3 rounded-pill bg-ink/10"></div>
+    </div>
+  </div>
+
+  <!-- Frosted Loading Overlay (Cardless) -->
+  <div id="loading-backdrop" class="fixed inset-0 bg-cream/40 backdrop-blur-md flex flex-col items-center justify-center px-6 py-7 z-10">
+    <!-- Center Cardless Animated Egg-Hatching Illustration -->
+    <main class="relative z-10 max-w-sm mx-auto w-full flex flex-col items-center text-center gap-5">
+      <!-- Animated SVG Illustration: Egg Hatches into Chicken -->
+      <div class="w-56 h-48 flex items-center justify-center relative overflow-hidden">
+        <svg id="hatch-svg" viewBox="0 0 240 200" class="w-full h-full drop-shadow-sm" aria-label="Animasi telur menetas menjadi anak ayam KUB">
+          <!-- Ground Shadow -->
+          <ellipse cx="120" cy="172" rx="74" ry="9" fill="#EFE4CE"></ellipse>
+
+          <!-- Bamboo Sprig Behind Nest -->
+          <rect x="44" y="54" width="6" height="26" rx="2.5" fill="#2E6B3F" opacity="0.85"></rect>
+          <rect x="44" y="83" width="6" height="28" rx="2.5" fill="#2E6B3F" opacity="0.85"></rect>
+          <path d="M43 68 C33 65 30 57 34 53 C40 55 43 61 43 67 Z" fill="#2E6B3F" opacity="0.85"></path>
+          <path d="M51 60 C58 55 66 53 70 57 C66 62 58 63 51 61 Z" fill="#C8F169" stroke="#2E6B3F" stroke-width="2"></path>
+
+          <!-- Sparkles on Hatch -->
+          <g class="anim-sparkle">
+            <path d="M68 48 L71 55 L78 58 L71 61 L68 68 L65 61 L58 58 L65 55 Z" fill="#C8F169" stroke="#2E6B3F" stroke-width="1.8" stroke-linejoin="round"></path>
+            <circle cx="176" cy="54" r="5" fill="#F6B93B" stroke="#2E6B3F" stroke-width="2"></circle>
+            <path d="M184 78 L194 74" stroke="#2E6B3F" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M182 88 L192 91" stroke="#F6B93B" stroke-width="3" stroke-linecap="round"></path>
+          </g>
+
+          <!-- Whole Egg Group (Wobbles before cracking) -->
+          <g class="anim-egg">
+            <!-- Chick emerging from inside -->
+            <g class="anim-chick">
+              <!-- Chick Head & Body -->
+              <circle cx="120" cy="108" r="27" fill="#F6B93B" stroke="#142019" stroke-width="3.2"></circle>
+              <!-- Little Tuft -->
+              <path d="M115 82 C113 73 119 71 122 79 C125 72 131 74 127 83 Z" fill="#F6B93B" stroke="#142019" stroke-width="2.5" stroke-linejoin="round"></path>
+              <!-- Flapping Wing -->
+              <path class="anim-wing" d="M95 106 C84 104 82 118 93 121 C98 122 102 114 95 106 Z" fill="#E5A222" stroke="#142019" stroke-width="2.8" stroke-linejoin="round"></path>
+              <!-- Happy Eyes -->
+              <circle cx="111" cy="104" r="3" fill="#142019"></circle>
+              <circle cx="129" cy="104" r="3" fill="#142019"></circle>
+              <circle cx="110" cy="103" r="1" fill="#FFFFFF"></circle>
+              <circle cx="128" cy="103" r="1" fill="#FFFFFF"></circle>
+              <!-- Rosy Cheeks -->
+              <ellipse cx="104" cy="111" rx="4" ry="2.5" fill="#E2774E" opacity="0.55"></ellipse>
+              <ellipse cx="136" cy="111" rx="4" ry="2.5" fill="#E2774E" opacity="0.55"></ellipse>
+              <!-- Beak -->
+              <path d="M116 109 L124 109 L120 116 Z" fill="#E2774E" stroke="#142019" stroke-width="2.2" stroke-linejoin="round"></path>
+            </g>
+
+            <!-- Bottom Eggshell Half (Always visible) -->
+            <path d="M84 114 L96 122 L109 112 L120 123 L132 112 L144 122 L156 114 C156 142 141 160 120 160 C99 160 84 142 84 114 Z" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.4" stroke-linejoin="round"></path>
+
+            <!-- Top Eggshell Cap (Pops off when chick hatches) -->
+            <g class="anim-shell-top">
+              <path d="M84 114 C84 82 99 62 120 62 C141 62 156 82 156 114 L144 122 L132 112 L120 123 L109 112 L96 122 Z" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.4" stroke-linejoin="round"></path>
+              <!-- Subtle Egg Speckles -->
+              <circle cx="107" cy="84" r="2.5" fill="#D5B88E"></circle>
+              <circle cx="132" cy="79" r="3" fill="#D5B88E"></circle>
+              <circle cx="139" cy="95" r="2" fill="#D5B88E"></circle>
+            </g>
+
+            <!-- Crack Line Drawing In -->
+            <path class="anim-crack" d="M84 114 L96 122 L109 112 L120 123 L132 112 L144 122 L156 114" fill="none" stroke="#142019" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </g>
+
+          <!-- Woven Bamboo Nest Front Rim -->
+          <path d="M64 146 C64 163 89 172 120 172 C151 172 176 163 176 146 C164 153 144 156 120 156 C96 156 76 153 64 146 Z" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2" stroke-linejoin="round"></path>
+          <path d="M74 156 Q96 164 120 164 Q144 164 166 156" fill="none" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round" opacity="0.6"></path>
+        </svg>
+      </div>
+
+      <!-- Status Copy -->
+      <div class="flex flex-col items-center gap-1.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-surface/90 text-bamboo border border-bamboo/25 shadow-sm text-xs font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-bamboo anim-dot-1"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-bamboo anim-dot-2"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-bamboo anim-dot-3"></span>
+          <span class="ml-1">Menyiapkan stok kandang</span>
+        </div>
+        <h1 class="font-display font-extrabold text-2xl text-ink mt-1">Sebentar ya, lagi menetas...</h1>
+        <p class="text-base text-ink/75 max-w-[280px] leading-relaxed font-medium">
+          Kami sedang memeriksa stok telur, karkas, dan DOC terbaru langsung dari Boyolali.
+        </p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

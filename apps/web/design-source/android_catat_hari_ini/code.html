@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catat Hari Ini — Kandang Pring Android</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[884px] flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar with Menu Icon -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-soft-border h-16">
+      <div class="max-w-md mx-auto px-4 h-full flex items-center justify-between">
+        <button id="menu-open" type="button" aria-label="Buka menu" class="w-12 h-12 -ml-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="#142019" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <span class="font-display font-bold text-lg text-ink">Catat Hari Ini</span>
+        <span class="w-12" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <!-- Material 3 Modal Navigation Drawer (300px wide, Ink background) -->
+    <div id="android-drawer" class="hidden fixed inset-0 z-50">
+      <div id="drawer-overlay" class="absolute inset-0 bg-ink/60"></div>
+      <aside class="relative w-[300px] h-full bg-ink text-surface p-5 flex flex-col justify-between">
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-xl text-surface">Kandang Pring</p>
+              <p class="text-sm text-surface/75">Pak Budi</p>
+            </div>
+            <button id="menu-close" type="button" class="w-10 h-10 rounded-pill bg-surface/10 text-surface font-bold">✕</button>
+          </div>
+          <nav class="flex flex-col gap-1.5 text-base font-semibold">
+            <a href="../anyaman-pagi-android-home/AnyamanPagiAndroidHome.html" class="h-14 px-4 rounded-pill bg-lime text-ink font-bold flex items-center">Catat Hari Ini</a>
+            <a href="../anyaman-pagi-android-batches/AnyamanPagiAndroidBatches.html" class="h-14 px-4 rounded-pill text-surface hover:bg-surface/10 flex items-center">Kelompok Ayam</a>
+            <a href="../anyaman-pagi-admin-inbox-mobile/AnyamanPagiAdminInboxMobile.html" class="h-14 px-4 rounded-pill text-surface hover:bg-surface/10 flex items-center justify-between">
+              <span>Pesanan</span>
+              <span class="px-2.5 py-0.5 rounded-pill bg-lime text-ink text-xs font-bold tabular-nums">3</span>
+            </a>
+            <a href="../anyaman-pagi-android-sync/AnyamanPagiAndroidSync.html" class="h-14 px-4 rounded-pill text-surface hover:bg-surface/10 flex items-center">Riwayat Sinkron</a>
+            <a href="#" class="h-14 px-4 rounded-pill text-surface/80 hover:bg-surface/10 flex items-center">Pengaturan</a>
+          </nav>
+        </div>
+        <div class="pt-4 border-t border-surface/15 flex items-center gap-2.5 text-sm font-semibold">
+          <span class="w-2.5 h-2.5 rounded-pill bg-yolk" aria-hidden="true"></span>
+          <span>3 data menunggu sinyal</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Offline banner variant in terracotta -->
+    <div class="bg-terracotta-soft border-b-2 border-terracotta px-4 py-3">
+      <div class="max-w-md mx-auto">
+        <p class="text-base font-bold text-ink leading-snug">
+          Tidak ada sinyal. Data disimpan di HP dan dikirim otomatis nanti.
+        </p>
+      </div>
+    </div>
+
+    <main class="max-w-md mx-auto w-full px-4 py-6 flex flex-col gap-5">
+      <section class="flex flex-col items-start gap-2">
+        <p class="text-lg text-muted font-medium">Minggu, 6 Des 2026</p>
+        <h1 class="font-display font-extrabold text-3xl text-ink">Selamat pagi, Pak</h1>
+        <span class="px-4 py-1.5 rounded-pill bg-lime text-ink text-base font-bold tabular-nums">
+          7 hari berturut-turut
+        </span>
+      </section>
+
+      <!-- Three big tiles (18px+ body, pill buttons) -->
+      <section class="flex flex-col gap-4">
+        <a href="../anyaman-pagi-android-egg-entry/AnyamanPagiAndroidEggEntry.html" class="rounded-card bg-surface shadow-card p-5 flex items-center justify-between gap-4 min-h-[96px]">
+          <div>
+            <h2 class="font-display font-bold text-xl text-ink">Telur hari ini</h2>
+            <p class="text-lg font-bold text-bamboo tabular-nums">Sudah dicatat · 42 butir</p>
+          </div>
+          <span class="px-5 py-2.5 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo text-base font-bold shrink-0">Ubah</span>
+        </a>
+
+        <a href="../anyaman-pagi-android-egg-entry/AnyamanPagiAndroidEggEntry.html" class="rounded-card bg-surface shadow-card p-5 flex items-center justify-between gap-4 min-h-[96px]">
+          <div>
+            <h2 class="font-display font-bold text-xl text-ink">Ayam mati</h2>
+            <p class="text-lg font-bold text-bamboo tabular-nums">Sudah dicatat · 0 ekor</p>
+          </div>
+          <span class="px-5 py-2.5 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo text-base font-bold shrink-0">Ubah</span>
+        </a>
+
+        <a href="../anyaman-pagi-android-egg-entry/AnyamanPagiAndroidEggEntry.html" class="rounded-card bg-surface shadow-card p-5 flex items-center justify-between gap-4 min-h-[96px]">
+          <div>
+            <h2 class="font-display font-bold text-xl text-ink">Pakan diberikan (kg)</h2>
+            <p class="text-lg font-bold text-terracotta-text">Belum dicatat</p>
+          </div>
+          <span class="px-5 py-2.5 rounded-pill bg-bamboo text-surface text-base font-bold shrink-0">Catat</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const drawer = document.getElementById('android-drawer');
+    document.getElementById('menu-open').addEventListener('click', () => drawer.classList.remove('hidden'));
+    document.getElementById('menu-close').addEventListener('click', () => drawer.classList.add('hidden'));
+    document.getElementById('drawer-overlay').addEventListener('click', () => drawer.classList.add('hidden'));
+  </script>
+
+
+</body></html>

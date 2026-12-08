@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOC KUB — Kandang Pring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[884px] flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Same 64px Mobile Top Bar -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-soft-border h-16">
+      <div class="max-w-md mx-auto px-4 h-full flex items-center justify-between">
+        <a href="../anyaman-pagi-home-mobile/AnyamanPagiHomeMobile.html" aria-label="Kembali" class="w-12 h-12 -ml-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6L9 12L15 18" stroke="#142019" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <span class="font-display font-bold text-lg text-ink">Kandang Pring</span>
+        <a href="../anyaman-pagi-order-form/AnyamanPagiOrderForm.html" aria-label="Keranjang" class="relative w-12 h-12 -mr-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7H19L17.5 16.5H6.5L5 7Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="absolute top-1.5 right-1 w-5 h-5 rounded-pill bg-lime text-ink text-xs font-bold flex items-center justify-center tabular-nums">2</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto w-full px-4 py-5 flex flex-col gap-5">
+      <!-- Swipeable Photo Gallery (28px radius + Pre-order chip overlaid) -->
+      <section class="relative">
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-1">
+          <div class="relative shrink-0 w-full snap-center rounded-photo overflow-hidden shadow-card aspect-[4/3] bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRjz4ZpH8L_OvHaUtVKsKEGBz537UJh1hxTUpjB_V2oxB11i2-baySg-e2-pyOXj5nTRZleISAQvLhUUMDxKTwTTFA0vN3tT7qrSFO0Zx8PuKVHG1gHf8drSSuuxchfakCqKiY1J0meuOKEG29DQu9lAeu-_na2Fs9tY5H0nZdUK5BTcv3wh_GfzBznabE6s5XiNyaUSiMxgpFV2A0vaBzVSyqsx2tWXpI4du1ktdcpCMNjByFMjGUPak" alt="DOC KUB umur 1 hari di kotak berventilasi" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+          </div>
+          <div class="relative shrink-0 w-full snap-center rounded-photo overflow-hidden shadow-card aspect-[4/3] bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCo6arPPKEPAv_T8FaZXOdhQFuyaDDLrXN7ldJw8WFTgqOJnyOHF8lyHTH8vbJtF9uUjjrnM8wpi0iSsNkv_zmUKtC6j7t2GrMiAdGRfM_iqAMr58s7VDLY63cVVgqBQkDAk5c1DJUGkOthSNPtV4SqFgPkXGdgbeSFkkYgJry1Mq91dtkEwa4pOcxQ_54ouqvX8VyoflJHOQNZa_pvDfiI97yMvHhQ8w7l7bw2-FwFK-ejwQ" alt="Kandang pembesaran ayam KUB" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- Name, subtitle, big bold price -->
+      <section class="flex flex-col gap-2">
+        <h1 class="font-display font-extrabold text-3xl text-ink">DOC KUB</h1>
+        <p class="text-base text-muted">Umur 1 hari, sudah divaksin</p>
+        <p class="font-display font-extrabold text-3xl text-ink tabular-nums pt-1">Rp9.000 <span class="text-lg font-bold text-muted">/ ekor</span></p>
+      </section>
+
+      <!-- Three info pills with icons -->
+      <section class="flex flex-wrap gap-2.5">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-pill bg-surface shadow-card text-sm font-bold text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="13" r="5" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+            <circle cx="15.5" cy="9.5" r="3" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></circle>
+          </svg>
+          <span>Umur 1 hari</span>
+        </span>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-pill bg-surface shadow-card text-sm font-bold text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L19 6V12C19 16.5 16 19.8 12 21C8 19.8 5 16.5 5 12V6L12 3Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></path>
+          </svg>
+          <span>Sudah divaksin</span>
+        </span>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-pill bg-surface shadow-card text-sm font-bold text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="7" width="16" height="11" rx="2" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2"></rect>
+          </svg>
+          <span>Kotak berventilasi</span>
+        </span>
+      </section>
+
+      <!-- DOC siap kirim illustration + Terracotta outline notice card -->
+      <section class="rounded-card bg-surface shadow-card p-4 flex items-center gap-3.5">
+        <div class="w-24 h-20 rounded-photo bg-cream flex items-center justify-center p-1.5 shrink-0">
+          <svg viewBox="0 0 220 180" class="w-full h-full" aria-label="DOC siap kirim">
+            <ellipse cx="110" cy="154" rx="74" ry="8" fill="#EFE4CE"></ellipse>
+            <rect x="46" y="46" width="7" height="22" rx="2.5" fill="#2E6B3F"></rect>
+            <rect x="46" y="71" width="7" height="24" rx="2.5" fill="#2E6B3F"></rect>
+            <path d="M45 60 C35 57 32 50 35 46 C41 48 44 53 45 59 Z" fill="#2E6B3F"></path>
+            <path d="M54 53 C60 48 67 46 71 49 C68 54 61 55 54 54 Z" fill="#2E6B3F"></path>
+            <circle cx="88" cy="84" r="15" fill="#F6B93B" stroke="#2E6B3F" stroke-width="3"></circle>
+            <circle cx="83" cy="81" r="2.2" fill="#142019"></circle>
+            <path d="M73 84 L66 86.5 L73 89.5 Z" fill="#142019"></path>
+            <circle cx="128" cy="82" r="16.5" fill="#F6B93B" stroke="#2E6B3F" stroke-width="3"></circle>
+            <circle cx="134" cy="79" r="2.3" fill="#142019"></circle>
+            <path d="M144 82 L152 84.5 L144 87.5 Z" fill="#142019"></path>
+            <rect x="58" y="92" width="104" height="58" rx="12" fill="#D5B88E" stroke="#2E6B3F" stroke-width="3.2"></rect>
+            <rect x="54" y="88" width="112" height="14" rx="6" fill="#E6CFA8" stroke="#2E6B3F" stroke-width="3.2"></rect>
+            <circle cx="76" cy="120" r="4.5" fill="#142019"></circle>
+            <circle cx="92" cy="120" r="4.5" fill="#142019"></circle>
+            <circle cx="128" cy="120" r="4.5" fill="#142019"></circle>
+            <circle cx="144" cy="120" r="4.5" fill="#142019"></circle>
+            <rect x="99" y="112" width="22" height="16" rx="5" fill="#C8F169" stroke="#2E6B3F" stroke-width="2"></rect>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-base text-ink">DOC siap kirim</p>
+          <p class="text-sm text-muted mt-0.5 leading-relaxed">Dikemas dalam boks berventilasi aman dan siap menuju kandang mitra.</p>
+        </div>
+      </section>
+
+      <section class="rounded-card bg-terracotta-soft border-2 border-terracotta p-4">
+        <p class="text-base font-semibold text-ink leading-relaxed">
+          Hewan hidup hanya bisa diambil di kandang atau diantar kami. Tidak bisa lewat kurir online.
+        </p>
+      </section>
+
+      <!-- Harvest Date Picker -->
+      <section class="rounded-card bg-surface shadow-card p-5 flex flex-col gap-3">
+        <div>
+          <h2 class="font-display font-bold text-lg text-ink">Kapan mau diambil/diantar?</h2>
+          <p class="text-sm text-muted mt-0.5">Pilih jadwal tetas &amp; panen terdekat (1–2 minggu)</p>
+        </div>
+        <div id="harvest-dates" class="flex gap-2 overflow-x-auto pb-1">
+          <button type="button" data-date="Sen 14 Des" class="harvest-chip px-4 min-h-[44px] rounded-pill bg-lime text-ink border border-bamboo/30 font-bold text-sm shrink-0">Sen 14 Des</button>
+          <button type="button" data-date="Kam 17 Des" class="harvest-chip px-4 min-h-[44px] rounded-pill bg-cream text-ink font-semibold text-sm shrink-0">Kam 17 Des</button>
+          <button type="button" data-date="Sen 21 Des" class="harvest-chip px-4 min-h-[44px] rounded-pill bg-cream text-ink font-semibold text-sm shrink-0">Sen 21 Des</button>
+          <button type="button" data-date="Kam 24 Des" class="harvest-chip px-4 min-h-[44px] rounded-pill bg-cream text-ink font-semibold text-sm shrink-0">Kam 24 Des</button>
+        </div>
+      </section>
+
+      <!-- Pre-order Explanation Box -->
+      <section class="rounded-card bg-cream border border-soft-border p-4 flex items-start gap-3">
+        <span class="w-8 h-8 rounded-full bg-bamboo-soft text-bamboo font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">i</span>
+        <div>
+          <p class="text-sm font-bold text-ink">Kenapa pre-order?</p>
+          <p class="text-sm text-muted leading-relaxed mt-0.5">
+            DOC kami tetaskan sesuai pesanan supaya sehat dan segar.
+          </p>
+        </div>
+      </section>
+
+      <!-- Large pill quantity stepper -->
+      <section class="rounded-card bg-surface shadow-card p-5 flex items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-base text-ink">Jumlah</p>
+          <p id="doc-sub" class="text-sm text-muted tabular-nums">Rp90.000</p>
+        </div>
+        <div class="inline-flex items-center gap-3 bg-cream p-1.5 rounded-pill">
+          <button id="qty-minus" type="button" aria-label="Kurangi" class="w-12 h-12 rounded-pill bg-surface text-ink font-bold text-xl flex items-center justify-center shadow-card">−</button>
+          <span id="qty-val" class="w-10 text-center font-bold text-xl tabular-nums text-ink">10</span>
+          <button id="qty-plus" type="button" aria-label="Tambah" class="w-12 h-12 rounded-pill bg-bamboo text-surface font-bold text-xl flex items-center justify-center shadow-card">+</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full-width bamboo pill button -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-soft-border p-4">
+      <div class="max-w-md mx-auto">
+        <a href="../anyaman-pagi-order-form/AnyamanPagiOrderForm.html" class="inline-flex items-center justify-center w-full min-h-[52px] rounded-pill bg-bamboo text-surface font-bold text-base shadow-card">
+          Tambah ke pesanan
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let qty = 10;
+    const valEl = document.getElementById('qty-val');
+    const subEl = document.getElementById('doc-sub');
+    const sync = () => {
+      valEl.textContent = qty;
+      subEl.textContent = 'Rp' + (qty * 9000).toLocaleString('id-ID');
+    };
+    document.getElementById('qty-minus').addEventListener('click', () => { if (qty > 1) { qty--; sync(); } });
+    document.getElementById('qty-plus').addEventListener('click', () => { qty++; sync(); });
+
+    const chips = document.querySelectorAll('.harvest-chip');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => {
+          c.classList.remove('bg-lime', 'border', 'border-bamboo/30', 'font-bold');
+          c.classList.add('bg-cream', 'font-semibold');
+        });
+        chip.classList.remove('bg-cream', 'font-semibold');
+        chip.classList.add('bg-lime', 'border', 'border-bamboo/30', 'font-bold');
+      });
+    });
+  </script>
+
+
+</body></html>

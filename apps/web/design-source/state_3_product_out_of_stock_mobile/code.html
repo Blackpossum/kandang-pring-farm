@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State: Produk Habis — Kandang Pring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Outfit:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-40 bg-surface border-b border-soft-border h-16">
+      <div class="max-w-md mx-auto px-4 h-full flex items-center justify-between gap-2">
+        <button type="button" aria-label="Buka menu" class="w-12 h-12 -ml-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="#142019" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <span class="font-bold text-lg tracking-tight text-ink" style="font-family: &#39;Outfit&#39;, sans-serif;">Kandang Pring</span>
+        <a href="../anyaman-pagi-order-form/AnyamanPagiOrderForm.html" aria-label="Keranjang" class="relative w-12 h-12 -mr-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7H19L17.5 16.5H6.5L5 7Z" fill="#FEF0C7" stroke="#2E6B3F" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="absolute top-1.5 right-1 w-5 h-5 rounded-pill bg-lime text-ink text-xs font-bold flex items-center justify-center tabular-nums">2</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto w-full px-4 py-5 flex flex-col gap-4">
+      <div class="flex items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo block">Produk Kandang</span>
+          <h1 class="font-display font-bold text-section-mobile text-ink mt-0.5">Produk hari ini</h1>
+        </div>
+        <span class="text-sm font-medium text-muted shrink-0">Harga 6 Des 2026</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3.5 items-stretch">
+        <!-- 1. Ayam Potong Bersih (OUT OF STOCK / HABIS) -->
+        <article class="rounded-card bg-status-empty border border-soft-border p-3 flex flex-col justify-between gap-2.5">
+          <div class="flex flex-col gap-2">
+            <div class="relative rounded-photo overflow-hidden aspect-square bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp_gTPx3cRT5j8fgMlBa_Y7uCP7kYATrZbriuy8I_w7k6_V1rKwUqQHfF4Cm6EiTz1oFSg0CDbZy6NiICTxCXGRXGQ55pEDkJq_zFEW27sq2j7a2HlQWn4C4bdo2yFnIAgB6BsEpSg9SZTFVRpP4I8YrlzMkMNir0SWB7-m-KtknMgHQQO6S9qBDY3xX5HQpGmdcsO_AUaAluhj_uIPNE6OWIsG8of1erOjxO8mstNDEqyBAPvCA" alt="Ayam Potong Bersih" class="w-full h-full object-cover grayscale opacity-55">
+              <span class="absolute top-2 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Habis</span>
+            </div>
+            <h2 class="font-display font-bold text-base text-muted leading-snug">Ayam Potong Bersih</h2>
+            <p class="text-sm text-muted">Stok hari ini habis</p>
+          </div>
+          <div class="flex flex-col gap-2 pt-1">
+            <p class="font-bold text-base text-muted tabular-nums line-through">Rp65.000 / ekor</p>
+            <button id="notify-btn" type="button" class="inline-flex items-center justify-center w-full min-h-[40px] px-3 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-xs">
+              Kabari saya
+            </button>
+          </div>
+        </article>
+
+        <!-- 2. Telur Kampung Konsumsi (Available) -->
+        <article class="rounded-card bg-surface shadow-card p-3 flex flex-col justify-between gap-2.5">
+          <div class="flex flex-col gap-2">
+            <div class="relative rounded-photo overflow-hidden aspect-square bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUeu5jpmwETWQt-k97rfnZ4U15IiFZ7Q01BlQZs16TS3sMUsrZXr2dHIJAhSvwX5L9_7ZIh_fQRier2QYVzfFtkUI-JJofJ5nVDGGf9GzgK_Vv_0Bto1AifNraGhNso2s_lIE3Z30YhqYPYbgTHehMebD-5ueNUv9hXwF2HyD3yNOsYHUOTSakXaV0JqohoHjoy00Q5Q193LBG7rJsksdtcXPEm7OWcAgdIXukfRh4-uNHZy2WY2yTfxBZ6JR-VgT-" alt="Telur Kampung Konsumsi" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime text-ink border border-bamboo/25 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-bamboo shrink-0"></span>Tersedia</span>
+            </div>
+            <h2 class="font-display font-bold text-base text-ink leading-snug">Telur Kampung</h2>
+            <p class="text-sm text-muted tabular-nums">10 butir Rp28.000</p>
+          </div>
+          <div class="flex items-end justify-between gap-1 pt-1">
+            <div>
+              <p class="font-bold text-lg text-ink tabular-nums">Rp2.800</p>
+              <p class="text-sm text-muted">/ butir</p>
+            </div>
+            <button type="button" aria-label="Tambah Telur Kampung" class="w-11 h-11 rounded-pill bg-bamboo text-surface font-bold text-xl flex items-center justify-center shrink-0">+</button>
+          </div>
+        </article>
+
+        <!-- 3. Telur Tetas Fertil (OUT OF STOCK / HABIS) -->
+        <article class="rounded-card bg-status-empty border border-soft-border p-3 flex flex-col justify-between gap-2.5">
+          <div class="flex flex-col gap-2">
+            <div class="relative rounded-photo overflow-hidden aspect-square bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsamIXhAJww3HbcOSEYw5Dycp6CVu4K_T9i8QiBEIGPKbIh8EfWc6_7XqL43Z-cf73scN57CfWKavvdgjFG-OooGaeGnVuTJH7gD8fIHSEzRaDMeDoDr7ggnYtIAoN5ZVOUa6MnxHKAkI5jV7Yl_huWzjNfdQ9XD6ZmnEodTtMVFkMFyRGgG1_k5Up2rMO4QurOkFOZU17yUjybK7Thesrc5_lHUZCeXgungO7t3i5M_EHGT0xj0Qqocyr6uD-" alt="Telur Tetas Fertil" class="w-full h-full object-cover grayscale opacity-55">
+              <span class="absolute top-2 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/45 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Habis</span>
+            </div>
+            <h2 class="font-display font-bold text-base text-muted leading-snug">Telur Tetas Fertil</h2>
+            <p class="text-sm text-muted">Menunggu panen baru</p>
+          </div>
+          <div class="pt-1">
+            <button type="button" class="notify-btn-extra inline-flex items-center justify-center w-full min-h-[40px] px-3 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-xs">
+              Kabari saya
+            </button>
+          </div>
+        </article>
+
+        <!-- 4. DOC KUB (Pre-order) -->
+        <article class="rounded-card bg-surface shadow-card p-3 flex flex-col justify-between gap-2.5">
+          <div class="flex flex-col gap-1.5">
+            <div class="relative rounded-photo overflow-hidden aspect-square bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRjz4ZpH8L_OvHaUtVKsKEGBz537UJh1hxTUpjB_V2oxB11i2-baySg-e2-pyOXj5nTRZleISAQvLhUUMDxKTwTTFA0vN3tT7qrSFO0Zx8PuKVHG1gHf8drSSuuxchfakCqKiY1J0meuOKEG29DQu9lAeu-_na2Fs9tY5H0nZdUK5BTcv3wh_GfzBznabE6s5XiNyaUSiMxgpFV2A0vaBzVSyqsx2tWXpI4du1ktdcpCMNjByFMjGUPak" alt="DOC KUB" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-yolk-soft text-ink border border-yolk/60 text-xs font-bold leading-none whitespace-nowrap shadow-chip"><span class="w-1.5 h-1.5 rounded-full bg-yolk shrink-0"></span>Pre-order</span>
+            </div>
+            <h2 class="font-display font-bold text-base text-ink leading-snug mt-0.5">DOC KUB</h2>
+            <p class="text-[13px] text-muted leading-snug">Pre-order: siap 1 sampai 2 minggu</p>
+          </div>
+          <div class="flex flex-col gap-2 pt-1">
+            <p class="font-bold text-lg text-ink tabular-nums">Rp9.000 <span class="text-sm font-normal text-muted">/ ekor</span></p>
+            <a href="../anyaman-pagi-doc-detail/AnyamanPagiDocDetail.html" class="inline-flex items-center justify-center w-full min-h-[40px] px-3 rounded-pill bg-surface border-[1.5px] border-bamboo text-bamboo font-bold text-xs">
+              Pilih tanggal
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById('notify-btn');
+    btn.addEventListener('click', () => {
+      btn.textContent = 'Akan dikabari ✓';
+      btn.classList.add('bg-lime', 'text-ink');
+    });
+    document.querySelectorAll('.notify-btn-extra').forEach((b) => {
+      b.addEventListener('click', () => {
+        b.textContent = 'Akan dikabari ✓';
+        b.classList.add('bg-lime', 'text-ink');
+      });
+    });
+  </script>
+
+
+</body></html>

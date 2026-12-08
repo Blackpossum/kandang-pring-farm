@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+
+# Secrets never live in this repo (see CLAUDE.md)
+.env
+.env.*
+secrets/
+*.pem
+*.key

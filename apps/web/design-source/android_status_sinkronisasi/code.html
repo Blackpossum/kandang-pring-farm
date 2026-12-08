@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Sinkron — Kandang Pring Android</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FBF6EC',
+        eggshell: '#FBF6EC',
+        surface: '#FFFFFF',
+        ink: '#142019',
+        muted: '#5E6B62',
+        'soft-border': '#E6DFD0',
+        bamboo: '#2E6B3F',
+        'bamboo-soft': '#EAF3EC',
+        lime: '#C8F169',
+        yolk: '#F6B93B',
+        'yolk-soft': '#FEF5DE',
+        terracotta: '#E2774E',
+        'terracotta-text': '#A34724',
+        'terracotta-soft': '#FCEEE8',
+        'status-empty': '#E9E6DE'
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
+      fontSize: {
+        'hero-mobile': ['40px', { lineHeight: '1.03', letterSpacing: '-0.025em' }],
+        'hero-desktop': ['72px', { lineHeight: '1.03', letterSpacing: '-0.03em' }],
+        'section-mobile': ['30px', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'section-desktop': ['48px', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'android-giant': ['64px', { lineHeight: '1.0', letterSpacing: '-0.03em' }]
+      },
+      borderRadius: {
+        card: '24px',
+        photo: '28px',
+        btn: '9999px',
+        chip: '9999px',
+        pill: '9999px',
+        input: '16px'
+      },
+      boxShadow: {
+        card: '0 12px 36px rgba(20, 32, 25, 0.06)',
+        chip: '0 6px 20px rgba(20, 32, 25, 0.12)',
+        bar: '0 -6px 24px rgba(20, 32, 25, 0.12)'
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div class="min-h-[884px] flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-40 bg-surface border-b border-soft-border h-16">
+      <div class="max-w-md mx-auto px-4 h-full flex items-center justify-between">
+        <a href="../anyaman-pagi-android-home/AnyamanPagiAndroidHome.html" aria-label="Kembali" class="w-12 h-12 -ml-2 rounded-pill flex items-center justify-center text-ink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6L9 12L15 18" stroke="#142019" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <h1 class="font-display font-bold text-lg text-ink">Riwayat Sinkron</h1>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/40 text-xs font-bold leading-none whitespace-nowrap tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>2 menunggu</span>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto w-full px-4 py-5 flex flex-col gap-5">
+      <section class="rounded-card bg-surface shadow-card p-5 flex flex-col gap-3">
+        <h2 class="font-display font-bold text-xl text-ink">Menunggu dikirim</h2>
+        <ul class="divide-y divide-soft-border text-lg">
+          <li class="py-3 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-ink">Telur hari ini · 42 butir</p>
+              <p class="text-sm text-muted tabular-nums">07:15 WIB</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/40 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Di HP</span>
+          </li>
+          <li class="py-3 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-ink">Ayam mati · 0 ekor</p>
+              <p class="text-sm text-muted tabular-nums">07:18 WIB</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-terracotta-soft text-terracotta-text border border-terracotta/40 text-xs font-bold leading-none whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Di HP</span>
+          </li>
+        </ul>
+        <button type="button" class="w-full min-h-[56px] rounded-pill bg-bamboo text-surface font-bold text-lg mt-2">Kirim Sekarang</button>
+      </section>
+
+      <section class="rounded-card bg-surface border border-soft-border border-l-4 border-l-bamboo p-5 shadow-card flex items-center gap-3.5">
+        <span class="w-10 h-10 rounded-pill bg-bamboo-soft text-bamboo font-bold text-xl flex items-center justify-center shrink-0">✓</span>
+        <div>
+          <p class="font-display font-bold text-xl text-ink">Semua data sudah terkirim</p>
+          <p class="text-base text-muted">Tampilan saat sinyal tersambung.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
