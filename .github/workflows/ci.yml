@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API (lint, types, unit, e2e)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      # Throwaway database for e2e tests. Fake credentials, matching
+      # apps/api/test/e2e-env.ts; nothing here is a real secret.
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: kp_test
+          POSTGRES_PASSWORD: kp_test
+          POSTGRES_DB: kp_api_test
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd "pg_isready -U kp_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4 # version from packageManager in package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm prisma:generate
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - run: pnpm test
+      - run: pnpm test:e2e
