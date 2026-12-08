@@ -24,4 +24,13 @@ export class AppConfigService {
   /** Storefront origin, used for the Snap "finish" redirect. */
   readonly webBaseUrl =
     process.env.WEB_BASE_URL ?? 'https://shop.consyclestudio.site';
+
+  /** Browser origins allowed to call the API (the storefront only). */
+  readonly corsOrigins = (
+    process.env.CORS_ORIGINS ??
+    'https://shop.consyclestudio.site,https://shop-staging.consyclestudio.site'
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 }

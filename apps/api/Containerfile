@@ -1,0 +1,36 @@
+# Kandang Pring API image. Build from the repo root:
+#   podman build -f apps/api/Containerfile -t kandang-pring-api .
+# No secret is used at build time or baked in: they are mounted at runtime
+# as Podman secrets in /run/secrets.
+
+# ---- build: install, generate the Prisma client, compile, prune ----
+FROM docker.io/library/node:24-bookworm-slim AS build
+# openssl here too: Prisma picks its engine build by the OpenSSL it detects.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openssl \
+ && rm -rf /var/lib/apt/lists/*
+RUN corepack enable
+WORKDIR /repo
+# Manifests first, so dependency layers are cached until they change.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/api/package.json apps/api/
+RUN pnpm install --frozen-lockfile --filter @kandang-pring/api
+COPY apps/api apps/api
+RUN pnpm --filter @kandang-pring/api build
+# A self-contained copy with production dependencies only.
+RUN pnpm --filter @kandang-pring/api deploy --prod --legacy /out \
+ && cp -r apps/api/dist /out/dist
+
+# ---- runtime: small, non-root ----
+FROM docker.io/library/node:24-bookworm-slim
+# openssl: required by the Prisma schema engine that runs migrations.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openssl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+ENV NODE_ENV=production \
+    PORT=3000
+WORKDIR /app
+COPY --from=build --chown=node:node /out ./
+USER node
+EXPOSE 3000
+CMD ["./scripts/start.sh"]

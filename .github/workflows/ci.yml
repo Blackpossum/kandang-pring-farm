@@ -45,3 +45,12 @@ jobs:
       - run: pnpm format:check
       - run: pnpm test
       - run: pnpm test:e2e
+
+  api-image:
+    name: API image build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Build only: proves the Containerfile works on every PR. Publishing and
+      # signing the image belong to the platform's release flow.
+      - run: podman build -f apps/api/Containerfile -t kandang-pring-api:ci .

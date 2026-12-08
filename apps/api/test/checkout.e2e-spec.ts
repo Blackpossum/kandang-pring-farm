@@ -101,6 +101,27 @@ describe('Checkout (POST /orders)', () => {
     expect(order.status).toBe(OrderStatus.CANCELLED);
   });
 
+  it('limits checkouts to 10 per minute per client', async () => {
+    const product = await createProduct(t.prisma, { stock: 100 });
+    process.env.THROTTLE_DISABLED = 'false';
+    try {
+      const statuses: number[] = [];
+      for (let i = 0; i < 11; i += 1) {
+        const res = await t
+          .http()
+          .post('/orders')
+          .send(checkoutBody(product.id, 1));
+        statuses.push(res.status);
+      }
+      expect(statuses.slice(0, 10).every((status) => status === 201)).toBe(
+        true,
+      );
+      expect(statuses[10]).toBe(429);
+    } finally {
+      process.env.THROTTLE_DISABLED = 'true';
+    }
+  });
+
   it('shows the order only to the phone used at checkout', async () => {
     const product = await createProduct(t.prisma, { stock: 5 });
     const { body } = await t
