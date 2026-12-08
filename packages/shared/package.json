@@ -1,0 +1,13 @@
+{
+  "name": "@kandang-pring/shared",
+  "version": "0.0.1",
+  "private": true,
+  "description": "API contract types shared by the storefront (and later the API)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}
