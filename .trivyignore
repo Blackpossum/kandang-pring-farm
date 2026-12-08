@@ -1,0 +1,9 @@
+# Accepted image-scan findings, read by Trivy in selfhost-ci (repo root).
+# Every entry needs a reason and an expiry: after the date the scan fails
+# again, so nothing stays silenced by accident.
+
+# cross-spawn 7.0.6 (via prisma -> @prisma/dev -> foreground-child): command
+# injection on Windows only; the image runs Linux, so it is not reachable.
+# The fixed 7.1.2 is younger than the 14-day pnpm release cooldown until
+# 2026-12-13. Then: add a pnpm override cross-spawn ^7.1.2 and delete this.
+CVE-2026-137199 exp:2026-12-14
