@@ -4,6 +4,16 @@ Covers build steps 7, 8 and 10 of `docs/BUILD_BRIEF.md` on the selfhost platform
 
 Everything runs as the `selfhost` user, with rootless Podman and Quadlet units in `~/.config/containers/systemd/`. No `.env` files at any step.
 
+Images are never built on the laptop. The platform's CI (`.github/workflows/deploy.yml`, calling `Blackpossum/selfhost-ci`) builds both images, scans them, signs them and publishes them; the laptop's Podman policy refuses any image without a valid signature.
+
+| Event | What happens |
+|---|---|
+| Pull request | gitleaks, build, Trivy scan of both images; nothing published |
+| Push to `develop` | also push, cosign sign, attach SBOM, move `:staging`; the laptop's `podman-auto-update` timer deploys it within 15 minutes and rolls back if it fails to start |
+| Tag `vX.Y.Z` | the same signed digests are tagged `:prod` and `:vX.Y.Z`; the laptop deploys prod |
+
+Images: `ghcr.io/blackpossum/kandang-pring-farm/api` and `.../web`. Both sit under the `kandang-pring-farm` namespace, so the one key that `selfhost-app` registers for that name covers both. The storefront image is the same for staging and prod: Caddy writes the `API_ORIGIN` env into `index.html` and the CSP at run time.
+
 ## How the platform routes a request
 
 ```
@@ -39,27 +49,42 @@ Cloudflare tunnel (*.consyclestudio.site)
 | `deploy/setup-database.sh` | run in place |
 | `deploy/deploy-staging.sh` | run in place |
 
+These are written by hand instead of with `selfhost-app add`, because that command assumes one image per app on port 8080 with `DATABASE_URL` in the environment. This app has two images and reads its secrets from files.
+
 ## 1. Deploy staging (steps 7 and 10)
 
-As `selfhost`, from a fresh clone so nothing from a dev checkout ends up in an image:
+**One time, in this order:**
 
-```bash
-git clone --branch develop https://github.com/Blackpossum/kandang-pring-farm.git ~/builds/kandang-pring-farm
-cd ~/builds/kandang-pring-farm
-sh deploy/deploy-staging.sh
-```
+1. **Signing key**, on the laptop as your own user (it asks for sudo):
 
-The script runs seven steps and stops at the first failure. Every step is safe to run again, so a redeploy is `git pull` and the same command.
+   ```bash
+   selfhost-app rotate-key kandang-pring-farm
+   ```
 
-1. **Database.** `setup-database.sh staging` creates the `kp_api_staging` role and database in the platform postgres and replaces the `kp_database_url_staging` secret with a URL pointing there. The password is generated in the script and goes only into Postgres and the secret; it is never printed. Once the secret points at the platform postgres, later runs change nothing.
-2. **Images.** Builds `kandang-pring-api:staging` and `kandang-pring-web:staging` (the storefront bakes in the staging API URL).
+   It creates the key pair, stores the private key and its password only as the `COSIGN_PRIVATE_KEY` / `COSIGN_PASSWORD` secrets of this repo, and registers the public key in the selfhost Podman policy for `ghcr.io/blackpossum/kandang-pring-farm`.
+2. **Publish:** merge to `develop`. The `deploy` workflow pushes and signs `api:staging` and `web:staging`.
+3. **Make both packages public** (GitHub > your profile > Packages > `kandang-pring-farm/api` and `kandang-pring-farm/web` > Package settings > Change visibility), like the `hello` image, so the laptop can pull without a login. Nothing secret is in either image.
+4. **Set up the laptop**, as `selfhost`:
+
+   ```bash
+   git clone --branch develop https://github.com/Blackpossum/kandang-pring-farm.git ~/builds/kandang-pring-farm
+   cd ~/builds/kandang-pring-farm
+   sh deploy/deploy-staging.sh
+   ```
+
+The script runs seven steps and stops at the first failure. Every step is safe to run again.
+
+1. **Database.** `setup-database.sh staging` creates the `kp_api_staging` role and database in the platform postgres and replaces the `kp_database_url_staging` secret with a URL pointing there. The password is generated in the script and goes only into Postgres and the secret; it is never printed.
+2. **Images.** Pulls `api:staging` and `web:staging`; Podman refuses them unless the signature matches.
 3. **Units.** Installs the network, both units and the site file, and adds `Network=kp-staging.network` to `caddy.container` so the edge can reach the app.
 4. **API.** Starts it (migrations run on start) and waits up to 60 seconds for the health check; on failure it prints the last log lines.
-5. **Seed.** Runs the catalog seed in a throwaway Node container with the database secret mounted. The seed upserts by SKU and never resets stock.
+5. **Seed.** Runs `node dist/seed.js` inside the API container. The seed upserts by SKU and never resets stock.
 6. **Storefront and edge.** Starts the storefront and restarts the edge Caddy (a new network needs a new container; the `hello` sites are down for a second or two).
 7. **Smoke test** through Cloudflare: API health, products, the storefront, a deep link and the storefront CSP.
 
 Then open `https://shop-api-staging.consyclestudio.site/docs`: Swagger should load.
+
+**After that, every push to `develop` deploys staging by itself.** `selfhost-app deploy-now` pulls at once instead of waiting up to 15 minutes. Re-run `deploy-staging.sh` only when the files in the table above change.
 
 **If a step fails:**
 
@@ -104,31 +129,22 @@ The admin endpoints show the order too (key from the `kp_admin_api_key` secret, 
 
 Only after section 3 passes on staging.
 
-1. **Merge `develop` into `main`** through the open `develop` -> `main` PR, then tag the release from `main`:
+1. **Merge `develop` into `main`** through the open `develop` -> `main` PR.
+2. **Tag a commit that is on `develop`** (promote refuses a commit that never went through staging):
 
    ```bash
-   git checkout main && git pull --ff-only
-   git tag -s v0.1.0 -m "v0.1.0: first public release"
+   git tag v0.1.0 <commit on develop>
    git push origin v0.1.0
    ```
 
-2. **Prod files.** Copy the staging files with `staging` replaced by `prod` in names, hostnames and secrets, plus:
-   - API unit: `Network=kp-prod.network` and `Network=infra.network` (the prod database network), `Slice=selfhost-prod.slice`, image `kandang-pring-api:v0.1.0`.
-   - Web unit: `Network=kp-prod.network`, `Slice=selfhost-prod.slice`, image `kandang-pring-web:v0.1.0`.
+   The `deploy` workflow verifies the signatures and tags the same digests `:prod` and `:v0.1.0`. No rebuild.
+3. **Prod files.** Copy the staging files with `staging` replaced by `prod` in names, hostnames, secrets and image tags, plus:
+   - API unit: `Network=kp-prod.network` and `Network=infra.network` (the prod database network), `Slice=selfhost-prod.slice`.
+   - Web unit: `Network=kp-prod.network`, `Slice=selfhost-prod.slice`, `API_ORIGIN=https://shop-api.consyclestudio.site`.
    - Site file: add the two prod hosts without the `X-Robots-Tag` line.
    - `caddy.container`: add `Network=kp-prod.network`.
-3. **Database:** `sh deploy/setup-database.sh prod`.
-4. **Images** from the tag:
-
-   ```bash
-   git checkout v0.1.0
-   podman build -f apps/api/Containerfile -t kandang-pring-api:v0.1.0 .
-   podman build -f apps/web/Containerfile \
-     --build-arg VITE_API_URL=https://shop-api.consyclestudio.site \
-     -t kandang-pring-web:v0.1.0 .
-   ```
-
-5. **Start** both prod units, seed with the command from step 5 of `deploy-staging.sh` (networks `kp-prod` and `infra`, secret `kp_database_url_prod`), and restart `caddy`.
+4. **Database:** `sh deploy/setup-database.sh prod`.
+5. **Start** both prod units, seed with `podman exec kandang-pring-api-prod node dist/seed.js`, and restart `caddy`.
 6. **Midtrans:** switch the Payment Notification URL to `https://shop-api.consyclestudio.site/payments/midtrans/notification`.
 7. **Repeat the payment from section 3 on `https://shop.consyclestudio.site`.** This is the "done means" check in the brief.
 
@@ -138,5 +154,5 @@ A `deploy-prod.sh` can follow the staging script once staging has run for real.
 
 - **Health alert:** point the platform's Telegram check at `https://shop-api.consyclestudio.site/health`.
 - **Keep the laptop awake and online** for the next few days, as the brief asks.
-- **Rollback:** set `Image=` in the unit back to the previous tag and restart. Migrations only add, so an older API runs against a newer schema; if a release ever drops a column, say so in its notes.
+- **Rollback:** `podman auto-update` already rolls back an image that fails to start. To go back by hand, set `Image=` to the previous `:vX.Y.Z` tag and restart. Migrations only add (expand, then contract), so an older API runs against a newer schema.
 - **Old databases:** `kp_api_staging` and `kp_api_prod` on the system Postgres are no longer used; drop them once prod runs on the platform postgres.

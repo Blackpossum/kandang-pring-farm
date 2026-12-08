@@ -31,7 +31,7 @@ Local Postgres is a throwaway `postgres:18` Podman container (prod runs PG 18).
 
 ## Local storefront development
 
-The storefront talks to the API at `VITE_API_URL` (default `http://localhost:3000`). Start the API with `CORS_ORIGINS=http://localhost:5173` so the browser may call it, then:
+Under `vite dev` the storefront talks to the API at `VITE_API_URL` (default `http://localhost:3000`). Start the API with `CORS_ORIGINS=http://localhost:5173` so the browser may call it, then:
 
 ```bash
 pnpm --filter @kandang-pring/web dev
@@ -39,11 +39,7 @@ pnpm --filter @kandang-pring/web dev
 
 Routes: `/` home, `/produk` catalog, `/keranjang` cart, `/checkout`, `/pesanan/:code` order status. The status page trusts only the API answer, never the query string Snap redirects with.
 
-The web image is built once per environment, because Vite bakes the public API URL into the bundle; Caddy serves it with a strict Content-Security-Policy whose `connect-src` comes from `API_ORIGIN` at runtime (example unit in `apps/web/deploy/`):
-
-```bash
-podman build -f apps/web/Containerfile --build-arg VITE_API_URL=https://shop-api-staging.consyclestudio.site -t kandang-pring-web:staging .
-```
+One web image serves every environment: Caddy writes the `API_ORIGIN` env into a meta tag in `index.html` and into the Content-Security-Policy `connect-src` at run time, so the image promoted from staging to prod is the one that was tested. Images are built, scanned and signed by CI (`.github/workflows/deploy.yml`), never on the laptop.
 
 ## Deploy
 

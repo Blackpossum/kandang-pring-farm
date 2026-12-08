@@ -37,5 +37,12 @@
 
 	# Client-side routes (/produk, /pesanan/KP-...) all load index.html.
 	try_files {path} /index.html
+
+	# Fills the api-origin meta tag in index.html from API_ORIGIN, so one
+	# image serves staging and prod. Only HTML is processed; the bundles under
+	# /assets are served untouched.
+	templates {
+		mime text/html
+	}
 	file_server
 }

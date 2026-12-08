@@ -90,21 +90,5 @@ jobs:
         env:
           VITE_API_URL: https://shop-api-staging.consyclestudio.site
 
-  web-image:
-    name: Web image build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - run: >-
-          podman build -f apps/web/Containerfile
-          --build-arg VITE_API_URL=https://shop-api-staging.consyclestudio.site
-          -t kandang-pring-web:ci .
-
-  api-image:
-    name: API image build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      # Build only: proves the Containerfile works on every PR. Publishing and
-      # signing the image belong to the platform's release flow.
-      - run: podman build -f apps/api/Containerfile -t kandang-pring-api:ci .
+  # Image builds, CVE scans, signing and publishing live in deploy.yml (the
+  # platform's selfhost-ci workflows), so they are not repeated here.

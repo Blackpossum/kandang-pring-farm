@@ -1,6 +1,12 @@
 # Quadlet unit for the staging API on the selfhost platform. Installed by
 # deploy/deploy-staging.sh into ~/.config/containers/systemd/ of the selfhost
-# user. For prod: swap staging for prod in names, networks, secret, hostnames.
+# user. For prod: swap staging for prod in names, networks, secret, hostnames
+# and the image tag.
+#
+# The image is built, scanned and signed by CI (deploy.yml); Podman's policy
+# refuses it unless the signature matches the kandang-pring-farm key.
+# AutoUpdate=registry lets the platform's podman-auto-update timer pull each
+# new :staging within 15 minutes and roll back if it fails to start.
 #
 # No published port: the edge Caddy reaches this container by name on the
 # kp-staging network, and the API reaches Postgres by name on infra-staging
@@ -12,7 +18,8 @@ PartOf=selfhost.target
 After=postgres.service
 
 [Container]
-Image=localhost/kandang-pring-api:staging
+Image=ghcr.io/blackpossum/kandang-pring-farm/api:staging
+AutoUpdate=registry
 ContainerName=kandang-pring-api-staging
 Network=kp-staging.network
 Network=infra-staging.network

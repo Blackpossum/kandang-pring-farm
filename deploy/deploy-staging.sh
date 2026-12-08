@@ -1,12 +1,15 @@
 #!/bin/sh
-# Deploys (or redeploys) Kandang Pring staging on the selfhost platform.
-# Run as the selfhost user from the root of a fresh clone:
+# First-time setup of Kandang Pring staging on the selfhost platform. Run as
+# the selfhost user from the root of a clone:
 #   sh deploy/deploy-staging.sh
-# Every step is safe to run again.
+# Every step is safe to run again. Images are never built here: CI builds,
+# scans and signs them (deploy.yml), and after this setup the platform's
+# podman-auto-update timer deploys every new :staging on its own.
 set -eu
 
 UNITS="$HOME/.config/containers/systemd"
 SITES="$HOME/.config/selfhost/caddy/sites"
+IMAGE="ghcr.io/blackpossum/kandang-pring-farm"
 API_URL="https://shop-api-staging.consyclestudio.site"
 WEB_URL="https://shop-staging.consyclestudio.site"
 
@@ -15,10 +18,12 @@ step() { printf '\n== %s\n' "$1"; }
 step "1/7 database in the platform postgres"
 sh deploy/setup-database.sh staging
 
-step "2/7 build images"
-podman build -f apps/api/Containerfile -t kandang-pring-api:staging .
-podman build -f apps/web/Containerfile --build-arg VITE_API_URL="$API_URL" \
-  -t kandang-pring-web:staging .
+step "2/7 pull the signed images (Podman checks the signature)"
+for app in api web; do
+  podman pull -q "$IMAGE/$app:staging" >/dev/null ||
+    { echo "no usable $IMAGE/$app:staging: has CI published it, and did 'selfhost-app rotate-key kandang-pring-farm' run?" >&2; exit 1; }
+  echo "$app: signature OK"
+done
 
 step "3/7 install units, network and edge route"
 install -m 644 deploy/kp-staging.network "$UNITS/"
@@ -27,7 +32,7 @@ install -m 644 apps/web/deploy/kandang-pring-web-staging.container "$UNITS/"
 install -m 644 deploy/kandang-pring.caddy "$SITES/kandang-pring.caddy"
 # The edge Caddy must join the app network to reach the containers by name.
 if ! grep -q '^Network=kp-staging.network' "$UNITS/caddy.container"; then
-  sed -i '/^Network=hello.network$/a Network=kp-staging.network' "$UNITS/caddy.container"
+  sed -i '/^Network=edge.network$/a Network=kp-staging.network' "$UNITS/caddy.container"
 fi
 grep -q '^Network=kp-staging.network' "$UNITS/caddy.container" ||
   { echo "could not add kp-staging to caddy.container; add Network=kp-staging.network by hand" >&2; exit 1; }
@@ -48,15 +53,9 @@ done
 echo "API healthy."
 
 step "5/7 seed the catalog (upsert, never resets stock)"
-# A throwaway Node container: the runtime image has no tsx. It joins
-# kp-staging for package downloads and the internal infra-staging for the
-# database, and gets the URL as a mounted secret, never as text.
-podman run --rm \
-  --network kp-staging --network infra-staging \
-  --secret kp_database_url_staging,type=mount,target=kp_database_url \
-  -v "$PWD":/repo:Z -w /repo \
-  docker.io/library/node:24-bookworm-slim \
-  sh -c 'corepack enable && pnpm install --frozen-lockfile --filter @kandang-pring/api... && pnpm build:shared && pnpm --filter @kandang-pring/api exec prisma generate && pnpm --filter @kandang-pring/api db:seed'
+# Runs inside the API container, which already has the database secret and
+# the network; the compiled seed ships in the image.
+podman exec kandang-pring-api-staging node dist/seed.js
 
 step "6/7 start the storefront and reload the edge"
 systemctl --user restart kandang-pring-web-staging

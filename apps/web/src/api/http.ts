@@ -1,10 +1,9 @@
 import { HttpMethod } from '@kandang-pring/shared';
+import { readApiOrigin } from '../config/api-origin';
 import { ApiError } from './api-error';
 
 /** The only file allowed to call fetch (enforced by ESLint). */
-const API_URL = (
-  import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
-).replace(/\/$/, '');
+const API_URL = readApiOrigin();
 
 type ApiRequest = {
   /** A path built with buildPath(ApiRoute.X, ...) from the shared package. */
