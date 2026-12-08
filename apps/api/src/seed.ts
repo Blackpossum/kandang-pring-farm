@@ -1,12 +1,12 @@
-// Seeds the Kandang Pring catalog. Prices are placeholders until Erwin sets
-// the real ones. Safe to run again: it upserts by sku, refreshing name, unit
-// and price, but never resets stock or the active flag of an existing product.
+// Seeds the Kandang Pring catalog. Lives in src so it is compiled into the
+// image: on the host it runs as `node dist/seed.js` inside the API container,
+// which already has the database secret and network (no tsx, no extra image).
+// Prices are placeholders until Erwin sets the real ones. Safe to run again:
+// it upserts by sku, refreshing name, unit and price, but never resets stock
+// or the active flag of an existing product.
 import { PrismaPg } from '@prisma/adapter-pg';
-import {
-  PrismaClient,
-  ProductCategory,
-} from '../src/generated/prisma/client.js';
-import { readSecret } from '../src/config/secret-files.js';
+import { PrismaClient, ProductCategory } from './generated/prisma/client.js';
+import { readSecret } from './config/secret-files.js';
 
 type SeedProduct = {
   sku: string;

@@ -1,115 +1,114 @@
 # Deploy guide: staging, sandbox payment, prod
 
-Covers build steps 7, 8 and 10 of `docs/BUILD_BRIEF.md`: run the API and the storefront on the host, prove one real Midtrans sandbox payment end to end, then promote to prod.
+Covers build steps 7, 8 and 10 of `docs/BUILD_BRIEF.md` on the selfhost platform: run the API and the storefront, prove one real Midtrans sandbox payment end to end, then promote to prod.
 
-Everything runs as the host user that owns the Podman secrets (`selfhost`), with rootless Podman and Quadlet units under `~/.config/containers/systemd/`. No `.env` files at any step.
+Everything runs as the `selfhost` user, with rootless Podman and Quadlet units in `~/.config/containers/systemd/`. No `.env` files at any step.
+
+Images are never built on the laptop. The platform's CI (`.github/workflows/deploy.yml`, calling `Blackpossum/selfhost-ci`) builds both images, scans them, signs them and publishes them; the laptop's Podman policy refuses any image without a valid signature.
+
+| Event | What happens |
+|---|---|
+| Pull request | gitleaks, build, Trivy scan of both images; nothing published |
+| Push to `develop` | also push, cosign sign, attach SBOM, move `:staging`; the laptop's `podman-auto-update` timer deploys it within 15 minutes and rolls back if it fails to start |
+| Tag `vX.Y.Z` | the same signed digests are tagged `:prod` and `:vX.Y.Z`; the laptop deploys prod |
+
+Images: `ghcr.io/blackpossum/kandang-pring-farm/api` and `.../web`. Both sit under the `kandang-pring-farm` namespace, so the one key that `selfhost-app` registers for that name covers both. The storefront image is the same for staging and prod: Caddy writes the `API_ORIGIN` env into `index.html` and the CSP at run time.
+
+## How the platform routes a request
+
+```
+Cloudflare tunnel (*.consyclestudio.site)
+  -> edge caddy :8080, picks the site by Host header
+       sites: ~/.config/selfhost/caddy/sites/kandang-pring.caddy
+  -> kandang-pring-web-staging:8080   (network kp-staging)
+  -> kandang-pring-api-staging:3000   (network kp-staging)
+       -> postgres:5432               (network infra-staging, internal)
+```
+
+- **No Cloudflare change per app.** The tunnel already sends every `*.consyclestudio.site` host to the edge Caddy; a host without a site file gets the "Apps coming soon" page.
+- **No published ports.** Containers reach each other by name on Podman networks, like the `hello` apps.
+- **Database in the platform `postgres` container.** The Fedora system Postgres listens only on 127.0.0.1, which containers on custom networks cannot reach (`pg_isready` from such a network got no response). The internal `infra-staging` network also keeps the database unreachable from anywhere but the API.
+- **The site file does not `import sec`.** That snippet sets a one line CSP after the upstream answers, which would replace the storefront's full CSP. Each app sends its own security headers; the edge adds HSTS and `noindex` for staging.
 
 | | Staging | Prod |
 |---|---|---|
-| Storefront | `shop-staging.consyclestudio.site` -> `127.0.0.1:3201` | `shop.consyclestudio.site` -> `127.0.0.1:3200` |
-| API | `shop-api-staging.consyclestudio.site` -> `127.0.0.1:3101` | `shop-api.consyclestudio.site` -> `127.0.0.1:3100` |
+| Storefront | `shop-staging.consyclestudio.site` | `shop.consyclestudio.site` |
+| API | `shop-api-staging.consyclestudio.site` | `shop-api.consyclestudio.site` |
+| App network | `kp-staging` | `kp-prod` |
+| Database | `kp_api_staging` on `infra-staging` | `kp_api_prod` on `infra` |
 | Database secret | `kp_database_url_staging` | `kp_database_url_prod` |
 
-The prod ports are a suggestion; any free localhost ports work as long as the tunnel points at them.
+## Files
 
-## 0. Check the prerequisites
+| File | Installed to |
+|---|---|
+| `deploy/kp-staging.network` | `~/.config/containers/systemd/` |
+| `apps/api/deploy/kandang-pring-api-staging.container` | `~/.config/containers/systemd/` |
+| `apps/web/deploy/kandang-pring-web-staging.container` | `~/.config/containers/systemd/` |
+| `deploy/kandang-pring.caddy` | `~/.config/selfhost/caddy/sites/` |
+| `deploy/setup-database.sh` | run in place |
+| `deploy/deploy-staging.sh` | run in place |
 
-```bash
-podman secret ls --format '{{.Name}}' | grep '^kp_'
-```
+These are written by hand instead of with `selfhost-app add`, because that command assumes one image per app on port 8080 with `DATABASE_URL` in the environment. This app has two images and reads its secrets from files.
 
-Expect `kp_admin_api_key`, `kp_database_url_prod`, `kp_database_url_staging` and `kp_midtrans_server_key`. The database URLs must use `host.containers.internal:5432` as the host, because the API reaches Postgres from inside a container.
+## 1. Deploy staging (steps 7 and 10)
 
-Work from a fresh clone of `develop`, so nothing from a dev checkout (built files, `node_modules`) ends up in an image:
+**One time, in this order:**
 
-```bash
-git clone --branch develop https://github.com/Blackpossum/kandang-pring-farm.git ~/builds/kandang-pring-farm
-cd ~/builds/kandang-pring-farm
-```
+1. **Signing key**, on the laptop as your own user (it asks for sudo):
 
-## 1. Staging API
+   ```bash
+   selfhost-app rotate-key kandang-pring-farm
+   ```
 
-Skip the build and unit steps if the staging API from PR #8 is already running; just rebuild the image and restart (the image now includes the shared package).
+   It creates the key pair, stores the private key and its password only as the `COSIGN_PRIVATE_KEY` / `COSIGN_PASSWORD` secrets of this repo, and registers the public key in the selfhost Podman policy for `ghcr.io/blackpossum/kandang-pring-farm`.
+2. **Publish:** merge to `develop`. The `deploy` workflow pushes and signs `api:staging` and `web:staging`.
+3. **Make both packages public** (GitHub > your profile > Packages > `kandang-pring-farm/api` and `kandang-pring-farm/web` > Package settings > Change visibility), like the `hello` image, so the laptop can pull without a login. Nothing secret is in either image.
+4. **Set up the laptop**, as `selfhost`:
 
-```bash
-podman build -f apps/api/Containerfile -t kandang-pring-api:staging .
-cp apps/api/deploy/kandang-pring-api-staging.container ~/.config/containers/systemd/
-systemctl --user daemon-reload
-systemctl --user restart kandang-pring-api-staging
-```
+   ```bash
+   git clone --branch develop https://github.com/Blackpossum/kandang-pring-farm.git ~/builds/kandang-pring-farm
+   cd ~/builds/kandang-pring-farm
+   sh deploy/deploy-staging.sh
+   ```
 
-The container applies pending migrations on every start (`scripts/start.sh`), so no separate migrate step is needed.
+The script runs seven steps and stops at the first failure. Every step is safe to run again.
 
-**Seed the catalog once.** The runtime image has no `tsx`, so the seed runs in a throwaway Node container from the clone. The database secret is mounted into it, so the URL is never typed, printed or stored in a file. The seed upserts by SKU and never resets stock, so running it again is safe.
+1. **Database.** `setup-database.sh staging` creates the `kp_api_staging` role and database in the platform postgres and replaces the `kp_database_url_staging` secret with a URL pointing there. The password is generated in the script and goes only into Postgres and the secret; it is never printed.
+2. **Images.** Pulls `api:staging` and `web:staging`; Podman refuses them unless the signature matches.
+3. **Units.** Installs the network, both units and the site file, and adds `Network=kp-staging.network` to `caddy.container` so the edge can reach the app.
+4. **API.** Starts it (migrations run on start) and waits up to 60 seconds for the health check; on failure it prints the last log lines.
+5. **Seed.** Runs `node dist/seed.js` inside the API container. The seed upserts by SKU and never resets stock.
+6. **Storefront and edge.** Starts the storefront and restarts the edge Caddy (a new network needs a new container; the `hello` sites are down for a second or two).
+7. **Smoke test** through Cloudflare: API health, products, the storefront, a deep link and the storefront CSP.
 
-```bash
-podman run --rm \
-  --secret kp_database_url_staging,type=mount,target=kp_database_url \
-  -v "$PWD":/repo:Z -w /repo \
-  docker.io/library/node:24-bookworm-slim \
-  sh -c 'corepack enable && pnpm install --frozen-lockfile --filter @kandang-pring/api... && pnpm build:shared && pnpm --filter @kandang-pring/api exec prisma generate && pnpm --filter @kandang-pring/api db:seed'
-```
+Then open `https://shop-api-staging.consyclestudio.site/docs`: Swagger should load.
 
-**Check it locally:**
+**After that, every push to `develop` deploys staging by itself.** `selfhost-app deploy-now` pulls at once instead of waiting up to 15 minutes. Re-run `deploy-staging.sh` only when the files in the table above change.
 
-```bash
-curl -s http://127.0.0.1:3101/health
-curl -s http://127.0.0.1:3101/products | head -c 300; echo
-```
-
-Expect a healthy status and a JSON list of products.
-
-## 2. Staging storefront (step 10)
-
-Vite bakes the API URL into the bundle, so the image is built per environment:
+**If a step fails:**
 
 ```bash
-podman build -f apps/web/Containerfile \
-  --build-arg VITE_API_URL=https://shop-api-staging.consyclestudio.site \
-  -t kandang-pring-web:staging .
-cp apps/web/deploy/kandang-pring-web-staging.container ~/.config/containers/systemd/
-systemctl --user daemon-reload
-systemctl --user start kandang-pring-web-staging
+journalctl --user -u kandang-pring-api-staging -n 50 --no-pager
+journalctl --user -u kandang-pring-web-staging -n 50 --no-pager
+journalctl --user -u caddy -n 50 --no-pager
 ```
 
-`API_ORIGIN` in the unit must equal the `VITE_API_URL` used for the build; it becomes the only host in the page's Content-Security-Policy `connect-src`.
+## 2. Cloudflare webhook rule
 
-**Check it locally:**
+Add a WAF skip rule so bot protection never challenges Midtrans:
 
-```bash
-curl -sI http://127.0.0.1:3201/ | grep -iE 'content-security|cache-control'
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3201/pesanan/KP-20260101-0001
-```
+- Expression: `(http.host in {"shop-api-staging.consyclestudio.site" "shop-api.consyclestudio.site"} and http.request.uri.path eq "/payments/midtrans/notification" and http.request.method eq "POST")`
+- Action: Skip, with the bot fight / super bot fight and managed rules options ticked.
 
-Expect the CSP header naming the staging API, `no-cache` on the page, and `200` for the deep link (the SPA fallback).
+The skip is safe because the API checks the Midtrans signature and re-checks the status with Midtrans before it trusts a notification. No Access policy on any of the shop hostnames: buyers and Midtrans must reach them without logging in.
 
-## 3. Cloudflare
-
-1. **Tunnel routes.** In the tunnel that already serves the platform, add public hostnames:
-   - `shop-staging.consyclestudio.site` -> `http://127.0.0.1:3201`
-   - `shop-api-staging.consyclestudio.site` -> `http://127.0.0.1:3101` (skip if it exists)
-2. **No Access policy** on these hostnames: buyers and Midtrans must reach them without logging in.
-3. **WAF skip rule** for the webhook, so bot protection never challenges Midtrans:
-   - Expression: `(http.host in {"shop-api-staging.consyclestudio.site" "shop-api.consyclestudio.site"} and http.request.uri.path eq "/payments/midtrans/notification" and http.request.method eq "POST")`
-   - Action: Skip, with the bot fight / super bot fight and managed rules options ticked.
-
-   The skip is safe because the API checks the Midtrans signature and re-checks the status with Midtrans before it trusts a notification.
-
-**Check from outside:**
-
-```bash
-curl -s https://shop-api-staging.consyclestudio.site/health
-curl -sI https://shop-staging.consyclestudio.site/ | head -1
-```
-
-Then open `https://shop-api-staging.consyclestudio.site/docs` in a browser: Swagger should load.
-
-## 4. One real sandbox payment (step 8)
+## 3. One real sandbox payment (step 8)
 
 1. **Notification URL.** Midtrans sandbox dashboard, Settings > Configuration > Payment Notification URL:
    `https://shop-api-staging.consyclestudio.site/payments/midtrans/notification`
-   (Sandbox has a single URL, so it points at staging while you test and at prod after the release, see section 5.)
-2. **Buy.** Open `https://shop-staging.consyclestudio.site`, add a product to the cart, go to checkout, fill in a name and a phone such as `081234567890`, and press pay. You land on the Midtrans Snap page.
+   (Sandbox has a single URL, so it points at staging while you test and at prod after the release.)
+2. **Buy.** Open `https://shop-staging.consyclestudio.site`, add a product to the cart, check out with a name and a phone such as `081234567890`, and press pay. You land on the Midtrans Snap page.
 3. **Pay with the simulator.** Pick one:
    - **Card:** `4811 1111 1111 1114`, any future expiry, CVV `123`, OTP `112` (Midtrans' published sandbox test card).
    - **Virtual account:** choose BCA VA, copy the VA number, and pay it at `https://simulator.sandbox.midtrans.com` (Bank Transfer > BCA).
@@ -126,41 +125,34 @@ journalctl --user -u kandang-pring-api-staging -n 50 --no-pager
 
 The admin endpoints show the order too (key from the `kp_admin_api_key` secret, sent as `x-api-key`; use Swagger's Authorize button so the key stays out of your shell history).
 
-## 5. Promote to prod
+## 4. Promote to prod
 
-Only after step 4 passes on staging.
+Only after section 3 passes on staging.
 
 1. **Merge `develop` into `main`** through the open `develop` -> `main` PR.
-2. **Tag the release** from `main`:
+2. **Tag a commit that is on `develop`** (promote refuses a commit that never went through staging):
 
    ```bash
-   git checkout main && git pull --ff-only
-   git tag -s v0.1.0 -m "v0.1.0: first public release"
+   git tag v0.1.0 <commit on develop>
    git push origin v0.1.0
    ```
 
-3. **Build prod images** from the tag (sign them if the platform's release flow does):
+   The `deploy` workflow verifies the signatures and tags the same digests `:prod` and `:v0.1.0`. No rebuild.
+3. **Prod files.** Copy the staging files with `staging` replaced by `prod` in names, hostnames, secrets and image tags, plus:
+   - API unit: `Network=kp-prod.network` and `Network=infra.network` (the prod database network), `Slice=selfhost-prod.slice`.
+   - Web unit: `Network=kp-prod.network`, `Slice=selfhost-prod.slice`, `API_ORIGIN=https://shop-api.consyclestudio.site`.
+   - Site file: add the two prod hosts without the `X-Robots-Tag` line.
+   - `caddy.container`: add `Network=kp-prod.network`.
+4. **Database:** `sh deploy/setup-database.sh prod`.
+5. **Start** both prod units, seed with `podman exec kandang-pring-api-prod node dist/seed.js`, and restart `caddy`.
+6. **Midtrans:** switch the Payment Notification URL to `https://shop-api.consyclestudio.site/payments/midtrans/notification`.
+7. **Repeat the payment from section 3 on `https://shop.consyclestudio.site`.** This is the "done means" check in the brief.
 
-   ```bash
-   git checkout v0.1.0
-   podman build -f apps/api/Containerfile -t kandang-pring-api:v0.1.0 .
-   podman build -f apps/web/Containerfile \
-     --build-arg VITE_API_URL=https://shop-api.consyclestudio.site \
-     -t kandang-pring-web:v0.1.0 .
-   ```
+A `deploy-prod.sh` can follow the staging script once staging has run for real.
 
-4. **Prod units.** Copy both staging units under `-prod` names and change, in each:
-   - API (`kandang-pring-api-prod.container`): `Image=localhost/kandang-pring-api:v0.1.0`, `ContainerName=kandang-pring-api-prod`, `WEB_BASE_URL` and `CORS_ORIGINS` to `https://shop.consyclestudio.site`, the database line to `Secret=kp_database_url_prod,type=mount,target=kp_database_url,uid=1000,mode=0400`, and `PublishPort=127.0.0.1:3100:3000`.
-   - Web (`kandang-pring-web-prod.container`): `Image=localhost/kandang-pring-web:v0.1.0`, `ContainerName=kandang-pring-web-prod`, `API_ORIGIN=https://shop-api.consyclestudio.site`, and `PublishPort=127.0.0.1:3200:8080`.
+## 5. After go-live
 
-   Then `systemctl --user daemon-reload` and start both.
-5. **Seed prod** with the command from section 1, using `kp_database_url_prod` instead of `kp_database_url_staging`.
-6. **Cloudflare:** tunnel routes for `shop.consyclestudio.site` -> `:3200` and `shop-api.consyclestudio.site` -> `:3100`. The WAF rule from section 3 already covers the prod host.
-7. **Midtrans:** switch the Payment Notification URL to `https://shop-api.consyclestudio.site/payments/midtrans/notification`.
-8. **Repeat the payment from section 4 on `https://shop.consyclestudio.site`.** This is the "done means" check in the brief.
-
-## 6. After go-live
-
-- **Health alert:** point the platform's Telegram check at `https://shop-api.consyclestudio.site/health` (and the staging one if you keep it running).
+- **Health alert:** point the platform's Telegram check at `https://shop-api.consyclestudio.site/health`.
 - **Keep the laptop awake and online** for the next few days, as the brief asks.
-- **Rollback:** set `Image=` in the unit back to the previous tag and restart. Migrations only add, so an older API runs against a newer schema; if a release ever drops a column, say so in its notes.
+- **Rollback:** `podman auto-update` already rolls back an image that fails to start. To go back by hand, set `Image=` to the previous `:vX.Y.Z` tag and restart. Migrations only add (expand, then contract), so an older API runs against a newer schema.
+- **Old databases:** `kp_api_staging` and `kp_api_prod` on the system Postgres are no longer used; drop them once prod runs on the platform postgres.

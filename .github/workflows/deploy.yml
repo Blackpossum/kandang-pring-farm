@@ -1,0 +1,98 @@
+# Platform pipeline (Blackpossum/selfhost-ci), once per image:
+#   pull request     -> gitleaks, build, Trivy scan (nothing published)
+#   push to develop  -> also push :sha-<commit>, cosign sign, SBOM, move :staging
+#                       (the laptop's podman auto-update deploys staging within 15 min)
+#   tag vX.Y.Z       -> promote the same signed digest to :prod and :vX.Y.Z
+#   Monday 01:00 UTC -> rescan :prod for new CVEs
+#
+# Two images from this monorepo, both under ghcr.io/blackpossum/kandang-pring-farm/
+# so the one signing key registered for kandang-pring-farm in the laptop's
+# Podman policy covers both. Signing secrets come from
+# `selfhost-app rotate-key kandang-pring-farm` on the laptop.
+name: deploy
+
+on:
+  push:
+    branches: [develop]
+    tags: ["v*.*.*"]
+  pull_request:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build-api:
+    if: github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: read
+      packages: write
+    uses: Blackpossum/selfhost-ci/.github/workflows/build.yml@v1
+    with:
+      image: kandang-pring-farm/api
+      dockerfile: apps/api/Containerfile
+    secrets:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+
+  build-web:
+    if: github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: read
+      packages: write
+    uses: Blackpossum/selfhost-ci/.github/workflows/build.yml@v1
+    with:
+      image: kandang-pring-farm/web
+      dockerfile: apps/web/Containerfile
+    secrets:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+
+  promote-api:
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+      packages: write
+    uses: Blackpossum/selfhost-ci/.github/workflows/promote.yml@v1
+    with:
+      image: kandang-pring-farm/api
+    secrets:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+
+  promote-web:
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+      packages: write
+    uses: Blackpossum/selfhost-ci/.github/workflows/promote.yml@v1
+    with:
+      image: kandang-pring-farm/web
+    secrets:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+
+  weekly-scan-api:
+    if: github.event_name == 'schedule'
+    permissions:
+      contents: read
+      packages: read
+      issues: write
+    uses: Blackpossum/selfhost-ci/.github/workflows/weekly-scan.yml@v1
+    with:
+      image: kandang-pring-farm/api
+
+  weekly-scan-web:
+    if: github.event_name == 'schedule'
+    permissions:
+      contents: read
+      packages: read
+      issues: write
+    uses: Blackpossum/selfhost-ci/.github/workflows/weekly-scan.yml@v1
+    with:
+      image: kandang-pring-farm/web

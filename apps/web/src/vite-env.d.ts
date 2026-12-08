@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Public API origin, baked in at build time. Not a secret. */
+  /** API origin for `vite dev` only; the container sets it at run time. Not a secret. */
   readonly VITE_API_URL?: string;
 }
 
