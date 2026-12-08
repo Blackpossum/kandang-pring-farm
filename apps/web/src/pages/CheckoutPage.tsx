@@ -3,7 +3,6 @@ import { Navigate } from 'react-router';
 import { useCreateOrder } from '../api/orders';
 import { Card } from '../components/atoms/Card';
 import { Container } from '../components/atoms/Container';
-import { Grid } from '../components/atoms/Grid';
 import { Stack } from '../components/atoms/Stack';
 import { Text } from '../components/atoms/Text';
 import { SectionHeader } from '../components/molecules/SectionHeader';
@@ -44,32 +43,31 @@ export function CheckoutPage() {
   }
 
   return (
-    <Container spacing="page">
+    <Container width="reading" spacing="page">
       <Stack gap="xl">
-        <SectionHeader eyebrow="Checkout" title="Data pemesan" level={1} />
+        <SectionHeader eyebrow="Checkout" title="Pesan" level={1} />
         <QueryState
           isPending={products.isPending}
           error={products.error}
           onRetry={retry}
         >
-          <Grid layout="withAside">
-            <Stack gap="lg">
-              {createOrder.error ? (
-                <Card tone="cream" role="alert">
-                  <Text tone="danger" weight="semibold">
-                    {createOrder.error.message}
-                  </Text>
-                </Card>
-              ) : null}
-              <CheckoutForm
-                items={toOrderItems(rows)}
-                submitting={createOrder.isPending || createOrder.isSuccess}
-                disabled={overStock}
-                onSubmit={handleSubmit}
-              />
-            </Stack>
+          <Stack gap="lg">
             <CartSummary rows={rows} subtotalIdr={subtotalIdr} />
-          </Grid>
+            {createOrder.error ? (
+              <Card tone="cream" role="alert">
+                <Text tone="danger" weight="semibold">
+                  {createOrder.error.message}
+                </Text>
+              </Card>
+            ) : null}
+            <CheckoutForm
+              items={toOrderItems(rows)}
+              subtotalIdr={subtotalIdr}
+              submitting={createOrder.isPending || createOrder.isSuccess}
+              disabled={overStock}
+              onSubmit={handleSubmit}
+            />
+          </Stack>
         </QueryState>
       </Stack>
     </Container>

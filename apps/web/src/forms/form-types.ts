@@ -20,6 +20,11 @@ type BaseField<V extends FormValues> = {
   name: keyof V & string;
   label: string;
   hint?: string;
+  /**
+   * Card title for a run of fields: consecutive fields with the same section
+   * share one white card (Stitch checkout). Leave out for a plain list.
+   */
+  section?: string;
   /** Hide the field (and skip it) unless this returns true, e.g. address for delivery only. */
   visibleWhen?: (values: V) => boolean;
 };

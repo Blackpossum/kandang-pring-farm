@@ -5,6 +5,10 @@ export const BUTTON_VARIANT = {
   secondary: 'bg-surface text-bamboo shadow-card hover:bg-bamboo-soft',
   accent: 'bg-lime text-ink hover:bg-yolk',
   ghost: 'bg-transparent text-ink hover:bg-surface',
+  /** Bamboo pill with a soft shadow that floats over the page (cart). */
+  floating: 'bg-bamboo text-surface shadow-chip hover:bg-ink',
+  /** White with a 1.5px bamboo edge (Buka di Google Maps). */
+  outline: 'border-[1.5px] border-bamboo bg-surface text-bamboo hover:bg-cream',
 } as const;
 export type ButtonVariant = keyof typeof BUTTON_VARIANT;
 

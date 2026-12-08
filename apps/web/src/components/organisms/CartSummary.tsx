@@ -24,7 +24,7 @@ export function CartSummary({ rows, subtotalIdr, children }: CartSummaryProps) {
   return (
     <Card as="aside" aria-label="Ringkasan pesanan" gap="lg">
       <Heading level={2} size="title">
-        Ringkasan
+        Ringkasan pesanan
       </Heading>
       <LineItemList
         label="Isi pesanan"

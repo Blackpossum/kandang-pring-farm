@@ -2,12 +2,15 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx';
 import { TEXT_TONE, type TextTone } from './tokens';
 
+/** Sizes as Stitch sets them: 34px hero on phones, 64px on desktop. */
 const SIZE = {
-  hero: 'font-display text-hero-mobile font-extrabold md:text-[64px] md:leading-none',
-  section:
-    'font-display text-section-mobile font-extrabold md:text-section-desktop',
+  hero: 'font-display text-[34px] leading-[1.1] font-extrabold tracking-tight lg:text-[64px] lg:leading-none',
+  section: 'font-display text-section-mobile font-bold md:text-section-desktop',
+  /** Banners and feature cards (Untuk Peternak, lokasi). */
+  subsection: 'font-display text-2xl leading-tight font-bold',
   title: 'font-display text-xl leading-tight font-bold',
-  card: 'font-display text-base leading-snug font-bold',
+  /** Product card: 16px in the 2-column phone grid, 20px from md up. */
+  card: 'font-display text-base leading-snug font-bold md:text-xl md:leading-tight',
 } as const;
 
 type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {

@@ -10,6 +10,14 @@ import {
 const TEXT_LINK = {
   inline: 'font-bold underline underline-offset-2',
   subtle: 'font-semibold text-muted hover:text-bamboo',
+  /** A section link in the main navigation (same look as NavItem). */
+  nav: 'inline-flex min-h-12 items-center px-2 font-semibold text-ink hover:text-bamboo',
+  /** Bold bamboo text with an arrow (Cek area, Semua produk). */
+  action:
+    'inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-bamboo hover:underline underline-offset-4',
+  /** White bold text link on the bamboo hero (Untuk Peternak). */
+  onDark:
+    'inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-surface hover:underline underline-offset-4 lg:min-h-12 lg:text-base',
 } as const;
 
 export type LinkLook =

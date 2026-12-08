@@ -34,6 +34,7 @@ export const CHECKOUT_FIELDS: FieldConfig<CheckoutValues>[] = [
   {
     type: FormFieldType.Text,
     name: 'customerName',
+    section: 'Data pemesan',
     label: 'Nama',
     autoComplete: 'name',
     maxLength: FieldLimit.CustomerNameMax,
@@ -41,6 +42,7 @@ export const CHECKOUT_FIELDS: FieldConfig<CheckoutValues>[] = [
   {
     type: FormFieldType.Tel,
     name: 'phone',
+    section: 'Data pemesan',
     label: 'Nomor HP (WhatsApp)',
     hint: 'Dipakai untuk konfirmasi dan untuk melihat status pesanan.',
     autoComplete: 'tel',
@@ -50,6 +52,7 @@ export const CHECKOUT_FIELDS: FieldConfig<CheckoutValues>[] = [
   {
     type: FormFieldType.Email,
     name: 'email',
+    section: 'Data pemesan',
     label: 'Email (opsional)',
     autoComplete: 'email',
     maxLength: FieldLimit.EmailMax,
@@ -57,6 +60,7 @@ export const CHECKOUT_FIELDS: FieldConfig<CheckoutValues>[] = [
   {
     type: FormFieldType.ChoiceCards,
     name: 'deliveryMethod',
+    section: 'Cara terima',
     label: 'Cara terima pesanan',
     options: [
       {
@@ -77,6 +81,7 @@ export const CHECKOUT_FIELDS: FieldConfig<CheckoutValues>[] = [
   {
     type: FormFieldType.TextArea,
     name: 'address',
+    section: 'Cara terima',
     label: 'Alamat pengantaran',
     autoComplete: 'street-address',
     maxLength: FieldLimit.AddressMax,

@@ -21,3 +21,15 @@ const DATE_TIME = new Intl.DateTimeFormat(Locale.Language, {
 export function formatDateTime(iso: string): string {
   return `${DATE_TIME.format(new Date(iso))} ${Locale.TimeZoneLabel}`;
 }
+
+const DATE = new Intl.DateTimeFormat(Locale.Language, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: Locale.TimeZone,
+});
+
+/** "9 Des 2026": a calendar date in farm time (the "Harga per" line). */
+export function formatDate(date: Date): string {
+  return DATE.format(date);
+}

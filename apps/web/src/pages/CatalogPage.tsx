@@ -12,6 +12,7 @@ import {
   CategoryFilter,
   type CategoryFilterValue,
 } from '../components/organisms/CategoryFilter';
+import { FloatingCart } from '../components/organisms/FloatingCart';
 import { ProductGrid } from '../components/organisms/ProductGrid';
 import { QueryState } from '../components/organisms/QueryState';
 import { usePageTitle } from './use-page-title';
@@ -83,6 +84,7 @@ export function CatalogPage() {
           ))}
         </QueryState>
       </Stack>
+      <FloatingCart />
     </Container>
   );
 }

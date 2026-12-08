@@ -37,6 +37,8 @@ type IllustrationProps = {
   size?: keyof typeof SIZE;
   /** On a rounded cream tile, as in list rows and option cards. */
   framed?: boolean;
+  /** Centered in a large cream box (empty cart, Stitch state 2). */
+  boxed?: boolean;
   /** Gentle pulse while something loads. */
   pulsing?: boolean;
   /** Empty (decorative) by default; pass it when the picture carries meaning. */
@@ -47,6 +49,7 @@ export function Illustration({
   name,
   size = 'md',
   framed = false,
+  boxed = false,
   pulsing = false,
   alt = '',
 }: IllustrationProps) {
@@ -60,6 +63,7 @@ export function Illustration({
         'shrink-0',
         SIZE[size],
         framed && 'rounded-input bg-cream',
+        boxed && 'h-40 w-48 rounded-2xl bg-cream object-contain p-3',
         pulsing && 'animate-pulse',
       )}
     />

@@ -15,6 +15,10 @@ export function List({ gap = 'sm', ...rest }: ListProps) {
 const ITEM = {
   /** Label left, value right, on one baseline (line items, totals). */
   row: 'flex items-baseline justify-between gap-3',
+  /** Label left, badge right, centered on each other (stock rows). */
+  center: 'flex items-center justify-between gap-3',
+  /** A dot (or icon) then text, as in the Untuk Peternak bullets. */
+  bullet: 'flex items-center gap-2',
   /** Free content (cards inside a list). */
   block: '',
 } as const;
