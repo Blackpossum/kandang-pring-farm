@@ -52,6 +52,8 @@ type StackProps = HTMLAttributes<HTMLElement> & {
   justify?: keyof typeof JUSTIFY;
   size?: keyof typeof SIZE;
   scroll?: keyof typeof SCROLL;
+  /** Items that do not fit move to the next line whole, instead of breaking their text. */
+  wrap?: boolean;
   visible?: keyof typeof VISIBLE;
   children: ReactNode;
 };
@@ -65,6 +67,7 @@ export function Stack({
   justify = 'start',
   size = 'auto',
   scroll = 'none',
+  wrap = false,
   visible = 'always',
   ...rest
 }: StackProps) {
@@ -77,6 +80,7 @@ export function Stack({
         JUSTIFY[justify],
         SIZE[size],
         SCROLL[scroll],
+        wrap && 'flex-wrap',
         VISIBLE[visible],
       )}
       {...rest}

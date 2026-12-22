@@ -41,7 +41,7 @@ export function HomeProducts({ products }: { products: ProductDto[] }) {
     >
       <Stack gap="xl">
         <CategoryFilter value={filter} onChange={setFilter} />
-        <Stack direction="row" justify="between" align="end" gap="lg">
+        <Stack direction="row" justify="between" align="end" gap="lg" wrap>
           <SectionHeader
             eyebrow="Produk kandang"
             title="Produk hari ini"
