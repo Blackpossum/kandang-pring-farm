@@ -15,8 +15,6 @@ const TONE = {
   },
   fatal: { pill: 'bg-fatal text-surface', dot: 'bg-fatal-dot' },
   info: { pill: 'bg-info-soft text-info-text', dot: 'bg-info' },
-  /** On the bamboo hero tile. */
-  onDark: { pill: 'bg-ink text-surface', dot: 'bg-lime' },
 } as const;
 export type BadgeTone = keyof typeof TONE;
 

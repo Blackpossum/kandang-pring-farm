@@ -2,7 +2,6 @@ import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import {
   type ButtonLook,
-  type IconButtonSize,
   buttonClasses,
   iconButtonClasses,
 } from './button-styles';
@@ -22,7 +21,7 @@ const TEXT_LINK = {
 
 export type LinkLook =
   | ({ appearance: 'button' } & ButtonLook)
-  | { appearance: 'icon'; size?: IconButtonSize }
+  | { appearance: 'icon' }
   | { appearance: keyof typeof TEXT_LINK };
 
 type LinkProps = Omit<
@@ -43,7 +42,7 @@ function classesFor(look: LinkLook): string {
     case 'button':
       return buttonClasses(look);
     case 'icon':
-      return iconButtonClasses('ghost', look.size ?? 'md');
+      return iconButtonClasses('ghost', 'md');
     default:
       return TEXT_LINK[look.appearance];
   }

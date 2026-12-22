@@ -5,8 +5,6 @@ const PATHS = {
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   arrowRight: <path d="M5 12h14m-6-6 6 6-6 6" />,
-  close: <path d="M6 6l12 12M18 6 6 18" />,
-  check: <path d="m5 12 5 5 9-10" />,
   tag: (
     <>
       <path d="M3 12V4h8l9 9-8 8z" />

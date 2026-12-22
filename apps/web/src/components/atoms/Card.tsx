@@ -91,29 +91,19 @@ function CardHeader({ children }: { children: ReactNode }) {
   );
 }
 
-const MEDIA_RATIO = {
-  square: 'aspect-square',
-  /** Product photo: square in the phone grid, 4:3 from md up (Stitch). */
-  product: 'aspect-square md:aspect-[4/3]',
-} as const;
-
-/** Photo or art area on cream, with an optional badge in the top-left corner. */
+/**
+ * Product photo on cream, with an optional badge in the top-left corner:
+ * square in the phone grid, 4:3 from md up (Stitch).
+ */
 function CardMedia({
   overlay,
-  ratio = 'square',
   children,
 }: {
   overlay?: ReactNode;
-  ratio?: keyof typeof MEDIA_RATIO;
   children: ReactNode;
 }) {
   return (
-    <div
-      className={cx(
-        'relative flex items-center justify-center overflow-hidden rounded-photo bg-cream',
-        MEDIA_RATIO[ratio],
-      )}
-    >
+    <div className="relative flex items-center justify-center overflow-hidden rounded-photo bg-cream aspect-square md:aspect-[4/3]">
       {children}
       {overlay ? (
         <span className="absolute top-2 left-2 rounded-pill shadow-chip md:top-3 md:left-3">
@@ -125,17 +115,9 @@ function CardMedia({
 }
 
 /** Main content, stacked and left-aligned, taking the free height. */
-function CardBody({
-  gap = 'xs',
-  children,
-}: {
-  gap?: Gap;
-  children: ReactNode;
-}) {
+function CardBody({ children }: { children: ReactNode }) {
   return (
-    <div className={cx('flex flex-1 flex-col items-start', GAP[gap])}>
-      {children}
-    </div>
+    <div className="flex flex-1 flex-col items-start gap-1">{children}</div>
   );
 }
 

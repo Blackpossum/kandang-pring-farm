@@ -26,7 +26,7 @@ export function BreedersAndLocation() {
   return (
     <Container as="section" spacing="section" aria-label="Peternak dan lokasi">
       <Grid layout="feature">
-        <GridItem colSpan={7}>
+        <GridItem span="main">
           <Card as="article" tone="ink" padding="lg" id={HomeSection.Breeders}>
             <Grid layout="split">
               <Stack gap="lg" align="start">
@@ -65,7 +65,7 @@ export function BreedersAndLocation() {
             </Grid>
           </Card>
         </GridItem>
-        <GridItem colSpan={5}>
+        <GridItem span="side">
           <Card
             as="article"
             padding="lg"

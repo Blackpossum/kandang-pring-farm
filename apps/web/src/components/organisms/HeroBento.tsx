@@ -58,27 +58,27 @@ export function HeroBento({ products }: { products: ProductDto[] }) {
     <Container as="section" spacing="hero" aria-label="Sorotan">
       <Stack gap="md">
         <Grid layout="bento">
-          <GridItem from="xl" colSpan={6} rowSpan={2}>
+          <GridItem span="half" tall>
             <HeroHeadline
               ctaTo={WebRoute.Catalog}
               breedersTo={sectionHref(HomeSection.Breeders)}
               photo={heroPhoto}
             />
           </GridItem>
-          <GridItem from="xl" colSpan={3} rowSpan={2} desktopOnly>
+          <GridItem span="quarter" tall desktopOnly>
             <Card radius="photo" padding="none">
               <Photo src={heroPhoto} alt={HERO_PHOTO_ALT} priority />
             </Card>
           </GridItem>
           {featured ? (
-            <GridItem from="xl" colSpan={3} desktopOnly>
+            <GridItem span="quarter" desktopOnly>
               <PriceTile product={featured} to={WebRoute.Catalog} />
             </GridItem>
           ) : null}
-          <GridItem from="xl" colSpan={3} desktopOnly>
+          <GridItem span="quarter" desktopOnly>
             <StockTodayTile products={products.slice(0, STOCK_TILE_ROWS)} />
           </GridItem>
-          <GridItem from="xl" colSpan={6} desktopOnly>
+          <GridItem span="half" desktopOnly>
             <InfoTile
               icons={['scooter']}
               {...DELIVERY}
@@ -92,7 +92,7 @@ export function HeroBento({ products }: { products: ProductDto[] }) {
               }
             />
           </GridItem>
-          <GridItem from="xl" colSpan={6} desktopOnly>
+          <GridItem span="half" desktopOnly>
             <InfoTile icons={['qris', 'bank', 'wallet']} {...PAYMENT} />
           </GridItem>
         </Grid>

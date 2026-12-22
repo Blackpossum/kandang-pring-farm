@@ -17,7 +17,7 @@ type IconButtonProps = Omit<
   size?: IconButtonSize;
 };
 
-/** Button + Icon: the round controls (add, plus, minus, close). */
+/** Button + Icon: the round controls (plus, minus). */
 export function IconButton({
   icon,
   label,

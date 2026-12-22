@@ -32,7 +32,7 @@ export function SiteHeader() {
             to={WebRoute.Home}
             aria-label="Kandang Pring, beranda"
           >
-            <Logo tagline />
+            <Logo />
           </Link>
           <Stack
             as="nav"

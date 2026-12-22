@@ -4,7 +4,6 @@ import { Text } from '../atoms/Text';
 
 const LAYOUT = {
   inline: { direction: 'row', gap: 'xs', align: 'baseline' },
-  stacked: { direction: 'column', gap: 'none', align: 'start' },
   /** Stacked in the phone grid, one line from md up (Stitch product card). */
   responsive: { direction: 'responsive', gap: 'xs', align: 'baseline' },
 } as const;
@@ -12,8 +11,8 @@ const LAYOUT = {
 type UnitPriceProps = {
   amount: number;
   unit: string;
-  size?: 'sm' | 'md' | 'lg' | 'display';
-  layout?: keyof typeof LAYOUT;
+  size?: 'sm' | 'md' | 'display';
+  layout: keyof typeof LAYOUT;
 };
 
 /** "Rp85.000 / ekor": a price always shown with its unit. */
@@ -21,7 +20,7 @@ export function UnitPrice({
   amount,
   unit,
   size = 'md',
-  layout = 'stacked',
+  layout,
 }: UnitPriceProps) {
   const { direction, gap, align } = LAYOUT[layout];
   return (
