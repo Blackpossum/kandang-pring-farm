@@ -10,8 +10,8 @@ export function HarvestNote() {
       <Stack direction="row" gap="lg" align="center">
         <Illustration name="freshHarvest" size="thumb" framed />
         <Text size="statement" weight="bold">
-          Dipanen pagi hari. Bobot hidup dan bobot potong berbeda; setiap
-          pesanan kami cek dulu sesuai stok kandang.
+          Dipanen pagi hari. Bobot hidup dan bobot potong berbeda. Stok langsung
+          kami sisihkan begitu kamu memesan.
         </Text>
       </Stack>
     </Card>
