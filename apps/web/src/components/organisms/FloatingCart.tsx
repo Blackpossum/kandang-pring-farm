@@ -14,7 +14,8 @@ import { Text } from '../atoms/Text';
 export function FloatingCart() {
   const { count } = useCart();
   const { rows, subtotalIdr } = useCartView();
-  if (count === 0) return null;
+  // Not `count`: it is known before the products (and so the prices) are.
+  if (rows.length === 0) return null;
   return (
     <Floating>
       <Link

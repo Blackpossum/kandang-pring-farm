@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useProducts } from '../api/products';
 import { BreedersAndLocation } from '../components/organisms/BreedersAndLocation';
 import { ClosingBanner } from '../components/organisms/ClosingBanner';
@@ -12,6 +13,13 @@ import { usePageTitle } from './use-page-title';
 export function HomePage() {
   usePageTitle();
   const { data = [], isPending, error, refetch } = useProducts();
+  // On a page load at "/#lokasi" the browser looks for the section before the
+  // products are in, when it does not exist yet; so jump once they are.
+  useEffect(() => {
+    if (!isPending) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    }
+  }, [isPending]);
   function retry() {
     void refetch();
   }

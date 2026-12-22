@@ -141,7 +141,10 @@ function CardBody({
 
 const FOOTER_ALIGN = { end: 'items-end', center: 'items-center' } as const;
 
-/** Bottom row: usually a price or total on the left, actions on the right. */
+/**
+ * Bottom row: usually a price or total on the left, actions on the right.
+ * It wraps, because a price plus a stepper is wider than a phone grid card.
+ */
 function CardFooter({
   align = 'center',
   children,
@@ -150,7 +153,12 @@ function CardFooter({
   children: ReactNode;
 }) {
   return (
-    <div className={cx('flex justify-between gap-2', FOOTER_ALIGN[align])}>
+    <div
+      className={cx(
+        'flex flex-wrap justify-between gap-2',
+        FOOTER_ALIGN[align],
+      )}
+    >
       {children}
     </div>
   );
