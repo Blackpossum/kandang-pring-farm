@@ -1,4 +1,8 @@
-import { ProductCategory, type ProductDto } from '@kandang-pring/shared';
+import {
+  PRODUCT_CATEGORIES,
+  ProductCategory,
+  type ProductDto,
+} from '@kandang-pring/shared';
 import ayamKubHidup from '../assets/photos/ayam-kub-hidup.webp';
 import ayamPotongBersih from '../assets/photos/ayam-potong-bersih.webp';
 import docKub from '../assets/photos/doc-kub.webp';
@@ -33,7 +37,8 @@ const DOC: ProductMedia = {
 
 /**
  * Per product, by SKU, because the API has no image or description field
- * yet. A product added later without an entry still gets its category's.
+ * yet. A product added later without an entry gets its category's photo and
+ * general description, never another product's ("5 betina + 1 jantan").
  */
 const BY_SKU: Record<string, ProductMedia> = {
   'KUB-KARKAS': CARCASS,
@@ -65,5 +70,8 @@ const BY_CATEGORY: Record<ProductCategory, ProductMedia> = {
 };
 
 export function productMedia(product: ProductDto): ProductMedia {
-  return BY_SKU[product.sku] ?? BY_CATEGORY[product.category];
+  const known = BY_SKU[product.sku];
+  if (known) return known;
+  const category = PRODUCT_CATEGORIES.find(({ id }) => id === product.category);
+  return { ...BY_CATEGORY[product.category], blurb: category?.blurb ?? '' };
 }
