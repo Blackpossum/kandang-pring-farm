@@ -11,3 +11,8 @@ allowBuilds:
   prisma: true
   # Usage telemetry pulled in by swagger-ui-dist: denied on purpose.
   '@scarf/scarf': false
+
+# cross-spawn 7.0.6 (via prisma -> @prisma/dev -> foreground-child) has
+# CVE-2026-137199. Drop this once Prisma's own tree resolves to 7.1.2 or later.
+overrides:
+  cross-spawn: ^7.1.2
