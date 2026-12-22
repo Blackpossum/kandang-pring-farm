@@ -130,7 +130,7 @@ The skip is safe because the API checks the Midtrans signature and re-checks the
    (Sandbox has a single URL, so it points at staging while you test and at prod after the release.)
 2. **Buy.** Open `https://shop-staging.consyclestudio.site`, add a product to the cart, check out with a name and a phone such as `081234567890`, and press pay. You land on the Midtrans Snap page.
 3. **Pay with the simulator.** Pick one:
-   - **Card:** `4811 1111 1111 1114`, any future expiry, CVV `123`, OTP `112` (Midtrans' published sandbox test card).
+   - **Card:** `4811 1111 1111 1114`, any future expiry, CVV `123`, OTP `112233` (Midtrans' published sandbox test card).
    - **Virtual account:** choose BCA VA, copy the VA number, and pay it at `https://simulator.sandbox.midtrans.com` (Bank Transfer > BCA).
 4. **Back on the shop.** Snap redirects to `/pesanan/KP-...`. Within about 5 seconds the order shows **Pembayaran diterima** with a **Dibayar** badge. The page never trusts the redirect's query string; the status comes from the API after the webhook.
 
