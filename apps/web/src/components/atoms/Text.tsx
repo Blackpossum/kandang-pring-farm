@@ -9,7 +9,6 @@ const SIZE = {
   sm: 'text-sm',
   md: 'text-base',
   lead: 'text-base md:text-lg',
-  lg: 'text-lg',
   /** A step label (Cara pesan). */
   step: 'text-lg md:text-xl',
   /** A short bold statement in the display face (the harvest note). */

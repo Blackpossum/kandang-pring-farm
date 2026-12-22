@@ -2,7 +2,6 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/plus-jakarta-sans';
 @import '@fontsource/outfit/700.css';
-@import '@fontsource/outfit/800.css';
 
 /*
  * Design tokens, taken once from the Google Stitch export
@@ -24,7 +23,6 @@
   --color-terracotta: #e2774e;
   --color-terracotta-text: #a34724;
   --color-terracotta-soft: #fceee8;
-  --color-status-empty: #e9e6de;
 
   /* Status badge standard: warning, fatal and info roles. */
   --color-warning: #d98200;
@@ -40,12 +38,6 @@
   --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
   --font-wordmark: 'Outfit', sans-serif;
 
-  --text-hero-mobile: 40px;
-  --text-hero-mobile--line-height: 1.03;
-  --text-hero-mobile--letter-spacing: -0.025em;
-  --text-hero-desktop: 72px;
-  --text-hero-desktop--line-height: 1.03;
-  --text-hero-desktop--letter-spacing: -0.03em;
   --text-section-mobile: 30px;
   --text-section-mobile--line-height: 1.1;
   --text-section-mobile--letter-spacing: -0.02em;
@@ -60,7 +52,6 @@
 
   --shadow-card: 0 12px 36px rgba(20, 32, 25, 0.06);
   --shadow-chip: 0 6px 20px rgba(20, 32, 25, 0.12);
-  --shadow-bar: 0 -6px 24px rgba(20, 32, 25, 0.12);
 }
 
 @layer base {

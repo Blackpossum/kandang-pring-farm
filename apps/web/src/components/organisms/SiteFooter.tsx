@@ -16,7 +16,7 @@ export function SiteFooter() {
           gap="md"
         >
           <Stack gap="xs">
-            <Logo tagline />
+            <Logo />
             <Text size="sm" tone="muted">
               Peternakan kecil Ayam Kampung KUB di Boyolali, Jawa Tengah.
             </Text>

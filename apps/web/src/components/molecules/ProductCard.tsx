@@ -32,13 +32,10 @@ export function ProductCard({
   const soldOut = product.stock <= 0;
   return (
     <Card as="article" padding="product" layout="spread" gap="md">
-      <Card.Media
-        ratio="product"
-        overlay={<StockBadge stock={product.stock} />}
-      >
+      <Card.Media overlay={<StockBadge stock={product.stock} />}>
         <Photo src={photo} alt={alt} treatment={soldOut ? 'muted' : 'none'} />
       </Card.Media>
-      <Card.Body gap="xs">
+      <Card.Body>
         <Heading level={3} size="card">
           {product.name}
         </Heading>

@@ -21,7 +21,6 @@ export const TEXT_TONE = {
   muted: 'text-muted',
   inverse: 'text-surface',
   inverseSoft: 'text-surface/90',
-  bamboo: 'text-bamboo',
   lime: 'text-lime',
   danger: 'text-terracotta-text',
   inherit: '',

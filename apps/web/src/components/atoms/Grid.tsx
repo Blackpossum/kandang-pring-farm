@@ -24,8 +24,6 @@ const LAYOUT = {
    * price or a product name, so smaller screens get the phone hero.
    */
   bento: 'grid gap-4 xl:grid-cols-12 xl:grid-rows-[260px_260px_120px]',
-  /** Two columns of label and value. */
-  pairs: 'grid grid-cols-2 gap-x-4 gap-y-2',
 } as const;
 
 type GridProps = HTMLAttributes<HTMLElement> & {
@@ -38,59 +36,38 @@ export function Grid({ as: Element = 'div', layout, ...rest }: GridProps) {
   return <Element className={LAYOUT[layout]} {...rest} />;
 }
 
-/**
- * Span classes per breakpoint, written out in full so Tailwind finds them.
- * Most 12-column grids split at lg; the hero bento splits at xl.
- */
-const COL_SPAN = {
-  lg: {
-    3: 'lg:col-span-3',
-    5: 'lg:col-span-5',
-    6: 'lg:col-span-6',
-    7: 'lg:col-span-7',
-    12: 'lg:col-span-12',
-    full: 'col-span-full',
-  },
-  xl: {
-    3: 'xl:col-span-3',
-    5: 'xl:col-span-5',
-    6: 'xl:col-span-6',
-    7: 'xl:col-span-7',
-    12: 'xl:col-span-12',
-    full: 'col-span-full',
-  },
+/** Written out in full so Tailwind finds the classes. */
+const SPAN = {
+  /** The feature grid: 7 and 5 of 12 columns from lg up. */
+  main: 'lg:col-span-7',
+  side: 'lg:col-span-5',
+  /** The hero bento: 6 and 3 of 12 columns from xl up. */
+  half: 'xl:col-span-6',
+  quarter: 'xl:col-span-3',
 } as const;
-const ROW_SPAN = {
-  lg: { 1: '', 2: 'lg:row-span-2' },
-  xl: { 1: '', 2: 'xl:row-span-2' },
-} as const;
-const WIDE_ONLY = { lg: 'hidden lg:grid', xl: 'hidden xl:grid' } as const;
-type Breakpoint = keyof typeof COL_SPAN;
 
 type GridItemProps = {
-  colSpan: keyof (typeof COL_SPAN)['lg'];
-  rowSpan?: keyof (typeof ROW_SPAN)['lg'];
-  /** Where the spans start; match the Grid's layout (xl for the bento). */
-  from?: Breakpoint;
-  /** Only shown from the `from` breakpoint up (desktop bento tiles). */
+  span: keyof typeof SPAN;
+  /** Two rows high (bento only). */
+  tall?: boolean;
+  /** Only shown from xl up (desktop bento tiles). */
   desktopOnly?: boolean;
   children: ReactNode;
 };
 
-/** A cell of a 12-column Grid; spans apply from `from` up, smaller screens stack. */
+/** A cell of a 12-column Grid; smaller screens stack. */
 export function GridItem({
-  colSpan,
-  rowSpan = 1,
-  from = 'lg',
+  span,
+  tall = false,
   desktopOnly = false,
   children,
 }: GridItemProps) {
   return (
     <div
       className={cx(
-        COL_SPAN[from][colSpan],
-        ROW_SPAN[from][rowSpan],
-        desktopOnly ? WIDE_ONLY[from] : 'grid',
+        SPAN[span],
+        tall && 'xl:row-span-2',
+        desktopOnly ? 'hidden xl:grid' : 'grid',
       )}
     >
       {children}

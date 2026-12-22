@@ -21,9 +21,7 @@ const ALIGN = {
 
 const JUSTIFY = {
   start: 'justify-start',
-  center: 'justify-center',
   between: 'justify-between',
-  end: 'justify-end',
 } as const;
 
 const SIZE = {
@@ -54,7 +52,6 @@ type StackProps = HTMLAttributes<HTMLElement> & {
   justify?: keyof typeof JUSTIFY;
   size?: keyof typeof SIZE;
   scroll?: keyof typeof SCROLL;
-  wrap?: boolean;
   visible?: keyof typeof VISIBLE;
   children: ReactNode;
 };
@@ -68,7 +65,6 @@ export function Stack({
   justify = 'start',
   size = 'auto',
   scroll = 'none',
-  wrap = false,
   visible = 'always',
   ...rest
 }: StackProps) {
@@ -81,7 +77,6 @@ export function Stack({
         JUSTIFY[justify],
         SIZE[size],
         SCROLL[scroll],
-        wrap && 'flex-wrap',
         VISIBLE[visible],
       )}
       {...rest}
