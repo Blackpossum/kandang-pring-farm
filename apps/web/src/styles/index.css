@@ -64,6 +64,11 @@
 }
 
 @layer base {
+  /* Section links stop below the sticky header (72px), not under it. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-cream font-sans text-ink antialiased;
   }

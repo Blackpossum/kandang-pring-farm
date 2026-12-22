@@ -14,7 +14,8 @@ export type HomeSection = (typeof HomeSection)[keyof typeof HomeSection];
 
 /**
  * "/#produk": a plain href, not a router link. On the home page the browser
- * just jumps to the section; from any other page it loads home there.
+ * just jumps to the section; from any other page home loads first and then
+ * HomePage does the jump.
  */
 export function sectionHref(section: HomeSection): string {
   return `${WebRoute.Home}#${section}`;
