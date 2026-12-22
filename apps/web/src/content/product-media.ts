@@ -8,6 +8,7 @@ import ayamPotongBersih from '../assets/photos/ayam-potong-bersih.webp';
 import docKub from '../assets/photos/doc-kub.webp';
 import indukanKubPaket from '../assets/photos/indukan-kub-paket.webp';
 import kandangPembesaran from '../assets/photos/kandang-pembesaran.webp';
+import programmerKandang from '../assets/photos/programmer-kandang.webp';
 import telurKampung from '../assets/photos/telur-kampung.webp';
 import telurTetasFertil from '../assets/photos/telur-tetas-fertil.webp';
 
@@ -60,6 +61,12 @@ const BY_SKU: Record<string, ProductMedia> = {
     blurb: 'Pejantan untuk indukan',
   },
   'KUB-DOC': DOC,
+  // A joke by Erwin: the product itself is created through the admin API.
+  'KUB-PROGRAMMER': {
+    photo: programmerKandang,
+    alt: 'Programmer Kandang Pring berkacamata dan berkemeja biru tua',
+    blurb: 'Bisa ngoding, belum bisa bertelur',
+  },
 };
 
 const BY_CATEGORY: Record<ProductCategory, ProductMedia> = {
