@@ -32,7 +32,7 @@ export function HeroHeadline({ ctaTo, breedersTo, photo }: HeroHeadlineProps) {
           diambil atau diantar.
         </Text>
       </Stack>
-      <Stack direction="row" gap="lg" align="center">
+      <Stack direction="row" gap="lg" align="center" wrap>
         <Link look={{ appearance: 'button', variant: 'secondary' }} to={ctaTo}>
           Lihat Produk <Icon name="arrowRight" size="sm" />
         </Link>
