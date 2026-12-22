@@ -1,0 +1,30 @@
+# Kandang Pring storefront image. Build from the repo root:
+#   podman build -f apps/web/Containerfile -t kandang-pring-web .
+# One image for every environment: the API origin comes from the API_ORIGIN
+# env at run time (Caddy writes it into index.html and the CSP), so the image
+# promoted from staging to prod is exactly the one that was tested.
+# The web app holds no secrets: the API URL is public by design.
+
+# ---- build: install and compile the static bundle ----
+FROM docker.io/library/node:24-bookworm-slim AS build
+RUN corepack enable
+WORKDIR /repo
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/web/package.json apps/web/
+COPY packages/shared/package.json packages/shared/
+RUN pnpm install --frozen-lockfile --filter @kandang-pring/web...
+COPY packages/shared packages/shared
+COPY apps/web apps/web
+RUN pnpm --filter @kandang-pring/shared build \
+ && pnpm --filter @kandang-pring/web build
+
+# ---- runtime: Caddy serving static files, non-root ----
+FROM docker.io/library/caddy:2-alpine
+# Caddy writes state under these; point them somewhere the user owns.
+ENV XDG_CONFIG_HOME=/tmp/caddy/config \
+    XDG_DATA_HOME=/tmp/caddy/data
+COPY apps/web/deploy/Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /repo/apps/web/dist /srv
+USER 1000:1000
+EXPOSE 8080
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

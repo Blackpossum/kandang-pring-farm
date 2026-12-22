@@ -1,0 +1,33 @@
+# Quadlet unit for the staging storefront on the selfhost platform. Installed
+# by deploy/deploy-staging.sh. For prod: swap staging for prod in names,
+# network, hostnames and the image tag. The same image runs in both: the API
+# origin comes from API_ORIGIN below, not from the build.
+
+[Unit]
+Description=Kandang Pring storefront (staging)
+PartOf=selfhost.target
+
+[Container]
+Image=ghcr.io/blackpossum/kandang-pring-farm/web:staging
+AutoUpdate=registry
+ContainerName=kandang-pring-web-staging
+# Only the edge Caddy network: the storefront never talks to the database.
+Network=kp-staging.network
+
+# The API the page calls: written into index.html and the CSP connect-src.
+Environment=API_ORIGIN=https://shop-api-staging.consyclestudio.site
+
+ReadOnly=true
+Tmpfs=/tmp
+NoNewPrivileges=true
+DropCapability=ALL
+PidsLimit=64
+
+[Service]
+Slice=selfhost-staging.slice
+MemoryMax=64M
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=selfhost.target

@@ -1,0 +1,125 @@
+// Kandang Pring Farm data model. Source of truth: docs/BUILD_BRIEF.md section 3.
+// Rules Prisma cannot express (CHECK constraints, the order code sequence)
+// live as raw SQL in the first migration.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductCategory {
+  CARCASS
+  EGG
+  BREEDER_SET
+  DOC
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  EXPIRED
+  CANCELLED
+}
+
+enum DeliveryMethod {
+  PICKUP
+  DELIVERY
+}
+
+enum WebhookRejectReason {
+  INVALID_SIGNATURE
+  UNKNOWN_ORDER
+  AMOUNT_MISMATCH
+  STATUS_MISMATCH
+  MALFORMED_PAYLOAD
+}
+
+model Product {
+  id         String          @id @default(cuid())
+  sku        String          @unique
+  name       String
+  category   ProductCategory
+  unit       String // "ekor", "butir", "set (5 betina + 1 jantan)"
+  priceIdr   Int // rupiah, CHECK >= 0
+  stock      Int // CHECK >= 0, the last line of defense against overselling
+  active     Boolean         @default(true)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  orderItems OrderItem[]
+}
+
+model Order {
+  id             String         @id @default(cuid())
+  code           String         @unique // "KP-20261208-0001", also the Midtrans order_id
+  customerName   String
+  phone          String
+  email          String?
+  address        String?
+  deliveryMethod DeliveryMethod
+  status         OrderStatus    @default(PENDING_PAYMENT)
+  totalIdr       Int // computed on the server, CHECK >= 0
+  expiresAt      DateTime
+  paidAt         DateTime?
+  needsReview    Boolean        @default(false) // money arrived for an EXPIRED order
+  createdAt      DateTime       @default(now())
+  items          OrderItem[]
+  payment        Payment?
+
+  @@index([status, expiresAt]) // expiry job: PENDING_PAYMENT past expiresAt
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  productId    String
+  qty          Int // CHECK > 0
+  unitPriceIdr Int // price snapshot at checkout, CHECK >= 0
+  order        Order   @relation(fields: [orderId], references: [id])
+  product      Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Payment {
+  id          String         @id @default(cuid())
+  orderId     String         @unique
+  provider    String         @default("midtrans")
+  snapToken   String
+  redirectUrl String
+  status      String // last verified transaction_status from Midtrans
+  paymentType String?
+  grossAmount Int
+  order       Order          @relation(fields: [orderId], references: [id])
+  events      PaymentEvent[]
+}
+
+// Verified webhooks only. Storing a forged event here would make the genuine
+// notification look like a duplicate, so failures go to RejectedWebhook.
+model PaymentEvent {
+  id                String   @id @default(cuid())
+  paymentId         String
+  transactionId     String
+  transactionStatus String
+  payload           Json
+  receivedAt        DateTime @default(now())
+  payment           Payment  @relation(fields: [paymentId], references: [id])
+
+  @@unique([transactionId, transactionStatus]) // dedupe repeated webhooks
+  @@index([paymentId])
+}
+
+// Audit log of webhooks that failed verification. No relations on purpose:
+// the order_id in a forged payload may not exist.
+model RejectedWebhook {
+  id         String              @id @default(cuid())
+  orderCode  String? // null when the payload has no usable order_id
+  reason     WebhookRejectReason
+  payload    Json
+  ip         String?
+  receivedAt DateTime            @default(now())
+}

@@ -1,0 +1,3 @@
+# Accepted image-scan findings, read by Trivy in selfhost-ci (repo root).
+# Every entry needs a reason and an expiry: after the date the scan fails
+# again, so nothing stays silenced by accident.

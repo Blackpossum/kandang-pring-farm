@@ -1,0 +1,3 @@
+# Shared by the staging API, the staging storefront and the edge Caddy.
+[Network]
+NetworkName=kp-staging

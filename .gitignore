@@ -11,3 +11,7 @@ coverage/
 secrets/
 *.pem
 *.key
+
+# Prisma client is generated, never committed
+apps/api/src/generated/
+*.tsbuildinfo

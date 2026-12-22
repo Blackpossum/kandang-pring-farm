@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" aria-label="Ilustrasi kandang bambu kecil dengan ayam berdiri di depan pintu">
+            <!-- Ground shadow -->
+            <ellipse cx="110" cy="154" rx="76" ry="8" fill="#EFE4CE"/>
+
+            <!-- Bamboo stalks growing behind the coop (Direction A DNA) -->
+            <rect x="46" y="34" width="8" height="18" rx="2.5" fill="#2E6B3F"/>
+            <rect x="46" y="55" width="8" height="20" rx="2.5" fill="#2E6B3F"/>
+            <rect x="46" y="78" width="8" height="24" rx="2.5" fill="#2E6B3F"/>
+            <rect x="58" y="46" width="7" height="16" rx="2.5" fill="#2E6B3F"/>
+            <rect x="58" y="65" width="7" height="20" rx="2.5" fill="#2E6B3F"/>
+            <!-- Bamboo leaves -->
+            <path d="M45 53 C36 50 32 43 35 39 C41 41 44 46 45 52 Z" fill="#2E6B3F"/>
+            <path d="M66 53 C72 47 79 45 83 47 C80 52 73 54 66 54 Z" fill="#2E6B3F"/>
+            <path d="M45 76 C37 74 34 68 37 64 C42 66 44 70 45 75 Z" fill="#2E6B3F"/>
+
+            <!-- Small Bamboo Coop (Kandang) -->
+            <path d="M56 84 L106 44 L156 84 V146 C156 150.5 152.5 154 148 154 H64 C59.5 154 56 150.5 56 146 Z" fill="#2E6B3F" stroke="#FBF6EC" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+            <!-- Roof ridge accent -->
+            <path d="M50 86 L106 41 L162 86" stroke="#142019" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bamboo wall slats -->
+            <rect x="67" y="96" width="5" height="46" rx="2.5" fill="#FBF6EC" opacity="0.3"/>
+            <rect x="76" y="96" width="5" height="46" rx="2.5" fill="#FBF6EC" opacity="0.3"/>
+            <rect x="131" y="96" width="5" height="46" rx="2.5" fill="#FBF6EC" opacity="0.3"/>
+            <rect x="140" y="96" width="5" height="46" rx="2.5" fill="#FBF6EC" opacity="0.3"/>
+            <!-- Gable vent / badge -->
+            <circle cx="106" cy="68" r="6" fill="#C8F169"/>
+
+            <!-- Coop Doorway -->
+            <path d="M88 154 V108 C88 97 96 90 106 90 C116 90 124 97 124 108 V154 Z" fill="#142019"/>
+
+            <!-- Hen standing at the door -->
+            <!-- Tail feathers -->
+            <path d="M120 132 C113 122 115 113 121 112 C123 118 124 125 124 130 Z" fill="#FBF6EC"/>
+            <!-- Legs -->
+            <path d="M133 144 V153 M141 144 V153" stroke="#F6B93B" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M130 153 H136 M138 153 H144" stroke="#F6B93B" stroke-width="3" stroke-linecap="round"/>
+            <!-- Body -->
+            <path d="M120 134 C120 123 128 117 137 117 C146 117 152 124 152 134 C152 142 145 147 136 147 C127 147 120 142 120 134 Z" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.5"/>
+            <!-- Head & neck -->
+            <circle cx="144" cy="113" r="11" fill="#FBF6EC" stroke="#2E6B3F" stroke-width="3.5"/>
+            <!-- Wing detail -->
+            <path d="M126 132 C129 127 136 127 139 132 C136 137 129 137 126 132 Z" fill="#D5B88E"/>
+            <!-- Comb & Beak -->
+            <path d="M138 102 C138 98 141.5 97 143 99.5 C144.5 96.5 148.5 97 148.5 100.5 C150.5 99 152.5 101 151.5 104 Z" fill="#F6B93B"/>
+            <path d="M154 111 L162 113.5 L154 116.5 Z" fill="#F6B93B"/>
+            <!-- Eye -->
+            <circle cx="147.5" cy="111.5" r="2.2" fill="#142019"/>
+          </svg>

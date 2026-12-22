@@ -1,0 +1,25 @@
+# Edge Caddy routes for Kandang Pring, one file per app as the platform
+# expects (~/.config/selfhost/caddy/sites/). Cloudflare sends every
+# *.consyclestudio.site host to the edge Caddy on :8080.
+#
+# No `import sec` here on purpose: that snippet sets a one line
+# Content-Security-Policy, and because it also deletes a header Caddy applies
+# it after the upstream answers, which would overwrite the storefront's full
+# CSP (connect-src limited to the API). Both apps send their own security
+# headers; the edge only adds HSTS.
+#
+# No basic_auth on either host: Midtrans must reach the webhook, and buyers
+# testing the sandbox flow must reach the shop. noindex keeps staging out of
+# search results.
+
+http://shop-staging.consyclestudio.site:8080 {
+	header Strict-Transport-Security "max-age=31536000"
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy kandang-pring-web-staging:8080
+}
+
+http://shop-api-staging.consyclestudio.site:8080 {
+	header Strict-Transport-Security "max-age=31536000"
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy kandang-pring-api-staging:3000
+}
